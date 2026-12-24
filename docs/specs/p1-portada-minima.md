@@ -40,3 +40,8 @@ en inglés en una sola página y dice cómo escribirle. Cada cambio que llega a 
 | D5 | Cómo se publica | Con la acción oficial de Astro para GitHub Pages; en un repositorio público no gasta cuota | agent | C6 |
 | D6 | Cómo se comprueba la publicación real | Las reglas de C6 las comprueba una prueba; la dirección pública solo existe tras la primera fusión, y ahí la mira el dueño para dar su veredicto de la fase | agent | C6 |
 | D7 | Texto de la pestaña | "Carlos Gomez · Senior Mobile Engineer" | agent | C4 |
+| D8 | Cómo se comportan los enlaces de la portada | Subrayados, abren en la misma pestaña y con el foco marcado por un borde de 2 px | agent | C1, C2 |
+| D9 | Ancho de la columna de texto | 768 px como máximo | agent | C1 |
+| D10 | Dónde viven los textos que usa una sola página | En la propia página (`src/pages/index.astro`), no en un archivo de datos aparte: regla `easy-to-trace` | agent | internal |
+| D11 | Convenciones del código | Plantilla en `src/layouts/PageLayout.astro`, datos en camelCase al inicio de la página, clases de Tailwind en el marcado, Prettier con comillas simples, TypeScript en modo `strict`, `@types/node` en la 24 como Node | agent | internal |
+| D12 | Avisos de `npm audit` (3 moderados y 2 altos, en `svgo`, que trae Astro) | Se dejan: el único arreglo que ofrece npm baja Astro a la 5, y los avisos tratan de leer documentos hostiles, que este sitio no lee | agent | internal |

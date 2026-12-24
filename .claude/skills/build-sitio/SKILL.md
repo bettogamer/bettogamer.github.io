@@ -29,7 +29,7 @@ By hand, without `npm create astro`, which asks questions and brings a sample pa
 - `package.json`: `"private": true`, `"type": "module"`, `"packageManager"` with the npm installed,
   `engines.node` `>=24`. Install `astro`, `tailwindcss`, `@tailwindcss/vite`, and as development
   dependencies `typescript@6`, `@astrojs/check`, `prettier`, `prettier-plugin-astro`,
-  `prettier-plugin-tailwindcss`, `@types/node`. Commit `package-lock.json`.
+  `prettier-plugin-tailwindcss`, `@types/node@24`. Commit `package-lock.json`.
 - The scripts, with these names, which the rest of this recipe and the CI use:
   `dev`, `build` (`astro build`), `preview` (`astro preview`), `types` (`astro check`),
   `format` (writes), `format:check`, `test` (the files of `tests/unit`, `tests/integration` and
@@ -124,3 +124,9 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
+- `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
+  opening Chrome.
+- Prettier is configured in `.prettierrc.json`; for Tailwind 4 its plugin needs `tailwindStylesheet`
+  pointing at `global.css`.
+- `npm audit` names 5 vulnerabilities in the chain of `svgo`, which Astro brings. Known since
+  2026-12-24, and its only fix downgrades Astro to 5: not applied.
