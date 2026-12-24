@@ -1,0 +1,9 @@
+{
+  "specs": "docs/specs",
+  "language": {
+    "code": "en",
+    "screens": [
+      "en"
+    ]
+  }
+}

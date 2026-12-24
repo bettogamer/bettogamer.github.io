@@ -1,0 +1,42 @@
+# La portada mínima, publicada en bettogamer.github.io
+
+Spec: approved 2026-12-24 19:18 · criteria 2d141c929e7c
+Phase: P1
+
+Hoy quien quiere saber quién es Carlos Gomez depende de que le manden el CV o de encontrar su
+LinkedIn. Con este cambio hay una dirección pública, `https://bettogamer.github.io`, que lo presenta
+en inglés en una sola página y dice cómo escribirle. Cada cambio que llega a `main` se publica solo.
+
+## Criteria
+
+<!-- bstack:criteria -->
+| ID | Criterion | Proven by |
+|---|---|---|
+| C1 | Un reclutador abre `/` en el teléfono (390 px) y en el computador (1440 px) y lee, en este orden: "Carlos Gomez" como título principal, "Senior Mobile Engineer · iOS & Android", el resumen del CV palabra por palabra (de "Senior mobile engineer with over 20 years" a "core to how I work.") y tres enlaces: Email, LinkedIn y GitHub. Nada se corta ni obliga a desplazarse hacia los lados | walk |
+| C2 | El reclutador activa cada enlace, con el ratón o solo con el teclado (se ve cuál tiene el foco): Email abre un correo nuevo para `betto.gomez@icloud.com`, LinkedIn lleva a `https://www.linkedin.com/in/c-alberto-gomez/` y GitHub a `https://github.com/bettogamer` | walk |
+| C3 | El visitante ve los colores base de la referencia: fondo `#faf8f4`, texto `#171614`, enlaces `#c2410c` que pasan a `#9a3412` con el ratón encima; el título en serif y el resto en la fuente del sistema. La página no descarga ninguna fuente | walk |
+| C4 | El visitante encuentra la versión en inglés en `/`, sin `/en/`; la página se declara en inglés y la pestaña dice "Carlos Gomez · Senior Mobile Engineer". `/es/` todavía no existe y responde 404 | walk |
+| C5 | La página generada no contiene ningún número de teléfono ni otro correo que `betto.gomez@icloud.com` | integration |
+| C6 | Un push a `main` publica el sitio sin pasos manuales, pero solo después de pasar los checks (tipos, formato y construcción). Si uno falla no se publica nada y sigue en línea la versión anterior. Un push a otra rama no publica | contract |
+
+## Out
+
+<!-- bstack:out -->
+- Cabecera, navegación, menú móvil, pie y cuadrícula de fondo: P2.
+- Tarjetas y el resto del contenido de la portada: P3.
+- Cualquier otra página, también una página de error propia: las fases siguientes del plan.
+- Textos en español: P7.
+- Ciudad, zona horaria y disponibilidad para trabajo remoto, que sí están en el CV: sin fase asignada; se propone para P3.
+
+## Decisions
+
+<!-- bstack:decisions -->
+| ID | Decision | Answer | By | Criteria |
+|---|---|---|---|---|
+| D1 | Qué correo se publica | `betto.gomez@icloud.com`, el mismo del CV, 2026-12-24 | owner | C2, C5 |
+| D2 | Con qué nombre abre la portada | "Carlos Gomez", 2026-12-24 | owner | C1, C4 |
+| D3 | Qué correo llevan los commits de un repositorio público | El anónimo de GitHub; los 3 commits anteriores se reescribieron antes de publicar nada, 2026-12-24 | owner | internal |
+| D4 | Qué versión de TypeScript | La 6: `@astrojs/check` 0.9.12 no admite la 7. Medido con 6.0.3 y Astro 7.5.3 | agent | internal |
+| D5 | Cómo se publica | Con la acción oficial de Astro para GitHub Pages; en un repositorio público no gasta cuota | agent | C6 |
+| D6 | Cómo se comprueba la publicación real | Las reglas de C6 las comprueba una prueba; la dirección pública solo existe tras la primera fusión, y ahí la mira el dueño para dar su veredicto de la fase | agent | C6 |
+| D7 | Texto de la pestaña | "Carlos Gomez · Senior Mobile Engineer" | agent | C4 |
