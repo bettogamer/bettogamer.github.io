@@ -17,10 +17,14 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
   Tailwind and the colours, once, as `@theme` tokens.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
-- `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`.
+- `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
+  languages that exist, English at the root with no prefix.
 - `.github/workflows/`: the checks and the deploy. `tests/`: the tests.
 
 These are created by the first slice that needs them.
+
+Besides the spec, read the "Dentro" line of its phase in the plan: it may name a part that no
+criterion shows. If your slice is where it belongs, it is yours.
 
 ## Creating the project (first slice of P1 only)
 
