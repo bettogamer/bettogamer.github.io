@@ -1,0 +1,82 @@
+---
+name: proof-sitio
+description: How to launch, drive and clean up the personal site (bettogamer.github.io) to prove a change works in the running site. Read by the acceptance-tester of bstack before a walk.
+---
+
+# Walk the personal site
+
+Written for an agent that has never seen this application and reads this in the middle of a task.
+
+A static site made with Astro: no server of its own, no database, no users, no roles. What a visitor
+touches is the generated pages in a browser. The public address only changes after a merge to `main`:
+a walk looks at the local copy of what would be published.
+
+## Launch
+
+From the root of the repository, with Node 24 (`npm ci` first when there is no `node_modules/`):
+
+1. `npm run build`: writes `dist/`. Seconds.
+2. `npm run preview` in the background: serves `dist/` on `http://localhost:<SITE_PORT>`, 43210 when the
+   variable is not set. Keep its task or process id.
+
+Usable when `curl -s -o /dev/null -w "%{http_code}" http://localhost:43210/` answers 200. Always walk
+`preview`, never `npm run dev`, which adds its own scripts and toolbar to the page.
+
+## Doctor
+
+- The port has to be free before the launch: `netstat -ano | grep LISTENING | grep :43210`. If something
+  listens there it is not yours: do not stop it, launch with another `SITE_PORT`.
+- After the launch, `curl -s http://localhost:43210/` must be the same as `dist/index.html`. If not, an
+  old build is served: stop yours, build and launch again.
+- A second instance can run beside this one with another `SITE_PORT`, but both read the same `dist/`.
+
+## Drive
+
+With `@playwright/test`, already installed, and the Chrome of this machine (`channel: 'chrome'`; no
+browser is downloaded). `tests/browser/home.spec.ts` shows the style. For a walk, a script is simpler
+than a test: a temporary `walk.tmp.mjs` in the root of the repository (from another folder Node does not
+find the package), run with `node walk.tmp.mjs`:
+
+```js
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ channel: 'chrome' });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await page.goto('http://localhost:43210/');
+```
+
+- Viewports: `phone` 390x844 and `desktop` 1440x900. Every criterion a visitor sees, at both.
+- Handles: roles and names (`getByRole('link', { name: 'LinkedIn' })`), not classes.
+- For every walk: the keyboard alone (Tab, Shift+Tab, Enter) with the focus visible; no sideways scroll
+  (`scrollWidth` equal to `clientWidth`); no error in the console; the list of requests.
+- Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:
+  `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
+- A link to another site: click it and read the address the browser asks for (`page.route` can answer in
+  place of the site, which is what to do with LinkedIn: it refuses automatic visits with a 999 and that
+  is not a failure of ours). A `mailto:` opens a program of the machine: do not open it, read the
+  address the click gives, and say in the report that no mail program was seen opening.
+- Texts about the owner are compared with the CV, word for word:
+  `gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`. That file has a
+  phone number: never write it in the report or in the evidence.
+
+## Evidence
+
+In the folder `proof.js start` gives. For each criterion and viewport: a screenshot of the whole page
+after the action (`fullPage: true`), named `<criterion>-<viewport>.png`; and, for what an image does not
+show (addresses, computed colours, fonts, requests, HTTP codes), a text file with the values read. The
+pages are short: the images can be opened as they are.
+
+## Cleanup
+
+- Close the browser and stop the `preview` you started, by its id. On Windows, stopping `npm` can leave
+  its child `node` listening: look at the port again, and stop the process that listens only if it is
+  the one you launched.
+- Delete `walk.tmp.mjs`. `dist/` stays (git ignores it). The evidence folder stays.
+- `git status` must read as it did before.
+
+## Gotchas
+
+- `preview` answers on `localhost` (IPv6), not on `127.0.0.1`.
+- `chrome.exe --headless --window-size=390,...` does not go under 500 px wide: use the viewport of
+  Playwright, which does.
+- That a route which does not exist answers with the page of Astro or an empty one is right: the site
+  has no error page of its own yet. Look at the HTTP code.
