@@ -15,8 +15,9 @@ in English.
 
 ## Standards
 
-1. `.claude/skills/build-sitio/SKILL.md`: how the code is written here. "Layout", "Where tests go",
-   "Rules a builder breaks by not knowing them", "The workflow" and "Never" are rules.
+1. `.claude/skills/build-sitio/SKILL.md`: how the code is written here. All of it is rules
+   except "Gotchas" and "Creating the project", which was for P1 only. One exception: the commits
+   `docs: handoff of ...` that bstack writes are in English.
 2. `.claude/skills/spec-sitio/SKILL.md`, section "Every change": sizes, keyboard, no web fonts, no dark
    mode, no animations, nothing private in the repository.
 3. `docs/plan/plan-sitio-personal.md`, sections "Referencia" (colours, measures) and "Decisiones".
@@ -36,7 +37,9 @@ the contact one. It reads `dist/` only: not the sources, the docs, the PDF or th
 
 - **Something private made public.** The repository and its whole history will be public. Look at
   every added line and every commit message of the change (`git log -p <base>..HEAD`) for phone
-  numbers, addresses, emails other than `betto.gomez@icloud.com`, and tokens; and at
+  numbers, addresses, emails other than `betto.gomez@icloud.com`, tokens, and names of other
+  accounts, employers or clients of the owner that the CV does not publish (`docs/handoff/` is where they
+  slip in); and at
   `git log --format=%ae <base>..HEAD`, which must only give `@users.noreply.github.com`. False alarms:
   hashes and versions in `package-lock.json`, invented values inside a test. If you find a number,
   report the file and the line, never the number.
@@ -57,7 +60,9 @@ the contact one. It reads `dist/` only: not the sources, the docs, the PDF or th
   `--test-name-pattern "<name>"` before the file. Integration reads `dist/`, so `npm run build` first.
 - `tests/browser`: `npx playwright test <file>`, seconds; it builds and starts its own server on
   `SITE_PORT` (43210), which has to be free. Reviewers run at the same time: set another `SITE_PORT`.
-- Two builds at once write the same `dist/`. If a run fails on missing files, run it again alone.
+- Two builds at once write the same `dist/`. To run or break things without touching it, clone the
+  repository in the temporary folder and run `npm ci` there. For `pages.test.ts` a copy of `dist/` and of
+  the test, in the same relative places, is enough.
 - Never push, call GitHub to write, or edit a file of the repository. A copy to break goes in the
   temporary folder.
 

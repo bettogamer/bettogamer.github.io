@@ -146,4 +146,5 @@ header) adjusts it.
   2026-12-24, and its only fix downgrades Astro to 5: not applied.
 - `tests/integration/pages.test.ts` already looks for phones and other emails in every generated page:
   a later phase does not write another. It takes a full date in digits (`2026-12-24`) for a phone, also in a
-  `datetime` attribute: the phase that shows dates adjusts the pattern. It does not read a PDF.
+  `datetime` attribute: the phase that shows dates adjusts the pattern. It does not read a PDF, and it
+  misses a number whose separators are written `&nbsp;`.

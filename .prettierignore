@@ -2,3 +2,4 @@ docs/
 .claude/
 package-lock.json
 dist/
+.bstack/
