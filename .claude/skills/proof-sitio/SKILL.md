@@ -47,13 +47,15 @@ await page.goto('http://localhost:43210/');
 - Viewports: `phone` 390x844 and `desktop` 1440x900. Every criterion a visitor sees, at both.
 - Handles: roles and names (`getByRole('link', { name: 'LinkedIn' })`), not classes.
 - For every walk: the keyboard alone (Tab, Shift+Tab, Enter) with the focus visible; no sideways scroll
-  (`scrollWidth` equal to `clientWidth`); no error in the console; the list of requests.
+  (`scrollWidth` equal to `clientWidth`); no error in the console (until P6 there is no icon: the 404 of
+  `/favicon.ico` on the first load is known); the list of requests.
 - Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:
   `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
 - A link to another site: click it and read the address the browser asks for (`page.route` can answer in
   place of the site, which is what to do with LinkedIn: it refuses automatic visits with a 999 and that
-  is not a failure of ours). A `mailto:` opens a program of the machine: do not open it, read the
-  address the click gives, and say in the report that no mail program was seen opening.
+  is not a failure of ours). A `mailto:` opens a program of the machine: do not open it: with
+  `page.addInitScript`, a click listener that keeps the `href` and calls `preventDefault` gives the
+  address, and say in the report that no mail program was seen opening.
 - Texts about the owner are compared with the CV, word for word:
   `gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`. That file has a
   phone number: never write it in the report or in the evidence.
