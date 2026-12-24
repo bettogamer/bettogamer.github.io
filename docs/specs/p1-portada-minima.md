@@ -49,3 +49,5 @@ en inglés en una sola página y dice cómo escribirle. Cada cambio que llega a 
 | D14 | Qué pasa con dos push seguidos a `main` | Se publican en fila; si se acumulan varios, solo el más nuevo de los que esperan (regla `separate-shared-state`) | agent | C6 |
 | D15 | Publicar a mano desde GitHub, como trae la guía de Astro | No se incluye: solo publica un push a `main` | agent | C6 |
 | D16 | Convenciones de las pruebas | El nombre empieza por el ID del criterio (`C6: ...`) y el archivo se llama como lo que lee; `yaml` para leer el flujo | agent | internal |
+| D17 | Qué serif lleva el título | La del sistema, con la lista de Tailwind (Georgia en Windows); compararla con la referencia queda para P2 | agent | C3 |
+| D18 | Nombres de los colores en el código | Por su papel: `paper`, `ink`, `accent`, `accent-hover`; solo los cuatro de C3, el resto en P2 | agent | C3 |
