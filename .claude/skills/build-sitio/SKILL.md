@@ -140,3 +140,6 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
   pointing at `global.css`.
 - `npm audit` names 5 vulnerabilities in the chain of `svgo`, which Astro brings. Known since
   2026-12-24, and its only fix downgrades Astro to 5: not applied.
+- `tests/integration/pages.test.ts` already looks for phones and other emails in every generated page:
+  a later phase does not write another. It takes a full date in digits (`2026-12-24`) for a phone, also in a
+  `datetime` attribute: the phase that shows dates adjusts the pattern. It does not read a PDF.
