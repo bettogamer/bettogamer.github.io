@@ -45,3 +45,7 @@ en inglés en una sola página y dice cómo escribirle. Cada cambio que llega a 
 | D10 | Dónde viven los textos que usa una sola página | En la propia página (`src/pages/index.astro`), no en un archivo de datos aparte: regla `easy-to-trace` | agent | internal |
 | D11 | Convenciones del código | Plantilla en `src/layouts/PageLayout.astro`, datos en camelCase al inicio de la página, clases de Tailwind en el marcado, Prettier con comillas simples, TypeScript en modo `strict`, `@types/node` en la 24 como Node | agent | internal |
 | D12 | Avisos de `npm audit` (3 moderados y 2 altos, en `svgo`, que trae Astro) | Se dejan: el único arreglo que ofrece npm baja Astro a la 5, y los avisos tratan de leer documentos hostiles, que este sitio no lee | agent | internal |
+| D13 | Cómo frenan los checks la publicación | Dos trabajos: `check` pasa los checks y sube esa misma construcción, y `deploy` la publica solo si el primero pasó y es un push a `main` (regla `easy-to-trace`: no se construye dos veces). Los checks corren también en cada pull request | agent | C6 |
+| D14 | Qué pasa con dos push seguidos a `main` | Se publican en fila; si se acumulan varios, solo el más nuevo de los que esperan (regla `separate-shared-state`) | agent | C6 |
+| D15 | Publicar a mano desde GitHub, como trae la guía de Astro | No se incluye: solo publica un push a `main` | agent | C6 |
+| D16 | Convenciones de las pruebas | El nombre empieza por el ID del criterio (`C6: ...`) y el archivo se llama como lo que lee; `yaml` para leer el flujo | agent | internal |

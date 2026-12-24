@@ -105,7 +105,9 @@ One file, `.github/workflows/deploy.yml`. The checks run on every pull request a
 `main`; publishing happens only on a push to `main`, in a job that `needs` the checks. The checks
 are `npm run check`, the same as here. What Astro's guide for GitHub Pages used on 2026-12-24:
 `actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`; read the guide again
-(`https://docs.astro.build/en/guides/deploy/github/`) before writing it.
+(`https://docs.astro.build/en/guides/deploy/github/`) before changing it. `withastro/action` installs
+and builds by itself: its `build-cmd` is `npm run check`, so what is published is the build that
+passed. The repository needs Settings > Pages > Source on "GitHub Actions", once, by the owner.
 
 ## The browser test
 
