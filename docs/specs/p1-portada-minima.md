@@ -51,3 +51,4 @@ en inglés en una sola página y dice cómo escribirle. Cada cambio que llega a 
 | D16 | Convenciones de las pruebas | El nombre empieza por el ID del criterio (`C6: ...`) y el archivo se llama como lo que lee; `yaml` para leer el flujo | agent | internal |
 | D17 | Qué serif lleva el título | La del sistema, con la lista de Tailwind (Georgia en Windows); compararla con la referencia queda para P2 | agent | C3 |
 | D18 | Nombres de los colores en el código | Por su papel: `paper`, `ink`, `accent`, `accent-hover`; solo los cuatro de C3, el resto en P2 | agent | C3 |
+| D19 | Cómo se declara el idioma y el título de cada página | El inglés, fijo en la plantilla hasta P7 (regla `easy-to-trace`); el título lo da entero cada página y es obligatorio | agent | C4 |
