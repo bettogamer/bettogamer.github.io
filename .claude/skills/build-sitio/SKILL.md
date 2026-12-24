@@ -123,6 +123,10 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `channel: 'chrome'`, which uses the Chrome already installed: no browser is downloaded. It runs at
 390 and 1440 px on `npm run preview` of a fresh build, on `SITE_PORT`. One file:
 `npx playwright test tests/browser/<feature>.spec.ts`. The script is `test:browser`.
+`playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
+port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
+`home.spec.ts` presses Tab from the top of the page: a phase that puts links before Email (P2, the
+header) adjusts it.
 
 ## Never
 

@@ -10,6 +10,7 @@ Node 24 or later. Install with `npm ci`.
 - `npm run build`, then `npm run preview`: the site as it is published.
 - `npm run format`: formats the files.
 - `npm run check`: types, format, build and tests. Run it before each commit.
+- `npm run check:full`: the same, then the browser test, with the Chrome already installed.
 
 ## Where to read
 
