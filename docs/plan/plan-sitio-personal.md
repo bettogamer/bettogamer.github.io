@@ -55,6 +55,8 @@ Lo que se midió de poteto.fyi el 2026-12-24 y que este plan reproduce con códi
 
 ## Fases
 
+Signed: 2026-12-24
+
 <!-- bstack:phases -->
 | ID | Fase | Estado | Qué se ve |
 |----|------|--------|-----------|
