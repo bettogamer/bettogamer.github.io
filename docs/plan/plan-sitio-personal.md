@@ -64,7 +64,7 @@ Signed: 2026-12-24
 | P2 | Aspecto poteto | verified | Cabecera con navegación y enlace de LinkedIn, menú móvil, portada con cuadrícula y pie, en escritorio y móvil, lado a lado con la referencia |
 | P3 | Portada completa | verified | Tarjetas de cifras, los tres logros del CV y los proyectos destacados en la portada |
 | P4 | Página de CV | verified | `/cv` con resumen, habilidades, experiencia y educación, y un botón que descarga el PDF |
-| P5 | Página de proyectos | built | `/projects` con una tarjeta por proyecto y un filtro por tipo que oculta las demás |
+| P5 | Página de proyectos | verified | `/projects` con una tarjeta por proyecto y un filtro por tipo que oculta las demás |
 | P6 | Compartir y buscadores | planned | Al pegar la URL en el inspector de publicaciones de LinkedIn sale la tarjeta con imagen; `/sitemap-index.xml` lista todas las páginas |
 | P7 | Español | planned | El selector EN/ES de la cabecera lleva a `/es/` y cada página del portafolio se lee en español |
 | P8 | Página de bstack | planned | `/bstack` explica qué es, lista sus skills y enseña cómo instalarlo |
@@ -78,6 +78,7 @@ Signed: 2026-12-24
 | 2026-12-24 | P2 | https://bettogamer.github.io (81b13c1); navegador no indicado | pass | 81b13c1 |
 | 2026-12-24 | P3 | https://bettogamer.github.io (fa657a2), Chrome y su teléfono (modelo y navegador del teléfono no indicados) | pass | fa657a2 |
 | 2026-12-25 | P4 | Google Chrome 159.0.8154.113 en macOS, todos los tamaños | pass | 4dc1a11 |
+| 2026-12-25 | P5 | https://bettogamer.github.io/projects/, mirado por el dueño; no dijo en qué navegador ni dispositivo | pass | f5240d9 |
 
 ## P1 - Portada mínima publicada
 
