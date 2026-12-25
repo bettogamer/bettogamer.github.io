@@ -88,3 +88,11 @@ pages are short: the images can be opened as they are.
   Playwright, which does.
 - That a route which does not exist answers with the page of Astro or an empty one is right: the site
   has no error page of its own yet. Look at the HTTP code.
+- After a click on a link that leaves the site, wait with `page.waitForURL` before reading the address:
+  on the first response it is still `localhost`.
+- What a criterion says "stays as in" an earlier phase is compared with the published site
+  (`https://bettogamer.github.io`), which holds that phase until the merge. Compare computed values
+  (text, size, colour, font), not captures of one element: the grid and the lines beside it get into the
+  crop. After the merge the published site is the change itself: build the commit before it instead, as
+  `.claude/skills/build-sitio/SKILL.md` says.
+- The accessibility tree of a part of the page is `locator.ariaSnapshot()`.
