@@ -24,6 +24,10 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 - `src/layouts/PageLayout.astro` writes the head of every page and requires `title`, `description` and
   `shareImage`. The image to share is `public/share/<page>.png`, 1200 × 630 px, committed with its page;
   the description is written in the page.
+- `scripts/`: tools run by hand, never by the build. `node scripts/draw-share-images.ts` draws every image to
+  share: a new page adds its entry to `shareImages`, runs it on a Mac (it needs Georgia and Chrome) and
+  looks at the PNG. The line with the city and the availability is written there and in `index.astro`: a change
+  to it edits both and draws again.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
   `owner.ts` (name, headline and summary) and `links.ts`; `resume.ts` holds the rest of the CV.
   A text that one page alone uses (the label and the buttons of the home page) is written
@@ -124,7 +128,8 @@ scroll positions use `page.mouse`.
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
 through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runtime.evaluate`,
 `Input.dispatchMouseEvent`, `CSS.getPlatformFontsForNode`, `Network.enable`,
-`Emulation.setDeviceMetricsOverride`.
+`Emulation.setDeviceMetricsOverride`. `CSS.getPlatformFontsForNode` may answer an empty list before
+the first paint: take a capture first.
 
 ## Where tests go
 
