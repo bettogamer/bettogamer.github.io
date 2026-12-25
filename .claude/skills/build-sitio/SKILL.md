@@ -213,6 +213,9 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
 - Astro drops the line break between a text and the `<span>` after it, so an "↗" sticks to its word: put
   both in `flex items-center gap-1`, as `ProjectCard.astro` does. Where the two must sit on one baseline,
   write the space, `{value}{' '}`, as `StatCard.astro` does.
+- `astro build` writes `/cv/index.html`, so `Astro.url.pathname` may be `/cv/` there and `/cv` in `dev`, and
+  GitHub Pages sends `/cv` to `/cv/`. What compares the current address is looked at in the built page.
+- To walk on another port: `npx astro preview --port <n> --ignore-lock`, stopped at the end.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
