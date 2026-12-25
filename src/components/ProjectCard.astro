@@ -1,0 +1,20 @@
+---
+import type { Project } from '../data/projects';
+
+type Props = Project;
+
+const { label, href, description, technologies } = Astro.props;
+---
+
+<a
+  href={href}
+  class="flex h-full flex-col rounded-2xl border border-line bg-surface p-4 outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5"
+>
+  <h3 class="flex items-center gap-1 font-semibold">
+    {label}
+    <span aria-hidden="true">↗</span>
+  </h3>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+  {/* At the bottom, so that the lines of the cards in a row are level. */}
+  <p class="mt-auto pt-4 font-mono text-xs text-muted">{technologies}</p>
+</a>

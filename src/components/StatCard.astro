@@ -1,0 +1,16 @@
+---
+import type { Stat } from '../data/stats';
+
+type Props = Stat;
+
+const { label, value, unit, detail } = Astro.props;
+---
+
+<div class="h-full rounded-2xl border border-line bg-surface p-4 sm:p-5">
+  <p class="font-mono text-xs text-muted">{label}</p>
+  <p class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+    {value}{' '}
+    <span class="text-xs font-normal tracking-normal text-muted">{unit}</span>
+  </p>
+  <p class="mt-1.5 text-xs wrap-break-word text-muted">{detail}</p>
+</div>

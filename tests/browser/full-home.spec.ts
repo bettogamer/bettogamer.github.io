@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+
+test('P3 C1, C4, C5: a recruiter goes down to the projects, opens one, comes back and goes down to the contact cards', async ({
+  page,
+}, { project }) => {
+  // The test opens a project without depending on GitHub.
+  await page.route('https://github.com/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<h1>GitHub</h1>' }),
+  );
+  // In a short window the page has to scroll, so a header that covers the title shows.
+  const { width } = project.use.viewport!;
+  await page.setViewportSize({ width, height: 400 });
+  await page.goto('/');
+
+  const main = page.getByRole('main');
+  const expectTitleBelowHeader = async (name: string) => {
+    const title = main.getByRole('heading', { name, exact: true });
+    await expect(title).toBeInViewport({ ratio: 1 });
+    const headerBox = (await page.getByRole('banner').boundingBox())!;
+    const titleBox = (await title.boundingBox())!;
+    expect(titleBox.y, `top of the ${name} title`).toBeGreaterThanOrEqual(
+      headerBox.y + headerBox.height,
+    );
+  };
+
+  await main.getByRole('link', { name: 'See projects' }).click();
+  await expect(page).toHaveURL('/#projects');
+  await expectTitleBelowHeader('Projects');
+
+  // The whole card is the link, so a click on its description opens the project.
+  await main.getByText('A development process for Claude Code').click();
+  await expect(page).toHaveURL('https://github.com/bettogamer/bstack');
+  await page.goBack();
+
+  await main.getByRole('link', { name: 'Get in touch' }).press('Enter');
+  await expect(page).toHaveURL('/#contact');
+  await expectTitleBelowHeader('Contact');
+});

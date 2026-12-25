@@ -21,11 +21,17 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   The browser script of a component goes in its own `.astro` file.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
   `owner.ts` (name and headline) and `links.ts`.
+  A text that one page alone uses (the summary, the label and the buttons of the home page) is written
+  in that page. A list the page loops over goes in `src/data/` even when one page uses it.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
 - `.github/workflows/`: the checks and the deploy. `tests/`: the tests.
 
 These are created by the first slice that needs them.
+
+The plan gives the colours and the radius of a card, not the measures of every part of the reference. One
+that is missing (a label, a button) is measured on poteto.fyi with Playwright, as "Never" says, and the
+measures go in the report.
 
 Besides the spec, read the "Dentro" line of its phase in the plan: it may name a part that no
 criterion shows. If your slice is where it belongs, it is yours.
@@ -79,13 +85,22 @@ test library.
 - One test of a file: `--test-name-pattern "<name>"` before the file.
 - Browser: section below.
 
+A criterion proven by a walk that the earlier slices of the build already made true (the order of the
+page, nothing cut) gets no commit: walk it, change nothing, and say so in the report with what was seen.
+`build.js covered` asks for a test command and does not apply to it.
+To compare with the phase before: `git archive main` into the temporary folder, link `node_modules` there,
+build it, serve both `dist/` folders (`python3 -m http.server`, each on a port of its own, stopped at the
+end) and compare `getComputedStyle` of the same elements, leaving out the `--*` variables, which Tailwind
+adds as new utilities are used.
+
 Before each commit: `npm run check`. It does not cover how the page looks.
 The same checks, faster, in one shell call: `npm run format:check` at the same time as
 `npm run types && npm run build && npm test`, then `wait` for each and look at both exit codes. The
 browser test builds `dist/` again: run it after them, never at the same time.
 For a criterion proven by a walk: `npm run build`, `npm run preview` in the background, and look at
 the page at 390 and 1440 px with the Chrome of this machine
-(`C:/Program Files/Google/Chrome/Application/chrome.exe`, `--headless=new --screenshot=<file>
+(`C:/Program Files/Google/Chrome/Application/chrome.exe` on Windows,
+`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on macOS; `--headless=new --screenshot=<file>
 --window-size=1440,900 <url>`), captures in the temporary folder, never in the repository. Headless
 Chrome does not make a window narrower than about 500 px: a 390 px capture taken with
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
@@ -116,6 +131,8 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 - Texts about the owner are copied from the CV by hand, word for word, never rewritten:
   `gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`. That file
   carries a phone number: never write it anywhere here, not in a test, a commit or a report.
+  The CV wraps its lines and ends each bold title with a full stop: to compare word for word, join the
+  lines first; a title is shown as its spec quotes it.
 - The colours are tokens of `global.css`; no hexadecimal in a component.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
@@ -140,9 +157,19 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
-It also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
+`home.spec.ts` also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
 `navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
-links updates it. A browser test closes the build, so `build.js red` and `green` do not apply to it.
+links updates it.
+The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
+(`full-home.spec.ts`: the buttons of the home page down to their sections, and a project card out to its
+address).
+A test that follows a link out of the site answers that address itself with `page.route`: no test needs
+the network, and none proves that an outside address responds.
+`getByRole` does not see the links of the phone menu while it is closed: a script that looks for one
+before opening the menu passes `includeHidden: true`.
+`getByRole` with a string as the name matches any name that contains it ("GitHub" also finds a card whose
+text says "GitHub Action"): give the name of a card as a pattern anchored at its start, `/^GitHub/`.
+A browser test closes the build, so `build.js red` and `green` do not apply to it.
 
 ## Never
 
@@ -158,6 +185,9 @@ links updates it. A browser test closes the build, so `build.js red` and `green`
   `. ~/.nvm/nvm.sh && nvm use 24`; Chrome is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
 - Run by an agent on macOS or Linux, `npm run preview` goes to the background by itself and keeps the
   port: stop it with `npm run preview -- stop`. `npm run preview -- --ignore-lock` stays in the foreground.
+- Astro drops the line break between a text and the `<span>` after it, so an "↗" sticks to its word: put
+  both in `flex items-center gap-1`, as `ProjectCard.astro` does. Where the two must sit on one baseline,
+  write the space, `{value}{' '}`, as `StatCard.astro` does.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before

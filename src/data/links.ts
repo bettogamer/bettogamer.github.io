@@ -13,6 +13,7 @@ export interface ContactLink extends SiteLink {
 /** The pages and sections that the navigation shows, in order. */
 export const navigationLinks: SiteLink[] = [
   { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/#projects' },
   { label: 'Contact', href: '/#contact' },
 ];
 
