@@ -52,8 +52,8 @@ await page.goto('http://localhost:43210/');
 - Viewports: `phone` 390x844 and `desktop` 1440x900. Every criterion a visitor sees, at both.
 - Handles: roles and names (`getByRole('link', { name: 'LinkedIn' })`), not classes.
 - For every walk: the keyboard alone (Tab, Shift+Tab, Enter) with the focus visible; no sideways scroll
-  (`scrollWidth` equal to `clientWidth`); no error in the console (until P6 there is no icon: the 404 of
-  `/favicon.ico` on the first load is known); the list of requests.
+  (`scrollWidth` equal to `clientWidth`); no error in the console, on the first load
+  either; the list of requests.
 - Text at 200 %, at 320 and 390 px: a persistent profile of Chrome with the preference
   `webkit.webprefs.default_font_size: 32`.
 - Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:

@@ -28,6 +28,9 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   share: a new page adds its entry to `shareImages`, runs it on a Mac (it needs Georgia and Chrome) and
   looks at the PNG. The line with the city and the availability is written there and in `index.astro`: a change
   to it edits both and draws again.
+  `node scripts/draw-icons.ts` makes `public/favicon.ico` and `public/apple-touch-icon.png` from
+  `public/favicon.svg`: edit only the SVG and run it again (it needs Chrome, not Georgia). Prettier has no
+  parser for `.svg`: `format:check` skips it, and naming one gives an error.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
   `owner.ts` (name, headline and summary) and `links.ts`; `resume.ts` holds the rest of the CV.
   A text that one page alone uses (the label and the buttons of the home page) is written
