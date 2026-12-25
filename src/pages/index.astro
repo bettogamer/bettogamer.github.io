@@ -1,9 +1,11 @@
 ---
 import ContactCard from '../components/ContactCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import StatCard from '../components/StatCard.astro';
 import { contactLinks } from '../data/links';
 import { owner } from '../data/owner';
 import { featuredProjects } from '../data/projects';
+import { careerStats } from '../data/stats';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
 
@@ -51,6 +53,13 @@ import PageLayout from '../layouts/PageLayout.astro';
             </a>
           </div>
         </div>
+        <ul class="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
+          {careerStats.map((stat) => (
+            <li>
+              <StatCard {...stat} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
     <section

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P1 C1, C2, P3 C1, C4: a visitor reads who this is and finds the buttons, the projects and the contact cards', async ({
+test('P1 C1, C2, P3 C1, C2, C4: a visitor reads who this is and finds the buttons, the figures, the projects and the contact cards', async ({
   page,
 }) => {
   await page.goto('/');
@@ -16,6 +16,23 @@ test('P1 C1, C2, P3 C1, C4: a visitor reads who this is and finds the buttons, t
         - /url: "#projects"
       - link "Get in touch":
         - /url: "#contact"
+      - list:
+        - listitem:
+          - paragraph: Software
+          - paragraph: 20+ years
+          - paragraph: Since 2005, from Java to native mobile
+        - listitem:
+          - paragraph: iOS
+          - paragraph: 16 years
+          - paragraph: From Objective-C in 2010 to SwiftUI
+        - listitem:
+          - paragraph: App Store
+          - paragraph: 4.8/5 rating
+          - paragraph: The smart-home apps where Modes shipped
+        - listitem:
+          - paragraph: GitHub
+          - paragraph: 5 public projects
+          - paragraph: bstack · taintlint · weave · craft · QuantumDungeonTools
       - heading "Projects" [level=2]
       - list:
         - listitem:
