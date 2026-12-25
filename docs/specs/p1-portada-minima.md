@@ -40,3 +40,18 @@ en inglés en una sola página y dice cómo escribirle. Cada cambio que llega a 
 | D5 | Cómo se publica | Con la acción oficial de Astro para GitHub Pages; en un repositorio público no gasta cuota | agent | C6 |
 | D6 | Cómo se comprueba la publicación real | Las reglas de C6 las comprueba una prueba; la dirección pública solo existe tras la primera fusión, y ahí la mira el dueño para dar su veredicto de la fase | agent | C6 |
 | D7 | Texto de la pestaña | "Carlos Gomez · Senior Mobile Engineer" | agent | C4 |
+| D8 | Cómo se comportan los enlaces de la portada | Subrayados, abren en la misma pestaña y con el foco marcado por un borde de 2 px | agent | C1, C2 |
+| D9 | Ancho de la columna de texto | 768 px como máximo | agent | C1 |
+| D10 | Dónde viven los textos que usa una sola página | En la propia página (`src/pages/index.astro`), no en un archivo de datos aparte: regla `easy-to-trace` | agent | internal |
+| D11 | Convenciones del código | Plantilla en `src/layouts/PageLayout.astro`, datos en camelCase al inicio de la página, clases de Tailwind en el marcado, Prettier con comillas simples, TypeScript en modo `strict`, `@types/node` en la 24 como Node | agent | internal |
+| D12 | Avisos de `npm audit` (3 moderados y 2 altos, en `svgo`, que trae Astro) | Se dejan: el único arreglo que ofrece npm baja Astro a la 5, y los avisos tratan de leer documentos hostiles, que este sitio no lee | agent | internal |
+| D13 | Cómo frenan los checks la publicación | Dos trabajos: `check` pasa los checks y sube esa misma construcción, y `deploy` la publica solo si el primero pasó y es un push a `main` (regla `easy-to-trace`: no se construye dos veces). Los checks corren también en cada pull request | agent | C6 |
+| D14 | Qué pasa con dos push seguidos a `main` | Se publican en fila; si se acumulan varios, solo el más nuevo de los que esperan (regla `separate-shared-state`) | agent | C6 |
+| D15 | Publicar a mano desde GitHub, como trae la guía de Astro | No se incluye: solo publica un push a `main` | agent | C6 |
+| D16 | Convenciones de las pruebas | El nombre empieza por el ID del criterio (`C6: ...`) y el archivo se llama como lo que lee; `yaml` para leer el flujo | agent | internal |
+| D17 | Qué serif lleva el título | La del sistema, con la lista de Tailwind (Georgia en Windows); compararla con la referencia queda para P2 | agent | C3 |
+| D18 | Nombres de los colores en el código | Por su papel: `paper`, `ink`, `accent`, `accent-hover`; solo los cuatro de C3, el resto en P2 | agent | C3 |
+| D19 | Cómo se declara el idioma y el título de cada página | El inglés, fijo en la plantilla hasta P7 (regla `easy-to-trace`); el título lo da entero cada página y es obligatorio | agent | C4 |
+| D20 | Qué cuenta como teléfono en la prueba | 7 dígitos o más, juntos o con separadores, o un enlace `tel:`; un rango de años no. Se lee todo el HTML generado, también el de las páginas futuras; si falla, nombra la página y nunca el número, porque el registro de GitHub es público | agent | C5 |
+| D21 | Cómo corre la prueba de navegador | `playwright.config.ts` hace su propia construcción, levanta `preview` y lo apaga; dos tamaños para toda prueba de navegador, `phone` (390x844) y `desktop` (1440x900); si el puerto está ocupado, falla en vez de probar otra construcción. Repite el puerto por defecto en una línea en vez de leerlo de `astro.config.mjs` (regla `easy-to-trace`) | agent | internal |
+| D22 | Dónde corre la prueba de navegador | Solo en `check:full`, en esta máquina; el CI corre `check` y no necesita navegador | agent | internal |

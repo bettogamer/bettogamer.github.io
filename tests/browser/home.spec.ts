@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+
+test('C1, C2: a visitor reads who this is and finds the three contact links', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  // The snapshot checks the order, and `/url` where each link points.
+  await expect(page.getByRole('main')).toMatchAriaSnapshot(`
+    - main:
+      - heading "Carlos Gomez" [level=1]
+      - paragraph: Senior Mobile Engineer · iOS & Android
+      - paragraph: /^Senior mobile engineer with over 20 years .* core to how I work\\.$/
+      - list:
+        - listitem:
+          - link "Email":
+            - /url: mailto:betto.gomez@icloud.com
+        - listitem:
+          - link "LinkedIn":
+            - /url: https://www.linkedin.com/in/c-alberto-gomez/
+        - listitem:
+          - link "GitHub":
+            - /url: https://github.com/bettogamer
+  `);
+
+  for (const name of ['Email', 'LinkedIn', 'GitHub']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name })).toBeFocused();
+  }
+
+  const sidewaysScroll = await page.evaluate(() => {
+    const { scrollWidth, clientWidth } = document.documentElement;
+    return scrollWidth - clientWidth;
+  });
+  expect(sidewaysScroll, 'pixels of sideways scroll').toBe(0);
+});

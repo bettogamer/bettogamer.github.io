@@ -5,5 +5,8 @@
     "screens": [
       "en"
     ]
+  },
+  "ports": {
+    "SITE_PORT": 43210
   }
 }
