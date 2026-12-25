@@ -2,10 +2,9 @@ Next session: prove-it-works
 
 ## Said and not written
 - El dueño pidió seguir con el code review en cuanto cerrara el build. No dijo nada más en esta sesión: ni sobre los textos, ni sobre las imágenes, ni sobre el icono.
+- S1 de la revisión de P6: aceptó que la línea de ciudad, el nombre y el puesto de `scripts/draw-share-images.ts` salgan de `owner.ts`, en el cambio aparte de S1 de P4, que nadie ha abierto. No va en esta rama.
 
 ## Waiting for the owner
-- S1 de la revisión de P6 (la línea de ciudad, el nombre y el puesto están escritos otra vez en `scripts/draw-share-images.ts`): recomiendo pasarlos a `owner.ts` en el mismo cambio aparte de S1 de P4.
-- D25 de la spec: el icono del teléfono tiene las esquinas rectas, porque el teléfono las redondea, y C3 dice "el mismo dibujo". Recomiendo dejarlo así.
 - Lo que ya esperaba respuesta en `docs/handoff/main.md` sigue igual, con N2, N10, N11, N13, N19 y N20.
 
 ## Not verified
