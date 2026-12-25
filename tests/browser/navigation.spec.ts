@@ -20,8 +20,8 @@ test('P2 C1, C2, C3, C6, P3 C5: a visitor goes to Projects, to Contact and back 
   }
   await expect(navigation.getByRole('link')).toHaveText(
     isPhone
-      ? ['Home', 'Projects', 'Contact', /^LinkedIn/]
-      : ['Home', 'Projects', 'Contact'],
+      ? ['Home', 'CV', 'Projects', 'Contact', /^LinkedIn/]
+      : ['Home', 'CV', 'Projects', 'Contact'],
   );
   await expect(navigation.getByRole('link', { name: 'Home' })).toHaveAttribute(
     'aria-current',
@@ -66,6 +66,9 @@ test('P2 C1, C2, C3, C6, P3 C5: a visitor goes to Projects, to Contact and back 
           - listitem:
             - link "Home":
               - /url: /
+          - listitem:
+            - link "CV":
+              - /url: /cv
           - listitem:
             - link "Projects":
               - /url: /#projects

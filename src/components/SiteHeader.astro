@@ -2,9 +2,12 @@
 import { linkedInLink, navigationLinks } from '../data/links';
 import { owner } from '../data/owner';
 
+// The built page has the address `/cv/`, and `dev` has `/cv`.
+const currentPath = Astro.url.pathname.replace(/(?<=.)\/$/, '');
+
 const pageLinks = navigationLinks.map((link) => ({
   ...link,
-  isCurrent: link.href === Astro.url.pathname,
+  isCurrent: link.href === currentPath,
 }));
 ---
 
