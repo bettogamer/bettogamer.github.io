@@ -31,8 +31,8 @@ class order), build, and the tests of `tests/integration` and `tests/contract`. 
 `npm run check:full` adds the browser test.
 
 `tests/integration/pages.test.ts` fails when a generated page has a phone number or an email other than
-the contact one. It reads `dist/` only, and in it the pages and
-  every PDF: not the sources, the docs or the history.
+the contact one. It reads `dist/` only, and in it the pages and every PDF: not the
+sources, the docs or the history.
 
 ## What hurts
 
@@ -50,8 +50,8 @@ the contact one. It reads `dist/` only, and in it the pages and
 - **Words the owner did not write.** Texts about the owner are word for word those of the CV
   (`gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`, which only
   reads). That file has a phone number: quote nothing else of it.
-  The CV wraps its lines, marks bold with `**`, italics with `*` and code with backticks, and ends each bold title with a full stop: join the lines
-  and strip the markdown before comparing. A short label or a shortened description that the decisions
+  The CV wraps its lines, marks bold with `**`, italics with `*` and code with backticks, and ends each
+  bold title with a full stop: join the lines and strip the markdown before comparing. A short label or a shortened description that the decisions
   table of the spec agrees is not a finding.
 - **A visitor who cannot use it.** Links and buttons reachable with the keyboard and with a visible
   focus; no sideways scroll at 390 px.
