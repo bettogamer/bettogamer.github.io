@@ -103,7 +103,6 @@ import { externalArrow, linkedInUrl, navigation } from '../data/site';
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || menu.hidden) return;
     setMenuOpen(false);
-    // The scroll padding of the page would otherwise take a focus in the header to the top.
-    button.focus({ preventScroll: true });
+    button.focus();
   });
 </script>

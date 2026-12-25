@@ -1,4 +1,22 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+// The outline is painted 2 px away from the link and is 2 px wide.
+const outline = 4;
+
+// The link has the focus, and neither the header nor the window cuts it or its outline.
+async function expectSeen(page: Page, link: Locator) {
+  await expect(link).toBeFocused();
+  const { width, height } = page.viewportSize()!;
+  const headerBox = (await page.getByRole('banner').boundingBox())!;
+  const box = (await link.boundingBox())!;
+  const where = `${await link.innerText()} at ${width}x${height}`;
+  expect
+    .soft(box.y - outline, `top of ${where}`)
+    .toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+  expect
+    .soft(box.y + box.height + outline, `bottom of ${where}`)
+    .toBeLessThanOrEqual(height);
+}
 
 test('C1, C2, C3: a visitor goes to Contact and back to the top from the header', async ({
   page,
@@ -16,19 +34,12 @@ test('C1, C2, C3: a visitor goes to Contact and back to the top from the header'
   const link = (name: string) =>
     header.getByRole('link', { name, exact: true });
 
-  // Not `locator.click()`: on the sticky header it scrolls the page to the top.
-  async function click(target: Locator) {
-    await expect(target).toBeVisible();
-    const box = (await target.boundingBox())!;
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  }
-
   async function follow(name: string) {
     if (onPhone) {
       await expect(link(name)).toBeHidden();
-      await click(openMenu);
+      await openMenu.click();
     }
-    await click(link(name));
+    await link(name).click();
     if (onPhone) await expect(link(name)).toBeHidden();
   }
 
@@ -51,7 +62,7 @@ test('C1, C2, C3: a visitor goes to Contact and back to the top from the header'
   await expect(title).not.toBeInViewport();
 
   if (onPhone) {
-    await click(openMenu);
+    await openMenu.click();
     await expect(closeMenu).toHaveAttribute('aria-expanded', 'true');
     // Into the menu, so that the focus has somewhere to return from.
     await page.keyboard.press('Tab');
@@ -68,9 +79,6 @@ test('C2: the link with the focus is seen whole, with its outline, also with the
   viewport,
 }, { project }) => {
   test.skip(project.name !== 'phone', 'the menu is only on narrow windows');
-  // The outline is painted 2 px away from the link and is 2 px wide.
-  const outline = 4;
-
   // The second size is a narrow window on a computer, low enough to hide two cards.
   for (const size of [viewport!, { width: 720, height: 450 }]) {
     await page.setViewportSize(size);
@@ -82,33 +90,68 @@ test('C2: the link with the focus is seen whole, with its outline, also with the
     const linkedIn = main.getByRole('link', { name: 'LinkedIn' });
     const gitHub = main.getByRole('link', { name: 'GitHub' });
 
-    async function expectSeen(link: Locator) {
-      await expect(link).toBeFocused();
-      const headerBox = (await header.boundingBox())!;
-      const box = (await link.boundingBox())!;
-      const where = `${await link.innerText()} at ${size.width}x${size.height}`;
-      expect
-        .soft(box.y - outline, `top of ${where}`)
-        .toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
-      expect
-        .soft(box.y + box.height + outline, `bottom of ${where}`)
-        .toBeLessThanOrEqual(size.height);
-    }
-
     await header.getByRole('button', { name: 'Open menu' }).focus();
     await page.keyboard.press('Enter');
     // Home, Contact and LinkedIn of the menu.
     for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
     for (const card of [email, linkedIn, gitHub]) {
       await page.keyboard.press('Tab');
-      await expectSeen(card);
+      await expectSeen(page, card);
     }
 
     await footer.getByRole('link').last().focus();
     for (let i = 0; i < 3; i++) await page.keyboard.press('Shift+Tab');
     for (const card of [gitHub, linkedIn, email]) {
       await page.keyboard.press('Shift+Tab');
-      await expectSeen(card);
+      await expectSeen(page, card);
     }
+  }
+});
+
+test('C2: going back with the keyboard, each contact card is seen whole, with its outline', async ({
+  page,
+}, { project }) => {
+  const sizes =
+    project.name === 'phone'
+      ? [500, 560, 664, 760].map((height) => ({ width: 390, height }))
+      : [{ width: 1440, height: 400 }];
+
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await page.getByRole('contentinfo').getByRole('link').first().focus();
+    for (const name of ['GitHub', 'LinkedIn', 'Email']) {
+      await page.keyboard.press('Shift+Tab');
+      await expectSeen(
+        page,
+        page.getByRole('main').getByRole('link', { name }),
+      );
+    }
+  }
+});
+
+test('C2: going back with the keyboard from the cards to the header does not move the page', async ({
+  page,
+  viewport,
+}, { project }) => {
+  await page.setViewportSize({ width: viewport!.width, height: 400 });
+  await page.goto('/');
+  const header = page.getByRole('banner');
+  const link = (name: string) =>
+    header.getByRole('link', { name, exact: true });
+  const identity = header.getByRole('link', { name: 'Carlos Gomez' });
+  const controls =
+    project.name === 'phone'
+      ? [header.getByRole('button', { name: 'Open menu' }), identity]
+      : [link('LinkedIn'), link('Contact'), link('Home'), identity];
+  const scrollY = () => page.evaluate(() => window.scrollY);
+
+  await page.getByRole('main').getByRole('link', { name: 'Email' }).focus();
+  const before = await scrollY();
+  expect(before, 'the page is scrolled at the cards').toBeGreaterThan(0);
+  for (const control of controls) {
+    await page.keyboard.press('Shift+Tab');
+    await expect(control).toBeFocused();
+    expect(await scrollY(), 'scroll of the page').toBe(before);
   }
 });

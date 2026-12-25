@@ -14,6 +14,22 @@
   --font-serif: Georgia, ui-serif, Cambria, 'Times New Roman', Times, serif;
 }
 
+/*
+  Keeps the header from covering the link that has the focus: its height and the focus outline are
+  69 px, or 210 px with the menu open. It is on the links and not on the page because there it
+  would also scroll the page when the focus goes to the header.
+*/
+@layer base {
+  :is(main, footer) a {
+    scroll-margin-top: 72px;
+  }
+  @variant max-lg {
+    html:has(#menu:not([hidden])) :is(main, footer) a {
+      scroll-margin-top: 212px;
+    }
+  }
+}
+
 @utility bg-grid {
   --grid-line: --alpha(var(--color-ink) / 4%);
   background-image:
