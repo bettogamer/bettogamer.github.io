@@ -58,3 +58,4 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D20 | Cómo empuja el menú con la página ya bajada | Sin el anclaje de desplazamiento del navegador en `<html>`: con él, Chrome compensa y el menú tapa el texto | agent | C3 |
 | D21 | Detalles del menú | Escape lo cierra esté donde esté el foco; el icono pasa de tres líneas a una cruz; la página actual va en negro, como en el computador. Sin JavaScript el botón no hace nada y quedan las tarjetas | agent | C3 |
 | D22 | Convenciones del menú | El script de un componente va en su mismo `.astro`; abierto o cerrado cambia solo en `setMenuOpen`; la página actual se calcula una vez para las dos navegaciones (`domain-in-one-place`) | agent | internal |
+| D23 | Cómo se evita que el foco en la cabecera mueva la página | Los elementos de la cabecera anulan para sí los 72 px de D18, que se queda; el valor vive en `PageLayout.astro` y en `SiteHeader.astro`, y se cambian juntos | agent | C2, C3 |

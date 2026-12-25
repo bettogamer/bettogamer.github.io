@@ -92,6 +92,7 @@ Simpler than what follows, and with a true 390 px: a script in the temporary fol
 `@playwright/test` installed here, with `channel: 'chrome'`.
 To check an anchor, the focus or the fixed header, use a short window (300 to 450 px high): when the
 page fits the window nothing scrolls and a defect does not show.
+A change to the scroll padding or margins is also checked with Page Down: no text may stay under the header.
 Playwright's `click()` may scroll the page by itself when the target is in the fixed header: to measure
 scroll positions use `page.mouse`.
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
