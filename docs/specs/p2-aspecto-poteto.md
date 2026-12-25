@@ -50,3 +50,6 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D12 | Tono de "@bettogamer" en la cabecera | El apagado `#57534e`: el gris más claro de la referencia no está en el plan | agent | C1 |
 | D13 | Dónde se definen los enlaces que comparten cabecera, menú, tarjetas y pie | Una sola vez, en `src/data/links.ts` (`data-shape-first`) | agent | internal |
 | D14 | Convenciones del código | Componentes en `src/components/` con PascalCase; colores `surface`, `surface-2`, `muted` y `line`; foco con contorno de tinta de 2 px; la flecha "↗" no la lee el lector de pantalla | agent | internal |
+| D15 | Desde qué ancho van las tarjetas en una fila | 1024 px, como D6: a 640 px el correo no cabe en tres columnas | agent | C5 |
+| D16 | Aspecto del dato y de la tarjeta al pasar | El dato en monoespaciada y tono apagado; al pasar, el borde se oscurece como en el botón de LinkedIn | agent | C5 |
+| D17 | Convenciones de las secciones | `<section id>` con el ancho y los márgenes de D10; los contactos y su orden, en `contactLinks` (`data-shape-first`) | agent | internal |
