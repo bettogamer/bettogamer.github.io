@@ -152,6 +152,9 @@ From `/#contact`, "Home" loads the page again: a test waits for the URL and the 
 
 ## Gotchas
 
+- `<html>` keeps room for the fixed header (`scroll-pt-*`), with a second value while the phone menu is open.
+  That value depends on the number of links in the menu: a phase that adds one raises it, or a focused link
+  ends up under the header.
 - Astro drops the space between `{label}` and a following `{condition && <span>}`: put it inside the span.
 - `element.hidden` is typed `boolean | 'until-found'`: `astro check` rejects it where a boolean goes.
 - A bare "↗" is painted as a blue emoji on Windows and iOS: use `externalArrow` of `src/data/site.ts`.
