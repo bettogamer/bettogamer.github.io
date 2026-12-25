@@ -10,7 +10,8 @@ const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-pt-16">
+{/* Without scroll anchoring, opening the menu pushes the page down also after scrolling. */}
+<html lang="en" class="scroll-pt-16 [overflow-anchor:none]">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
