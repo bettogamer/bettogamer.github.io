@@ -45,6 +45,8 @@ await page.goto('http://localhost:43210/');
 ```
 
 - Viewports: `phone` 390x844 and `desktop` 1440x900. Every criterion a visitor sees, at both.
+- What happens around the fixed header (focus, the jump to Contact) is also looked at in low windows:
+  390 px wide with heights 500, 560, 664 and 760, and 1440x400. The two viewports hide it.
 - Handles: roles and names (`getByRole('link', { name: 'LinkedIn' })`), not classes.
 - For every walk: the keyboard alone (Tab, Shift+Tab, Enter) with the focus visible; no sideways scroll
   (`scrollWidth` equal to `clientWidth`); no error in the console (until P6 there is no icon: the 404 of
@@ -63,7 +65,8 @@ await page.goto('http://localhost:43210/');
 ## Evidence
 
 In the folder `proof.js start` gives. For each criterion and viewport: a screenshot of the whole page
-after the action (`fullPage: true`), named `<criterion>-<viewport>.png`; and, for what an image does not
+after the action (`fullPage: true`, scrolled to the top first, or the header is painted out of place; to
+show a scrolled page, a capture of the window), named `<criterion>-<viewport>.png`; and, for what an image does not
 show (addresses, computed colours, fonts, requests, HTTP codes), a text file with the values read. The
 pages are short: the images can be opened as they are.
 

@@ -90,9 +90,8 @@ Chrome does not make a window narrower than about 500 px: a 390 px capture taken
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
 In Git Bash, stopping the shell of `npx astro preview` leaves its `node` listening: look for it by the
 port, confirm it is yours and stop that one.
-Playwright's `locator.click()` on the header takes a scrolled page back to the top, because of the
-`scroll-pt-16` of `<html>`: there use `page.mouse.click(x, y)`. Give captures an absolute path,
-and scroll to the top before a `fullPage` one: the header is painted where it was.
+Give captures an absolute path, and scroll to the top before a `fullPage` one: the header is
+painted where it was.
 To look at scrolling, use a short window too (1440x500): in a tall one the home may fit whole.
 The shortest way to do all of this: a throwaway script in the temporary folder with the installed
 `@playwright/test` and `channel: 'chrome'` (viewport, hover, focus, computed styles, captures).
@@ -152,8 +151,10 @@ From `/#contact`, "Home" loads the page again: a test waits for the URL and the 
 
 ## Gotchas
 
-- `<html>` keeps room for the fixed header (`scroll-pt-*`), with a second value while the phone menu is open.
-  That value depends on the number of links in the menu: a phase that adds one raises it, or a focused link
+- The room for the fixed header is a `scroll-margin-top` on the links of `main` and `footer`, in `global.css`,
+  with a second value while the phone menu is open. Never `scroll-padding` on `<html>`: it moves the page when
+  the focus goes to the header. A new section that is an anchor carries `scroll-mt-16`; a button or a form field
+  in `main` is added to the rule of the links. The second value depends on the number of links in the menu: a phase that adds one raises it, or a focused link
   ends up under the header.
 - Astro drops the space between `{label}` and a following `{condition && <span>}`: put it inside the span.
 - `element.hidden` is typed `boolean | 'until-found'`: `astro check` rejects it where a boolean goes.
