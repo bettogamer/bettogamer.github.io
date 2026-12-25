@@ -141,6 +141,8 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
 It also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
+`navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
+links updates it. A browser test closes the build, so `build.js red` and `green` do not apply to it.
 
 ## Never
 
