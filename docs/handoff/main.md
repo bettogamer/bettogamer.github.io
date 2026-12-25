@@ -1,29 +1,31 @@
-Next session: nothing is under way
+Next session: build-from-spec, on opus
 
 ## Said and not written
 
-- P1 está abierta y su spec aprobada (`docs/specs/p1-portada-minima.md`, commit `e03564a`): lo que sigue es construirla con `build-from-spec`, en opus, aunque `next.js` diga NONE porque falta `package.json`.
 - El dueño descartó crear una organización `betto-gomez` para tener otra dirección: se queda con `bettogamer.github.io` (D4 del plan).
+- Pidió la segunda cuenta de GitHub fuera del historial: ningún documento, commit o pull request la nombra.
+- Un "sí" a abrir el pull request no vale como permiso de push: el hook `no-push` pide que su mensaje diga "push".
 
 ## Waiting for the owner
 
-- Crear el repositorio público `bettogamer.github.io` y activar Pages (fuente: "GitHub Actions"): es lo primero que sale a internet; recomiendo hacerlo con `gh` al entregar P1, con su confirmación en ese momento.
-- Si la ciudad, la zona horaria y la disponibilidad remota del CV entran en la portada: recomiendo sumarlas al contrato de P3; no lo ha respondido.
+- Si la ciudad, la zona horaria y la disponibilidad remota del CV entran en la portada: recomiendo sumarlas a P3; no lo ha respondido.
+- La etiqueta sobre el título y los botones bajo el resumen que tiene la referencia: propuestos para P3 en la spec de P2; no lo ha comentado.
+- N2: la spec de P2 la resuelve en C5; se cierra con `notes.js answer N2 --fixed <commit>` cuando esté construida.
+- El respaldo `.git/before-account-rewrite.bundle` aún contiene el nombre de la segunda cuenta: recomiendo borrarlo; se le dijo que puede hacerlo cuando quiera.
 
 ## Not verified
 
-- Tailwind 4.3.5 dentro de Astro 7.5.3, Prettier con su plugin de Astro y el despliegue: nada de eso se instaló ni se ejecutó. Sí se midió `astro check` y `astro build` con Astro 7.5.3 y TypeScript 6.0.3, en Windows y con una página de prueba.
-- El flujo de despliegue solo se leyó, por un subagente, en la guía de Astro para GitHub Pages: `actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`, `site` puesto y sin `base`, con `package-lock.json` en el repositorio. Falta ver cómo hace que los checks frenen la publicación (C6).
-- `npm install` de Astro, TypeScript 6 y `@astrojs/check` avisó de vulnerabilidades (`npm audit`); nadie miró cuáles.
-- Si `build-from-spec` arranca sin un `package.json` con `check`: no se probó.
-- Los colores de la sección Referencia del plan se sacaron del CSS de poteto.fyi con un script; nadie los comparó a ojo con la página.
+- En qué navegador o teléfono miró el dueño P1: no lo dijo.
+- Que Georgia sea la serif de la referencia en Mac y iPhone: solo se comparó en Chrome para Windows. Allí su lista pone primero una serif china.
+- El menú de la referencia se vio abrirse a 390 px; no se probó cómo cierra ni qué hace entre 390 y 1440 px. Los 1024 px de D6 salen de su clase `lg:`.
+- `withastro/action` instala con `npm install`, no con `npm ci`: un `package-lock.json` desfasado no haría fallar el CI. Nadie decidió si importa.
+- Que un check fallido frene la publicación en GitHub: solo lo comprueba una prueba que lee el flujo; allí no ha fallado ninguno.
 
 ## Before touching
 
-- El repositorio es solo local (rama `main`, sin remoto): nada se publicó y `bettogamer.github.io` no existe en GitHub.
-- La carpeta local se llama `Me`; el remoto tiene que llamarse exactamente `bettogamer.github.io` para servirse en la raíz.
-- El correo anónimo de GitHub está puesto en la configuración local de git de esta copia: en otra máquina o en un clon nuevo hay que ponerlo antes del primer commit.
-- Instalar `typescript` sin versión trae la 7 y `@astrojs/check` la rechaza: pedir `typescript@6`.
-- `astro check` sin `@astrojs/check` instalado se queda preguntando y termina con código 0: no tomarlo por un check que pasó.
-- En esta máquina hay Node v24.18.0 y npm 11.16.0; pnpm y bun no están instalados.
-- Las copias de poteto.fyi eran temporales: volver a bajarlas con `curl` y reducirlas con un script, no leer el HTML crudo (89 KB la portada).
+- Cada push a `main` publica el sitio, también si solo cambia documentación; tarda un minuto aproximado.
+- Pages quedó con GitHub Actions como origen. GitHub lo había activado solo, en un modo que publica la rama tal cual: no volver a `legacy`.
+- El correo anónimo de GitHub está en la configuración local de git de esta copia: en un clon nuevo hay que ponerlo antes del primer commit.
+- En `gh` hay más de una cuenta: tiene que estar activa `bettogamer`.
+- No aplicar `npm audit fix --force`: baja Astro a la 5 (D12 de la spec de P1).
+- Las capturas de poteto.fyi eran temporales: volver a hacerlas con Playwright y `channel: 'chrome'`; no leer su HTML crudo.
