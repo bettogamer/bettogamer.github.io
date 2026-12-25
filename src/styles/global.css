@@ -10,4 +10,13 @@
   --color-line-strong: #d6cec2;
   --color-accent: #c2410c;
   --color-accent-hover: #9a3412;
+  --font-serif: Georgia, ui-serif, Cambria, 'Times New Roman', Times, serif;
+}
+
+@utility bg-grid {
+  --grid-line: --alpha(var(--color-ink) / 4%);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
