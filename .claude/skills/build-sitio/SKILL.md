@@ -193,6 +193,7 @@ port free. What a failed run leaves is in `.gitignore`, which Prettier reads too
 `home.spec.ts` also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
 `navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, and the whole footer: a phase that adds navigation or footer
 links updates it.
+`cv.spec.ts` also pins where "Projects" of the header goes, and `home.spec.ts` the whole home page and its Tab order.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
 (`full-home.spec.ts`: the buttons of the home page down to their sections, a project card out to its
 address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the home page to `/cv`, one section, the header there and back, the

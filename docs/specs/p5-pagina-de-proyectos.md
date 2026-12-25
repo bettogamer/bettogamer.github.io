@@ -70,3 +70,4 @@ de la portada.
 | D28 | Qué va sobre la cuadrícula en `/projects` | Solo el título y la entrada, con las medidas de la cabecera de `/cv` (D17 de P4). El filtro, la cuenta y las tarjetas van debajo, sobre el fondo liso y a 32 px, como en la página de listado de la referencia | agent | C1 |
 | D29 | Cómo dice un enlace de tarjeta su proyecto a un lector de pantalla | Con `aria-label`, "<proyecto> on <sitio>": el texto a la vista sigue siendo "GitHub ↗" | agent | C3 |
 | D30 | Cómo se nota el ratón sobre un enlace de tarjeta | Pasa a naranja, como los enlaces del pie. D10 de P3 se lee como el texto en reposo: ninguno va en naranja sin el ratón encima | agent | C3 |
+| D31 | Cómo es "All projects →" en la portada | Como los enlaces de las tarjetas: 14 px, negro y naranja con el ratón encima, a la altura del título. Un lector de pantalla lee "All projects", sin la flecha. Con la letra al 200 % en el teléfono baja a la línea siguiente | agent | C6 |
