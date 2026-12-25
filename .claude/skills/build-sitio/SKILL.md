@@ -161,6 +161,8 @@ The owner decided it (D1 and D31 of the spec of P4). The CV repository is cloned
   tracks carry the phone: they are never copied into this repository, not even for a moment. To see the
   check fail on a phone, use a copy of `dist/` in the temporary folder, or a PDF made there with an
   invented number.
+- To prove that an input left the PDFs of the applications as they were, compile both before and after the
+  edit into the temporary folder with the same `SOURCE_DATE_EPOCH`, and compare them with `cmp`.
 - Look at its text and its links (`tel:`) before `git add`: the history is public.
 - CI runs on Ubuntu without `pdftotext`: a test that reads the PDF uses a development dependency.
 
