@@ -58,7 +58,7 @@ const template = `<!doctype html>
   #line { font-size: 30px; line-height: 40px; color: var(--color-muted); }
   footer { position: relative; padding-top: 18px; border-top: 2px solid var(--color-line); }
   #domain { font-size: 24px; line-height: 32px; font-weight: 700; }
-  #place { margin-top: 4px; font-size: 21px; line-height: 30px; color: var(--color-muted); }
+  #place { margin-top: 4px; font-size: 28px; line-height: 40px; color: var(--color-muted); }
   #dot { position: absolute; top: 26px; right: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent); }
 </style>
 <p id="label"></p>
