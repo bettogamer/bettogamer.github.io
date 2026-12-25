@@ -68,6 +68,10 @@ the contact one. It reads `dist/` only: not the sources, the docs, the PDF or th
 
 ## Gotchas
 
+- On macOS each shell starts with `. ~/.nvm/nvm.sh && nvm use 24`: with the default Node, Astro and
+  Playwright stop.
+- `npm run check` builds too, so it also goes in the clone, not in the repository.
+- `toMatchAriaSnapshot` tolerates extra items: it does not prove that something is the only one.
 - Ignore `dist/`, `.astro/`, `node_modules/`, `test-results/` and `package-lock.json`.
 - The public address and the workflow on GitHub do not exist until the first merge: that they are
   unproven is known, not a finding.
