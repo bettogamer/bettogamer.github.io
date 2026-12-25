@@ -56,3 +56,6 @@ la cabecera y desde la portada, y un botón descarga el PDF de dos páginas, sin
 | D13 | Cómo se llama el interruptor del CV | `--input phone=false`; sin él, el PDF de las postulaciones sale idéntico | agent | C2, C8 |
 | D14 | Con qué se lee el PDF en los checks | `pdfjs-dist`, dependencia de desarrollo: el CI no trae `pdftotext`. La prueba vive en `pages.test.ts` para que la regla del teléfono exista una sola vez (`domain-in-one-place`) | agent | C8 |
 | D15 | Dónde van los archivos que se sirven tal cual | En `public/`, dentro de la carpeta de su ruta (`public/cv/`) | agent | internal |
+| D16 | Dónde viven el resumen y los datos del currículum | El resumen en `src/data/owner.ts`, que leen la portada y `/cv`; lo demás en `src/data/resume.ts` (`data-shape-first`, D11) | agent | C1, C7 |
+| D17 | Medidas de la cabecera de `/cv` | Las de las páginas interiores de la referencia: título 30/36 px, línea en monoespaciada 12 px, resumen 14/16 px en 896 px de ancho, botones de 12 px con esquinas de 12 px; la fila empieza a 640 px. La línea usa el gris apagado del sitio, más oscuro que el de la referencia | agent | C1 |
+| D18 | Direcciones de las secciones | `/cv#skills`, `/cv#experience`, `/cv#education` y `/cv#languages` | agent | C1 |
