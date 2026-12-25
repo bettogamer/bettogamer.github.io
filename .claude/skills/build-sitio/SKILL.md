@@ -17,6 +17,8 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
   Tailwind and the colours, once, as `@theme` tokens.
 - `src/components/`: the parts of a page, in PascalCase. The header lives in `PageLayout`.
+- A block of a page is a `<section>` with its own container inside, the same as the header
+  (`mx-auto max-w-6xl px-4 sm:px-6`): `<main>` has no width or padding.
 - `src/data/site.ts`: the links and the arrow that more than one part of a page uses.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the

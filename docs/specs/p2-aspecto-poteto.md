@@ -50,3 +50,5 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D12 | Dónde se abre LinkedIn | En la misma pestaña, como en P1 | agent | C1, C5 |
 | D13 | Dónde viven los enlaces que comparten cabecera, menú y pie | En `src/data/site.ts` (`data-shape-first`), con nombres en camelCase | agent | internal |
 | D14 | Convenciones del código | Componentes en `src/components/`, en PascalCase; la cabecera va en `PageLayout`, así toda página la recibe; colores nuevos como tokens `surface`, `surface-muted`, `muted`, `line` y `line-strong`; "↗" no se lee en el lector de pantalla | agent | internal |
+| D15 | Qué va en el tono apagado y hasta dónde llega la cuadrícula | Solo el resumen va apagado, el titular sigue en negro; la cuadrícula cubre el bloque de arriba, a todo el ancho y con una línea fina debajo, como la referencia | agent | C4 |
+| D16 | Cómo se arma cada bloque de la página | Una `<section>` con su propio contenedor, del mismo ancho que la cabecera; la cuadrícula es la utilidad `bg-grid` y la serif el token `--font-serif` | agent | internal |
