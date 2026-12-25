@@ -126,6 +126,8 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 - `tests/unit/`, `tests/integration/` (what the build generated), `tests/contract/` (the workflow
   and other configuration that an outside service reads), `tests/browser/`. File `<name>.test.ts`;
   browser `<name>.spec.ts`.
+- An integration test reads the generated HTML as text, with regular expressions: no HTML parser is installed.
+- The IDs of the criteria repeat in every phase: a test name starts with its phase (`P5 C8: ...`).
 - A contract test reads the YAML with a parser (`yaml`, a development dependency), not with regular
   expressions, and asserts the rule (which event, which branch, which job waits for which), not
   the text of the file.

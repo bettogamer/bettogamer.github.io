@@ -59,3 +59,7 @@ de la portada.
 | D17 | Qué flecha lleva "All projects" | "→": abre otra página del sitio. "↓" ya quiere decir "baja en esta página" y "↗" "sale del sitio" (D8 de P4) | agent | C6 |
 | D18 | Qué ve quien llega sin JavaScript | Las seis tarjetas: están en el HTML y el filtro solo las oculta después | agent | C8 |
 | D19 | Dónde viven los proyectos | Una sola vez, en una colección (`data-shape-first`): `/projects` la recorre entera, la portada toma de ella sus tres destacados, y las cuentas de los botones salen de ella | agent | internal |
+| D20 | Cómo toma la portada sus tres destacados de la colección (D19) | `projects` son los `featuredProjects` seguidos de los otros tres; cada proyecto sigue escrito una sola vez. Así la tarjeta de la portada tiene siempre un enlace que abrir, el primero de los suyos (`domain-in-one-place`) | agent | internal |
+| D21 | Qué puede llevar un proyecto al pie | Al menos un enlace, o una nota: el tipo no admite las dos cosas ni ninguna (`types-reject-impossible`) | agent | internal |
+| D22 | Qué medidas tiene la etiqueta del tipo | Relleno de 2 y 8 px y esquinas de 4 px, como las etiquetas pequeñas de la referencia | agent | C2 |
+| D23 | Convenciones que fijó la primera entrega | La tarjeta de `/projects` es `ProjectDetailCard`; los tipos y sus textos viven en `projectTypes`; el nombre del proyecto es `name`; en `/projects` cada nombre es un `h2`; las pruebas llevan la fase delante ("P5 C8") | agent | internal |
