@@ -1,6 +1,7 @@
 # La portada con el aspecto de poteto.fyi
 
 Spec: approved 2026-12-24 20:16 · criteria 5d6b42e1adef
+Landed: 2026-12-25 · https://github.com/bettogamer/bettogamer.github.io/pull/2
 Phase: P2
 
 Hoy la portada dice quién es Carlos Gomez, pero es una columna de texto sin cabecera ni pie, y quien
