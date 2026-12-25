@@ -138,6 +138,22 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 - Every link and button works with the keyboard and shows its focus.
 - The code is in English; what a visitor reads is in English too until P7.
 
+## The published PDF
+
+The owner decided it (D1 of the spec of P4). The CV repository is cloned at `../CV`, branch `dev`.
+
+- The only thing written there is an input of `cv/CV.typ` that leaves the phone out, off by default, so
+  that `make` keeps giving the PDFs of the applications. One local commit with that file alone, in the
+  style of its `git log`; never a push, and nothing else of that repository is read or touched. If
+  `cv/CV.typ` has changes of someone else, stop and say so.
+- The file is generated into the temporary folder, never into `../CV/cv/`, with
+  `typst compile --input compact=true` plus the new input, and copied here. The PDFs that `../CV` already
+  tracks carry the phone: they are never copied into this repository, not even for a moment. To see the
+  check fail on a phone, use a copy of `dist/` in the temporary folder, or a PDF made there with an
+  invented number.
+- Look at its text and its links (`tel:`) before `git add`: the history is public.
+- CI runs on Ubuntu without `pdftotext`: a test that reads the PDF uses a development dependency.
+
 ## The workflow
 
 One file, `.github/workflows/deploy.yml`. The checks run on every pull request and on a push to
@@ -174,7 +190,8 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
 ## Never
 
 - Push, create a repository, turn on Pages or change anything on GitHub: that is the owner's.
-- Write to the CV repository, or bring here anything of it other than the text of the CV.
+- Write to the CV repository, or bring here anything of it other than the text of the CV and the PDF
+  without the phone. The one exception is the section "The published PDF".
 - Copy files or content of poteto.fyi, or read its raw HTML: it is measured and captured with Playwright.
 
 ## Gotchas
