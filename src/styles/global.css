@@ -2,7 +2,12 @@
 
 @theme {
   --color-paper: #faf8f4;
+  --color-surface: #fff;
+  --color-surface-muted: #f3efe8;
   --color-ink: #171614;
+  --color-muted: #57534e;
+  --color-line: #e5dfd5;
+  --color-line-strong: #d6cec2;
   --color-accent: #c2410c;
   --color-accent-hover: #9a3412;
 }
