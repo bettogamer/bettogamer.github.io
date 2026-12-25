@@ -87,6 +87,8 @@ the page at 390 and 1440 px with the Chrome of this machine
 Chrome does not make a window narrower than about 500 px: a 390 px capture taken with
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
+The shortest way to do all of this: a throwaway script in the temporary folder with the installed
+`@playwright/test` and `channel: 'chrome'` (viewport, hover, focus, computed styles, captures).
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
 through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runtime.evaluate`,
 `Input.dispatchMouseEvent`, `CSS.getPlatformFontsForNode`, `Network.enable`,
@@ -130,6 +132,8 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that the links of the header do not count.
+It holds a snapshot of `<main>`: a slice that changes the content of the home updates it, and runs
+`npm run check:full`, because `check` does not run it.
 
 ## Never
 
