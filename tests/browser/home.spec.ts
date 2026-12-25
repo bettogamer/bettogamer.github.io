@@ -47,6 +47,8 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
           - heading "Brings AI into the development process itself" [level=3]
           - paragraph: Wrote the Claude Code agents, and built with my team lead the skills and automated CI review step, that my last iOS team used, while completing an MSc in AI-driven software product development (97.5/100 average) and publishing open-source developer tooling built the same way.
       - heading "Projects" [level=2]
+      - link "All projects":
+        - /url: /projects
       - list:
         - listitem:
           - link /^bstack /:
@@ -85,6 +87,7 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
     /^See projects/,
     /^View CV/,
     /^Get in touch/,
+    /^All projects/,
     /^bstack/,
     /^taintlint/,
     /^weave/,

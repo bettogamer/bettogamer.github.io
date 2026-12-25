@@ -37,7 +37,7 @@ test('P4 C7, C1, C6, C2: a recruiter opens the CV from the home page and from th
   await expectCvPage();
 
   await chooseInHeader('Projects');
-  await expect(page).toHaveURL('/#projects');
+  await expect(page).toHaveURL(/\/projects\/?$/);
   await chooseInHeader('CV');
   await expectCvPage();
 

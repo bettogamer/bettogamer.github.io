@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P2 C1, C2, C3, C6, P3 C5: a visitor goes to Projects, to Contact and back with the header, and ends at the footer', async ({
+test('P2 C1, C2, C3, C6, P3 C5, P5 C6: a visitor goes to the projects page, to Contact and back with the header, and ends at the footer', async ({
   page,
 }, { project }) => {
   // In a short window the page has to scroll, so a header that covers the title shows.
@@ -32,23 +32,35 @@ test('P2 C1, C2, C3, C6, P3 C5: a visitor goes to Projects, to Contact and back 
     'https://www.linkedin.com/in/c-alberto-gomez/',
   );
 
-  for (const name of ['Projects', 'Contact']) {
-    if (isPhone && (await navigation.isHidden())) await menuButton.click();
-    await navigation.getByRole('link', { name }).press('Enter');
-    if (isPhone) {
-      await expect(navigation).toBeHidden();
-      await expect(menuButton).toBeVisible();
-    }
-    const title = page.getByRole('heading', { name, exact: true });
-    await expect(title).toBeInViewport({ ratio: 1 });
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-    const headerBox = (await header.boundingBox())!;
-    const titleBox = (await title.boundingBox())!;
-    expect(headerBox.y, 'top of the header after scrolling').toBe(0);
-    expect(titleBox.y, `top of the ${name} title`).toBeGreaterThanOrEqual(
-      headerBox.y + headerBox.height,
-    );
-  }
+  const expectMenuClosed = async () => {
+    if (!isPhone) return;
+    await expect(navigation).toBeHidden();
+    await expect(menuButton).toBeVisible();
+  };
+
+  await navigation.getByRole('link', { name: 'Projects' }).press('Enter');
+  await expect(page).toHaveURL(/\/projects\/?$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
+  await expectMenuClosed();
+  // The computer and the phone each have their own list of links, one of them hidden.
+  await expect(header.locator('nav [aria-current="page"]')).toHaveText([
+    'Projects',
+    'Projects',
+  ]);
+
+  if (isPhone) await menuButton.click();
+  await navigation.getByRole('link', { name: 'Contact' }).press('Enter');
+  await expect(page).toHaveURL('/#contact');
+  await expectMenuClosed();
+  const title = page.getByRole('heading', { name: 'Contact', exact: true });
+  await expect(title).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  const headerBox = (await header.boundingBox())!;
+  const titleBox = (await title.boundingBox())!;
+  expect(headerBox.y, 'top of the header after scrolling').toBe(0);
+  expect(titleBox.y, 'top of the Contact title').toBeGreaterThanOrEqual(
+    headerBox.y + headerBox.height,
+  );
 
   await header.getByRole('link', { name: 'Carlos Gomez' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
@@ -71,7 +83,7 @@ test('P2 C1, C2, C3, C6, P3 C5: a visitor goes to Projects, to Contact and back 
               - /url: /cv
           - listitem:
             - link "Projects":
-              - /url: /#projects
+              - /url: /projects
           - listitem:
             - link "Contact":
               - /url: /#contact

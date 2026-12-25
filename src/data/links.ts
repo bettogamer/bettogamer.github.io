@@ -14,7 +14,7 @@ export interface ContactLink extends SiteLink {
 export const navigationLinks: SiteLink[] = [
   { label: 'Home', href: '/' },
   { label: 'CV', href: '/cv' },
-  { label: 'Projects', href: '/#projects' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Contact', href: '/#contact' },
 ];
 
