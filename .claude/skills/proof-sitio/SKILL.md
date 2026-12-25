@@ -13,18 +13,22 @@ a walk looks at the local copy of what would be published.
 
 ## Launch
 
-From the root of the repository, with Node 24 (`npm ci` first when there is no `node_modules/`):
+From the root of the repository, with Node 24 (`npm ci` first when there is no `node_modules/`). On macOS
+it is not the default: each shell starts with `. ~/.nvm/nvm.sh && nvm use 24`. With another Node the build
+stops and leaves the old `dist/` in place: look at its exit code before serving.
 
 1. `npm run build`: writes `dist/`. Seconds.
 2. `npm run preview` in the background: serves `dist/` on `http://localhost:<SITE_PORT>`, 43210 when the
-   variable is not set. Keep its task or process id.
+   variable is not set. Keep its task or process id. Run by an agent on macOS or Linux it detaches: the
+   task ends with code 0 and the server goes on. That one is stopped with `npm run preview -- stop`.
 
 Usable when `curl -s -o /dev/null -w "%{http_code}" http://localhost:43210/` answers 200. Always walk
 `preview`, never `npm run dev`, which adds its own scripts and toolbar to the page.
 
 ## Doctor
 
-- The port has to be free before the launch: `netstat -ano | grep LISTENING | grep :43210`. If something
+- The port has to be free before the launch: `netstat -ano | grep LISTENING | grep :43210`
+  on Windows, `lsof -nP -iTCP:43210 -sTCP:LISTEN` on macOS. If something
   listens there it is not yours: do not stop it, launch with another `SITE_PORT`.
 - After the launch, `curl -s http://localhost:43210/` must be the same as `dist/index.html`. If not, an
   old build is served: stop yours, build and launch again.
@@ -77,6 +81,8 @@ pages are short: the images can be opened as they are.
 
 ## Gotchas
 
+- After `mouse.wheel`, wait until `scrollY` stops changing, and do not scroll past the end: on macOS the
+  bounce moves the header in the capture and gives false positions.
 - `preview` answers on `localhost` (IPv6), not on `127.0.0.1`.
 - `chrome.exe --headless --window-size=390,...` does not go under 500 px wide: use the viewport of
   Playwright, which does.
