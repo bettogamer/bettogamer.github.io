@@ -87,6 +87,9 @@ the page at 390 and 1440 px with the Chrome of this machine
 Chrome does not make a window narrower than about 500 px: a 390 px capture taken with
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
+In Git Bash, stopping the shell of `npx astro preview` leaves its `node` listening: look for it by the
+port, confirm it is yours and stop that one.
+To look at scrolling, use a short window too (1440x500): in a tall one the home may fit whole.
 The shortest way to do all of this: a throwaway script in the temporary folder with the installed
 `@playwright/test` and `channel: 'chrome'` (viewport, hover, focus, computed styles, captures).
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
