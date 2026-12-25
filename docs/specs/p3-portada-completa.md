@@ -1,6 +1,7 @@
 # La portada completa: cifras, logros y proyectos
 
 Spec: approved 2026-12-24 22:34 · criteria 71b9d0064a01
+Landed: 2026-12-25 · https://github.com/bettogamer/bettogamer.github.io/pull/3
 Phase: P3
 
 Hoy la portada dice quién es Carlos Gomez y cómo escribirle, pero un reclutador que la abre no ve
