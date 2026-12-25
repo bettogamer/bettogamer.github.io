@@ -185,8 +185,8 @@ port free. What a failed run leaves is in `.gitignore`, which Prettier reads too
 `navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
 links updates it.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
-(`full-home.spec.ts`: the buttons of the home page down to their sections, and a project card out to its
-address; `cv.spec.ts`: from the home page to `/cv`, one section, the header there and back, and
+(`full-home.spec.ts`: the buttons of the home page down to their sections, a project card out to its
+address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the home page to `/cv`, one section, the header there and back, and
 the download of the PDF).
 A test that follows a link out of the site answers that address itself with `page.route`: no test needs
 the network, and none proves that an outside address responds.
