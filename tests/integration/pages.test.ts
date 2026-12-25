@@ -67,3 +67,15 @@ test('C8: the published PDF contains no phone number and no tel: link', async ()
   // Only the names of the files: the log of the checks is public.
   assert.deepEqual(withPhone, []);
 });
+
+test('C2: the published PDF names Pronóstico Mundial 2026 without linking to it', async () => {
+  const text = await readPdf(
+    dist + 'cv/Carlos-Gomez-Senior-Mobile-Engineer-Resume.pdf',
+  );
+  assert.ok(text.includes('Pronóstico Mundial 2026'), 'it names the project');
+  // Its address answers 404 (D31).
+  assert.ok(
+    !text.includes('pronostico-mundial-2026.vercel.app'),
+    'it does not link to pronostico-mundial-2026.vercel.app',
+  );
+});
