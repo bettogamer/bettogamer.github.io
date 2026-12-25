@@ -215,6 +215,8 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   write the space, `{value}{' '}`, as `StatCard.astro` does.
 - `astro build` writes `/cv/index.html`, so `Astro.url.pathname` may be `/cv/` there and `/cv` in `dev`, and
   GitHub Pages sends `/cv` to `/cv/`. What compares the current address is looked at in the built page.
+  `SiteHeader.astro` already drops that slash: a new page only needs its line in `navigationLinks`, written
+  without it.
 - To walk on another port: `npx astro preview --port <n> --ignore-lock`, stopped at the end.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
