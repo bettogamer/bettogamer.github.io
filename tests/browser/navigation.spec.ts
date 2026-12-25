@@ -62,3 +62,53 @@ test('C1, C2, C3: a visitor goes to Contact and back to the top from the header'
     await expect(openMenu).toHaveAttribute('aria-expanded', 'false');
   }
 });
+
+test('C2: the link with the focus is seen whole, with its outline, also with the menu open', async ({
+  page,
+  viewport,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'the menu is only on narrow windows');
+  // The outline is painted 2 px away from the link and is 2 px wide.
+  const outline = 4;
+
+  // The second size is a narrow window on a computer, low enough to hide two cards.
+  for (const size of [viewport!, { width: 720, height: 450 }]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const header = page.getByRole('banner');
+    const main = page.getByRole('main');
+    const footer = page.getByRole('contentinfo');
+    const email = main.getByRole('link', { name: 'Email' });
+    const linkedIn = main.getByRole('link', { name: 'LinkedIn' });
+    const gitHub = main.getByRole('link', { name: 'GitHub' });
+
+    async function expectSeen(link: Locator) {
+      await expect(link).toBeFocused();
+      const headerBox = (await header.boundingBox())!;
+      const box = (await link.boundingBox())!;
+      const where = `${await link.innerText()} at ${size.width}x${size.height}`;
+      expect
+        .soft(box.y - outline, `top of ${where}`)
+        .toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+      expect
+        .soft(box.y + box.height + outline, `bottom of ${where}`)
+        .toBeLessThanOrEqual(size.height);
+    }
+
+    await header.getByRole('button', { name: 'Open menu' }).focus();
+    await page.keyboard.press('Enter');
+    // Home, Contact and LinkedIn of the menu.
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+    for (const card of [email, linkedIn, gitHub]) {
+      await page.keyboard.press('Tab');
+      await expectSeen(card);
+    }
+
+    await footer.getByRole('link').last().focus();
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Shift+Tab');
+    for (const card of [gitHub, linkedIn, email]) {
+      await page.keyboard.press('Shift+Tab');
+      await expectSeen(card);
+    }
+  }
+});

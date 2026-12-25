@@ -11,8 +11,15 @@ const { title } = Astro.props;
 ---
 
 <!doctype html>
+{/*
+  The scroll padding keeps the header from covering what has the focus: 64 px, or 212 px with the
+  menu open (206 px of header and the focus outline). The bottom one leaves room for the outline.
+*/}
 {/* Without scroll anchoring, opening the menu pushes the page down also after scrolling. */}
-<html lang="en" class="scroll-pt-16 [overflow-anchor:none]">
+<html
+  lang="en"
+  class="scroll-pt-16 scroll-pb-1.5 [overflow-anchor:none] max-lg:has-[#menu:not([hidden])]:scroll-pt-53"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
