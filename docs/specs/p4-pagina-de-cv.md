@@ -1,6 +1,7 @@
 # El currículum completo en `/cv`, con su PDF
 
 Spec: approved 2026-12-25 00:07 · criteria d943be200a2b
+Landed: 2026-12-25 · https://github.com/bettogamer/bettogamer.github.io/pull/5
 Phase: P4
 
 Hoy un reclutador que quiere saber dónde ha trabajado Carlos Gomez, con qué y cuándo, no lo
