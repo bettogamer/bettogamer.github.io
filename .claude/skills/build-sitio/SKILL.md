@@ -24,6 +24,8 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 - `src/layouts/PageLayout.astro` writes the head of every page and requires `title`, `description` and
   `shareImage`. The image to share is `public/share/<page>.png`, 1200 × 630 px, committed with its page;
   the description is written in the page.
+  It also prints the structured data, the same on every page, from `owner.ts` (`jobTitle` is the job title without
+  the platforms) and from `elsewhereLinks`: a profile added to the footer enters it too.
 - `scripts/`: tools run by hand, never by the build. `node scripts/draw-share-images.ts` draws every image to
   share: a new page adds its entry to `shareImages`, runs it on a Mac (it needs Georgia and Chrome) and
   looks at the PNG. The line with the city and the availability is written there and in `index.astro`: a change
