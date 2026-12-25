@@ -1,3 +1,5 @@
+import { owner } from './owner';
+
 export interface SiteLink {
   label: string;
   href: string;
@@ -21,7 +23,7 @@ export const linkedInLink: SiteLink = {
 
 export const gitHubLink: SiteLink = {
   label: 'GitHub',
-  href: 'https://github.com/bettogamer',
+  href: `https://github.com/${owner.userName}`,
 };
 
 /** The contact cards, in order. */
@@ -32,7 +34,7 @@ export const contactLinks: ContactLink[] = [
     detail: 'betto.gomez@icloud.com',
   },
   { ...linkedInLink, detail: 'in/c-alberto-gomez' },
-  { ...gitHubLink, detail: '@bettogamer' },
+  { ...gitHubLink, detail: `@${owner.userName}` },
 ];
 
 /** The profiles on other sites that the footer lists, in order. */
