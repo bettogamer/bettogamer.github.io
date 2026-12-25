@@ -1,5 +1,6 @@
 ---
 import ProjectDetailCard from '../components/ProjectDetailCard.astro';
+import ProjectFilter from '../components/ProjectFilter.astro';
 import { projects } from '../data/projects';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
@@ -9,9 +10,12 @@ import PageLayout from '../layouts/PageLayout.astro';
     <h1 class="font-serif text-3xl leading-tight font-bold sm:text-4xl">
       Projects
     </h1>
-    <ul class="mt-6 grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
+    <div class="mt-6">
+      <ProjectFilter />
+    </div>
+    <ul class="mt-4 grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
       {projects.map((project) => (
-        <li>
+        <li data-project-type={project.type}>
           <ProjectDetailCard {...project} />
         </li>
       ))}

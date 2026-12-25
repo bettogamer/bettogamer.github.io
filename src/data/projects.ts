@@ -1,10 +1,10 @@
 import { gitHubLink, type SiteLink } from './links';
 
-/** Every type of project, with the label of its cards. */
+/** Every type of project, in the order of the filter, with the labels of its cards and of its button. */
 export const projectTypes = {
-  webApp: { label: 'Web app' },
-  developerTool: { label: 'Developer tool' },
-  library: { label: 'Library' },
+  webApp: { label: 'Web app', filterLabel: 'Web apps' },
+  developerTool: { label: 'Developer tool', filterLabel: 'Developer tools' },
+  library: { label: 'Library', filterLabel: 'Libraries' },
 } as const;
 
 export type ProjectType = keyof typeof projectTypes;

@@ -1,0 +1,57 @@
+---
+import { projects, projectTypes } from '../data/projects';
+
+const filters = [
+  { value: 'all', label: 'All', count: projects.length },
+  ...Object.entries(projectTypes).map(([type, { filterLabel }]) => ({
+    value: type,
+    label: filterLabel,
+    count: projects.filter((project) => project.type === type).length,
+  })),
+];
+---
+
+{/* The script below hides the elements of the page whose `data-project-type` is not the chosen one. */}
+<div role="group" aria-label="Filter by type" class="flex flex-wrap gap-2">
+  {filters.map(({ value, label, count }) => (
+    <button
+      type="button"
+      data-project-filter={value}
+      aria-pressed={value === 'all'}
+      class="cursor-pointer rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+    >
+      {`${label} (${count})`}
+    </button>
+  ))}
+</div>
+<p id="project-count" role="status" class="mt-4 font-mono text-xs text-muted">
+  {`Showing ${projects.length} of ${projects.length}`}
+</p>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-project-filter]',
+  );
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-type]');
+  const countLine = document.querySelector<HTMLElement>('#project-count')!;
+
+  function chooseFilter(chosen: HTMLButtonElement) {
+    const filter = chosen.dataset.projectFilter;
+    for (const button of buttons) {
+      button.ariaPressed = String(button === chosen);
+    }
+    for (const card of cards) {
+      card.hidden = filter !== 'all' && card.dataset.projectType !== filter;
+    }
+    const visibleCount = [...cards].filter((card) => !card.hidden).length;
+    const text = `Showing ${visibleCount} of ${cards.length}`;
+    // Two types may have the same count, and a screen reader may stay silent when the text does not
+    // change: the space at the end, which nobody sees, makes it another text.
+    countLine.textContent =
+      countLine.textContent === text ? `${text}\u00a0` : text;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => chooseFilter(button));
+  }
+</script>
