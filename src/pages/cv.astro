@@ -1,6 +1,7 @@
 ---
+import PositionCard from '../components/PositionCard.astro';
 import { owner } from '../data/owner';
-import { resumeSectionLinks } from '../data/resume';
+import { positions, resumeSectionLinks } from '../data/resume';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
 
@@ -52,6 +53,13 @@ import PageLayout from '../layouts/PageLayout.astro';
       class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16"
     >
       <h2 class="font-serif text-2xl font-bold sm:text-3xl">Experience</h2>
+      <ul class="mt-6 grid gap-3 sm:gap-4">
+        {positions.map((position) => (
+          <li>
+            <PositionCard {...position} />
+          </li>
+        ))}
+      </ul>
     </section>
     <section
       id="education"

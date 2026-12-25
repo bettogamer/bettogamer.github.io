@@ -1,0 +1,27 @@
+---
+import type { Position } from '../data/resume';
+
+type Props = Position;
+
+const { title, company, datesAndPlace, achievements, stacks } = Astro.props;
+---
+
+<div class="rounded-2xl border border-line bg-surface p-4 wrap-break-word sm:p-5">
+  <div class="md:flex md:items-baseline md:justify-between md:gap-4">
+    <div class="min-w-0">
+      <h3 class="font-bold">{title}</h3>
+      <p class="mt-1 text-sm">{company}</p>
+    </div>
+    <p class="mt-1 font-mono text-xs text-muted md:shrink-0">{datesAndPlace}</p>
+  </div>
+  <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+    {achievements.map((achievement) => (
+      <li set:html={achievement} />
+    ))}
+  </ul>
+  {stacks.map(({ label, technologies }) => (
+    <p class="mt-4 font-mono text-xs leading-relaxed text-muted">
+      <strong>{label}:</strong> {technologies}
+    </p>
+  ))}
+</div>
