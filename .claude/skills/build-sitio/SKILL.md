@@ -197,7 +197,9 @@ links updates it.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
 (`full-home.spec.ts`: the buttons of the home page down to their sections, a project card out to its
 address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the home page to `/cv`, one section, the header there and back, the
-download of the PDF, and the width of the page with the text at 200 %).
+download of the PDF, and the width of the page with the text at 200 %; `projects.spec.ts`: from the home page to
+`/projects`, the filter with the mouse and the keyboard, and the reload; its counts and card names are literals, so a phase that
+adds a project updates it).
 A test that follows a link out of the site answers that address itself with `page.route`: no test needs
 the network, and none proves that an outside address responds.
 `getByRole` does not see the links of the phone menu while it is closed: a script that looks for one
