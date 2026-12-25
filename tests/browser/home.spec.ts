@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P1 C1, C2, P3 C1, C2, C3, C4: a visitor reads who this is and finds the buttons, the figures, the highlights, the projects and the contact cards', async ({
+test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds the buttons, the figures, the highlights, the projects and the contact cards', async ({
   page,
 }) => {
   await page.goto('/');
@@ -14,6 +14,8 @@ test('P1 C1, C2, P3 C1, C2, C3, C4: a visitor reads who this is and finds the bu
       - paragraph: /^Senior mobile engineer with over 20 years .* core to how I work\\.$/
       - link "See projects":
         - /url: "#projects"
+      - link "View CV":
+        - /url: /cv
       - link "Get in touch":
         - /url: "#contact"
       - list:
@@ -81,6 +83,7 @@ test('P1 C1, C2, P3 C1, C2, C3, C4: a visitor reads who this is and finds the bu
   await page.getByRole('heading', { level: 1 }).click();
   for (const name of [
     /^See projects/,
+    /^View CV/,
     /^Get in touch/,
     /^bstack/,
     /^taintlint/,
