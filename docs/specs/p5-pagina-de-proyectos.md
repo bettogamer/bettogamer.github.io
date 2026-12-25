@@ -67,3 +67,4 @@ de la portada.
 | D25 | Cómo se anuncia la cuenta cuando dos tipos tienen las mismas tarjetas | Al pasar de uno a otro la línea no cambia y un lector de pantalla podría callar: el script alterna al final un espacio que no se ve | agent | C5 |
 | D26 | Qué pasa con los botones del filtro sin JavaScript | Se ven, pero no hacen nada; las seis tarjetas están a la vista (D18) | agent | C8 |
 | D27 | De dónde salen los botones y sus cuentas | De `projectTypes`, cuyo orden es el de los botones y que lleva el plural en `filterLabel`, y de `projects` (`domain-in-one-place`). El filtro entero, con su script, es `ProjectFilter`; `data-project-type` marca lo que oculta | agent | internal |
+| D28 | Qué va sobre la cuadrícula en `/projects` | Solo el título y la entrada, con las medidas de la cabecera de `/cv` (D17 de P4). El filtro, la cuenta y las tarjetas van debajo, sobre el fondo liso y a 32 px, como en la página de listado de la referencia | agent | C1 |

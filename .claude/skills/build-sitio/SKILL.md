@@ -36,6 +36,7 @@ that is missing (a label, a button) is measured on poteto.fyi with Playwright, a
 measures go in the report.
 
 The head of an inner page is in `cv.astro`, with its measures in D17 of the spec of P4.
+A listing page puts its filter below that head, on the plain background (`projects.astro`).
 
 Besides the spec, read the "Dentro" line of its phase in the plan: it may name a part that no
 criterion shows. If your slice is where it belongs, it is yours.
