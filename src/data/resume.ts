@@ -8,6 +8,56 @@ export const resumeSectionLinks: SiteLink[] = [
   { label: 'Languages', href: '#languages' },
 ];
 
+/** A group of the technical skills, worded as in the CV. */
+export interface SkillGroup {
+  name: string;
+  skills: string;
+}
+
+/** Every group of technical skills, in the order of the CV. */
+export const skillGroups: SkillGroup[] = [
+  {
+    name: 'iOS & Apple platforms',
+    skills:
+      'Swift, SwiftUI, UIKit, Objective-C, Combine, RxSwift, Core Data, CoreLocation, Core Bluetooth / BLE, geofencing, WidgetKit, push notifications, accessibility (VoiceOver, Dynamic Type, contrast)',
+  },
+  {
+    name: 'Android',
+    skills:
+      'Kotlin, Jetpack Compose, Material 3, Hilt, Retrofit, Moshi, RxJava, Gradle',
+  },
+  {
+    name: 'Architecture & practices',
+    skills:
+      'MVVM, MVVM + Coordinators, unidirectional data flow (ReSwift), dependency injection (Swinject, Hilt), modularization, white-label SDK design and distribution, design systems, TDD, code review, Agile / Scrum, mentoring',
+  },
+  {
+    name: 'Testing',
+    skills:
+      'XCTest, Quick, Nimble, snapshot testing (iOSSnapshotTestCase), BarricadeKit, JUnit, Mockito, XCUITest, test plans',
+  },
+  {
+    name: 'Networking & data',
+    skills:
+      'GraphQL (Apollo iOS), REST, JSON, Apache Thrift, WebSockets, WebRTC, Alamofire, Moya, Core Data, SQLite, Realm, PostgreSQL, MySQL, Firebase',
+  },
+  {
+    name: 'Tooling & CI/CD',
+    skills:
+      'Fastlane, CircleCI, GitHub Actions, Bitrise, Swift Package Manager, CocoaPods, SwiftLint, Sourcery, SwiftGen, App Store Connect, TestFlight, Sentry, Crashlytics, Mixpanel, Braze, AppsFlyer, Branch, Instruments, Charles Proxy, Git, Jira, Confluence',
+  },
+  {
+    name: 'AI-assisted development',
+    skills:
+      'Claude Code (custom agents, skills and repo conventions), automated AI code review in CI, Cursor, Figma Connect',
+  },
+  {
+    name: 'Earlier experience',
+    skills:
+      'Java (Java ME, JPA, Hibernate, Servlets/JSP), JavaScript, Node.js, SOAP/XML',
+  },
+];
+
 /** The technologies of a position, under the label that the CV gives them. */
 export interface TechnologyStack {
   label: string;
