@@ -15,7 +15,8 @@ a walk looks at the local copy of what would be published.
 
 From the root of the repository, with Node 24 (`npm ci` first when there is no `node_modules/`). On macOS
 it is not the default: each shell starts with `. ~/.nvm/nvm.sh && nvm use 24`. With another Node the build
-stops and leaves the old `dist/` in place: look at its exit code before serving.
+stops and leaves the old `dist/` in place: look at its exit code before serving. Do not pipe `nvm use 24`
+(`| tail`): it would change Node only in the subshell.
 
 1. `npm run build`: writes `dist/`. Seconds.
 2. `npm run preview` in the background: serves `dist/` on `http://localhost:<SITE_PORT>`, 43210 when the
@@ -53,6 +54,8 @@ await page.goto('http://localhost:43210/');
 - For every walk: the keyboard alone (Tab, Shift+Tab, Enter) with the focus visible; no sideways scroll
   (`scrollWidth` equal to `clientWidth`); no error in the console (until P6 there is no icon: the 404 of
   `/favicon.ico` on the first load is known); the list of requests.
+- Text at 200 %, at 320 and 390 px: a persistent profile of Chrome with the preference
+  `webkit.webprefs.default_font_size: 32`.
 - Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:
   `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
 - A link to another site: click it and read the address the browser asks for (`page.route` can answer in
@@ -69,7 +72,8 @@ await page.goto('http://localhost:43210/');
 In the folder `proof.js start` gives. For each criterion and viewport: a screenshot of the whole page
 after the action (`fullPage: true`), named `<criterion>-<viewport>.png`; and, for what an image does not
 show (addresses, computed colours, fonts, requests, HTTP codes), a text file with the values read. The
-pages are short: the images can be opened as they are.
+pages are short: the images can be opened as they are, except `/cv` with the text at 200 %. A capture
+taller than 16384 px repeats the top of the page from there on: take it in pieces, one window high.
 A criterion about the edge of the window (a focus outline, something under the header) needs a capture of
 the window, without `fullPage`: one of the whole page does not show where the window ends.
 
@@ -97,4 +101,5 @@ the window, without `fullPage`: one of the whole page does not show where the wi
   (text, size, colour, font), not captures of one element: the grid and the lines beside it get into the
   crop. After the merge the published site is the change itself: build the commit before it instead, as
   `.claude/skills/build-sitio/SKILL.md` says.
+- A capture of an element taller than the window shows the sticky header across it: not a fault of the page.
 - The accessibility tree of a part of the page is `locator.ariaSnapshot()`.
