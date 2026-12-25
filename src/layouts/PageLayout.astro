@@ -1,6 +1,7 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { elsewhereLinks } from '../data/links';
 import { owner } from '../data/owner';
 import '../styles/global.css';
 
@@ -17,6 +18,32 @@ const { title, description, shareImage } = Astro.props;
 // GitHub Pages serves each page with a final slash; `astro dev` may leave it out.
 const publicUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const shareImageUrl = new URL(shareImage, Astro.site);
+
+// What a search engine reads about the site and its person, the same on every page.
+// No email here: this block would only hand it to whoever harvests addresses.
+const homeUrl = new URL('/', Astro.site).href;
+const personId = `${homeUrl}#person`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      name: owner.name,
+      url: homeUrl,
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: owner.name,
+      alternateName: owner.userName,
+      jobTitle: owner.jobTitle,
+      url: homeUrl,
+      sameAs: elsewhereLinks.map(({ href }) => href),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -49,6 +76,11 @@ const shareImageUrl = new URL(shareImage, Astro.site);
     <meta property="og:image" content={shareImageUrl} />
     <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
   </head>
   <body class="bg-paper text-ink">
     <SiteHeader />
