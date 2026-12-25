@@ -31,7 +31,8 @@ class order), build, and the tests of `tests/integration` and `tests/contract`. 
 `npm run check:full` adds the browser test.
 
 `tests/integration/pages.test.ts` fails when a generated page has a phone number or an email other than
-the contact one. It reads `dist/` only: not the sources, the docs, the PDF or the history.
+the contact one. It reads `dist/` only, and in it the pages and
+  every PDF: not the sources, the docs or the history.
 
 ## What hurts
 
@@ -49,7 +50,7 @@ the contact one. It reads `dist/` only: not the sources, the docs, the PDF or th
 - **Words the owner did not write.** Texts about the owner are word for word those of the CV
   (`gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`, which only
   reads). That file has a phone number: quote nothing else of it.
-  The CV wraps its lines, marks bold with `**` and ends each bold title with a full stop: join the lines
+  The CV wraps its lines, marks bold with `**`, italics with `*` and code with backticks, and ends each bold title with a full stop: join the lines
   and strip the markdown before comparing. A short label or a shortened description that the decisions
   table of the spec agrees is not a finding.
 - **A visitor who cannot use it.** Links and buttons reachable with the keyboard and with a visible
@@ -65,7 +66,10 @@ the contact one. It reads `dist/` only: not the sources, the docs, the PDF or th
   `SITE_PORT` (43210), which has to be free. Reviewers run at the same time: set another `SITE_PORT`.
 - Two builds at once write the same `dist/`. To run or break things without touching it, clone the
   repository in the temporary folder and run `npm ci` there. For `pages.test.ts` a copy of `dist/` and of
-  the test, in the same relative places, is enough.
+  the test, in the same relative places, is enough. It needs `pdfjs-dist`:
+  that copy sits inside a clone with its `node_modules`.
+- `astro preview` answers `/cv` with 200 and does not redirect to `/cv/` as GitHub Pages does: a script that
+  waits for `/cv/` hangs.
 - Never push, call GitHub to write, or edit a file of the repository. A copy to break goes in the
   temporary folder.
 
