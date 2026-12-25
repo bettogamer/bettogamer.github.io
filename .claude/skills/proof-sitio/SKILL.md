@@ -58,6 +58,11 @@ await page.goto('http://localhost:43210/');
   `webkit.webprefs.default_font_size: 32`.
 - Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:
   `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
+- The tab icon: Playwright captures the page, not the tab strip. Open a visible Chrome (`headless: false`)
+  and capture only its window with `screencapture -l <window id>` (macOS). For a light and a dark strip, set
+  `browser.theme.color_scheme` (1 light, 2 dark) in the `Preferences` of a throwaway profile;
+  `--force-dark-mode` does not give both. A headless Chrome may never ask for the favicon: look for its 404
+  in the console of the visible one.
 - A link to another site: click it and read the address the browser asks for (`page.route` can answer in
   place of the site, which is what to do with LinkedIn: it refuses automatic visits with a 999 and that
   is not a failure of ours; npm and CurseForge refuse them too, with a 403 or a challenge: check the
@@ -106,7 +111,8 @@ the window, without `fullPage`: one of the whole page does not show where the wi
 - What a criterion says "stays as in" an earlier phase is compared with the published site
   (`https://bettogamer.github.io`), which holds that phase until the merge. Compare computed values
   (text, size, colour, font), not captures of one element: the grid and the lines beside it get into the
-  crop. After the merge the published site is the change itself: build the commit before it instead, as
+  crop. Compare them property by property, by name: joined into one string, every state reads as different.
+  After the merge the published site is the change itself: build the commit before it instead, as
   `.claude/skills/build-sitio/SKILL.md` says.
 - A capture of an element taller than the window shows the sticky header across it: not a fault of the page.
 - The Back button cannot be judged with Playwright: its Chrome keeps no pages in the back/forward cache, so
