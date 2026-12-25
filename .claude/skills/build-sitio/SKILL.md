@@ -141,6 +141,8 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
+`getByRole` does not see the links of the phone menu while it is closed: a script that looks for one
+before opening the menu passes `includeHidden: true`.
 `getByRole` with a string as the name matches any name that contains it ("GitHub" also finds a card whose
 text says "GitHub Action"): give the name of a card as a pattern anchored at its start, `/^GitHub/`.
 It also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
