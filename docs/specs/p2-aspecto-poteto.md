@@ -59,3 +59,7 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D21 | Detalles del menú | Escape lo cierra esté donde esté el foco; el icono pasa de tres líneas a una cruz; la página actual va en negro, como en el computador. Sin JavaScript el botón no hace nada y quedan las tarjetas | agent | C3 |
 | D22 | Convenciones del menú | El script de un componente va en su mismo `.astro`; abierto o cerrado cambia solo en `setMenuOpen`; la página actual se calcula una vez para las dos navegaciones (`domain-in-one-place`) | agent | internal |
 | D23 | Cómo se evita que el foco en la cabecera mueva la página | Los elementos de la cabecera anulan para sí los 72 px de D18, que se queda; el valor vive en `PageLayout.astro` y en `SiteHeader.astro`, y se cambian juntos | agent | C2, C3 |
+| D24 | Hasta dónde llega la cuadrícula | Solo la sección de apertura, a todo el ancho y cerrada por una línea, como la referencia; Contact queda liso | agent | C4, C7 |
+| D25 | Qué lleva el tono apagado en la portada | Solo el resumen; el titular sigue en tinta | agent | C4 |
+| D26 | Tamaños de la portada | Los de la referencia: título de 30 y 48 px en negrita, resumen de 16 y 18 px (teléfono y computador) | agent | C4, C7 |
+| D27 | Convenciones de la portada | La lista de D5 es el token `--font-serif`; la cuadrícula, la utilidad `faint-grid`, las dos en `global.css` | agent | internal |

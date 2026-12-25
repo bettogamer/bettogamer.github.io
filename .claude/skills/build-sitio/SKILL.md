@@ -15,7 +15,8 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 ## Layout
 
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
-  Tailwind and the colours, once, as `@theme` tokens.
+  Tailwind and the colours, once, as `@theme` tokens; also the serif list of the titles (`font-serif`)
+  and the grid (`faint-grid`).
 - `src/components/`: the parts of a page, PascalCase (`SiteHeader.astro`).
   The browser script of a component goes in its own `.astro` file.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
