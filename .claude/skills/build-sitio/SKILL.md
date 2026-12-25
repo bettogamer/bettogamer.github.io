@@ -148,14 +148,15 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 
 ## The published PDF
 
-The owner decided it (D1 of the spec of P4). The CV repository is cloned at `../CV`, branch `dev`.
+The owner decided it (D1 and D31 of the spec of P4). The CV repository is cloned at `../CV`, branch `dev`.
 
-- The only thing written there is an input of `cv/CV.typ` that leaves the phone out, off by default, so
-  that `make` keeps giving the PDFs of the applications. One local commit with that file alone, in the
+- The only things written there are two inputs of `cv/CV.typ`: `phone=false` leaves the phone out and
+  `pronostico-link=false` leaves out the link of Pronóstico Mundial 2026, whose address answers 404. Without
+  them `make` keeps giving the PDFs of the applications. One local commit with that file alone, in the
   style of its `git log`; never a push, and nothing else of that repository is read or touched. If
   `cv/CV.typ` has changes of someone else, stop and say so.
 - The file is generated into the temporary folder, never into `../CV/cv/`, with
-  `typst compile --input compact=true --input phone=false cv/CV.typ <temp>/<name>.pdf` run from `../CV`,
+  `typst compile --input compact=true --input phone=false --input pronostico-link=false cv/CV.typ <temp>/<name>.pdf` run from `../CV`,
   and copied to `public/cv/`. The PDFs that `../CV` already
   tracks carry the phone: they are never copied into this repository, not even for a moment. To see the
   check fail on a phone, use a copy of `dist/` in the temporary folder, or a PDF made there with an

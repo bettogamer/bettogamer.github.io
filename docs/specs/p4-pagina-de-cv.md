@@ -32,7 +32,7 @@ la cabecera y desde la portada, y un botón descarga el PDF de dos páginas, sin
 - Los tres logros destacados y los proyectos del CV dentro de `/cv`: los logros ya están en la portada (P3); los proyectos son P5.
 - El PDF extendido, de 3 páginas: no se publica; lo que trae de más ya se lee en la página.
 - Datos de contacto dentro de `/cv`: siguen en las tarjetas "Contact" de la portada, adonde lleva la cabecera.
-- El PDF trae el enlace de Pronóstico Mundial 2026, que responde 404 (spec de P3), y dice que craft tiene 16 componentes cuando su README dice 29: se corrige en el repositorio CV, por el dueño, y entra con la siguiente copia del PDF.
+- El PDF dice que craft tiene 16 componentes cuando su README dice 29: se corrige en el repositorio CV, por el dueño, y entra con la siguiente copia del PDF. El enlace de Pronóstico Mundial 2026, que responde 404, se quita en este cambio (D31).
 - Que el PDF y los textos se pongan al día solos cuando cambia el CV: se copian a mano en cada cambio (D13 del plan).
 - El índice lateral de las páginas de artículo de la referencia: P9. La imagen para compartir y el mapa del sitio: P6.
 
@@ -71,3 +71,4 @@ la cabecera y desde la portada, y un botón descarga el PDF de dos páginas, sin
 | D28 | El botón del menú, que se salía 20 px a 320 px de ancho con la letra al 200 % | Se arregla en este cambio, 2026-12-25: el nombre de la cabecera cede el espacio y pasa a dos líneas; el botón y el cuadro "CG" no se encogen. A tamaño normal la cabecera sigue igual | owner | C6 |
 | D29 | Las tarjetas de cifras de la portada, cuyos textos se salían a 320 px con la letra al 200 % (N5) | Se arregla en este cambio, 2026-12-25: van en una sola columna cuando dos medirían menos de 6rem cada una; a tamaño normal siguen de dos en dos en el teléfono y cuatro en fila en el computador | owner | C7 |
 | D30 | Los textos de la cabecera y del pie que no crecían con la letra del visitante (N9) | Se arregla en este cambio, 2026-12-25: "@bettogamer", el copyright y los enlaces de la navegación dan su tamaño en rem, con la misma medida de antes a tamaño normal. A 320 px y 200 % "@bettogamer" va en dos líneas y la cabecera crece de 129 a 144 px | owner | C6 |
+| D31 | El enlace de Pronóstico Mundial 2026 en el PDF publicado, que responde 404 (N12) | Se quita en este cambio, 2026-12-25: el proyecto sigue en el PDF con su nombre en negrita y su texto, sin enlace. Lo hace un segundo interruptor de `CV.typ`, `--input pronostico-link=false`; sin él, los PDF de las postulaciones salen idénticos y conservan el enlace | owner | C2 |
