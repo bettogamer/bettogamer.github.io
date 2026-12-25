@@ -68,3 +68,5 @@ de la portada.
 | D26 | Qué pasa con los botones del filtro sin JavaScript | Se ven, pero no hacen nada; las seis tarjetas están a la vista (D18) | agent | C8 |
 | D27 | De dónde salen los botones y sus cuentas | De `projectTypes`, cuyo orden es el de los botones y que lleva el plural en `filterLabel`, y de `projects` (`domain-in-one-place`). El filtro entero, con su script, es `ProjectFilter`; `data-project-type` marca lo que oculta | agent | internal |
 | D28 | Qué va sobre la cuadrícula en `/projects` | Solo el título y la entrada, con las medidas de la cabecera de `/cv` (D17 de P4). El filtro, la cuenta y las tarjetas van debajo, sobre el fondo liso y a 32 px, como en la página de listado de la referencia | agent | C1 |
+| D29 | Cómo dice un enlace de tarjeta su proyecto a un lector de pantalla | Con `aria-label`, "<proyecto> on <sitio>": el texto a la vista sigue siendo "GitHub ↗" | agent | C3 |
+| D30 | Cómo se nota el ratón sobre un enlace de tarjeta | Pasa a naranja, como los enlaces del pie. D10 de P3 se lee como el texto en reposo: ninguno va en naranja sin el ratón encima | agent | C3 |

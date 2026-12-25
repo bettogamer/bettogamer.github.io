@@ -148,6 +148,7 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 - A text size is written in rem, never in px (`text-[0.6875rem]`), so that it grows with the text of the visitor.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
+- A text link turns `hover:text-accent` under the mouse, as in `SiteFooter.astro`; no text is orange at rest.
 - The code is in English; what a visitor reads is in English too until P7.
 
 ## The published PDF
@@ -231,6 +232,7 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   word: a list of cards declares `grid-cols-1`. Real text can hide it, so "long words break" is walked with
   an invented long word.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
+- npmjs.com and curseforge.com answer 403 to `curl`: it does not mean that a link is broken.
 - `aria-pressed` in a `.astro` file takes a boolean: `String(...)` fails the type check.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
