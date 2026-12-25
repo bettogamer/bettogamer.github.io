@@ -85,6 +85,14 @@ test library.
 - One test of a file: `--test-name-pattern "<name>"` before the file.
 - Browser: section below.
 
+A criterion proven by a walk that the earlier slices of the build already made true (the order of the
+page, nothing cut) gets no commit: walk it, change nothing, and say so in the report with what was seen.
+`build.js covered` asks for a test command and does not apply to it.
+To compare with the phase before: `git archive main` into the temporary folder, link `node_modules` there,
+build it, serve both `dist/` folders (`python3 -m http.server`, each on a port of its own, stopped at the
+end) and compare `getComputedStyle` of the same elements, leaving out the `--*` variables, which Tailwind
+adds as new utilities are used.
+
 Before each commit: `npm run check`. It does not cover how the page looks.
 The same checks, faster, in one shell call: `npm run format:check` at the same time as
 `npm run types && npm run build && npm test`, then `wait` for each and look at both exit codes. The
