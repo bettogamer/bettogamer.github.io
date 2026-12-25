@@ -146,3 +146,29 @@ test('N1: Tab never leaves the focus outline of a link outside the window', asyn
     }
   }
 });
+
+test('the menu button stays inside a 320 px window when the text is twice as large', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'the menu only exists on the phone');
+  await page.setViewportSize({ width: 320, height: 664 });
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  const header = page.getByRole('banner');
+  const button = header.getByRole('button', { name: 'Open menu' });
+  const buttonBox = (await button.boundingBox())!;
+  expect(
+    buttonBox.x + buttonBox.width,
+    'right edge of the button',
+  ).toBeLessThanOrEqual(320);
+  // The name gives up the room, without going under the button.
+  const nameRight = await header
+    .getByRole('link', { name: 'Carlos Gomez' })
+    .evaluate((link) => {
+      const text = document.createRange();
+      text.selectNodeContents(link);
+      return text.getBoundingClientRect().right;
+    });
+  expect(nameRight, 'right edge of the name').toBeLessThanOrEqual(buttonBox.x);
+});

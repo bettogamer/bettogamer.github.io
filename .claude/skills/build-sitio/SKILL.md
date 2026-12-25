@@ -182,7 +182,7 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
 `home.spec.ts` also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
-`navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
+`navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, and the whole footer: a phase that adds navigation or footer
 links updates it.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
 (`full-home.spec.ts`: the buttons of the home page down to their sections, a project card out to its
