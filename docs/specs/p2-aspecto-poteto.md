@@ -46,3 +46,7 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D8 | Cómo se abre el menú | Empuja la página en vez de taparla, como la referencia; Escape y elegir un enlace lo cierran | agent | C3 |
 | D9 | Textos nuevos del pie y títulos de sección | "Contact", "Site", "Elsewhere" y "© 2026 Carlos Gomez"; el correo no se repite en el pie | agent | C5, C6 |
 | D10 | Ancho de la columna de P1 (768 px) | Lo sustituye el de la referencia: 1104 px de contenido, con el resumen en 768 px como máximo para que se lea bien | agent | C4, C7 |
+| D11 | Detalles de la cabecera que el plan no fija | "@bettogamer" en `#57534e` (la referencia usa un gris más claro) y el cuadro "CG" sin el punto naranja de la referencia | agent | C1 |
+| D12 | Dónde se abre LinkedIn | En la misma pestaña, como en P1 | agent | C1, C5 |
+| D13 | Dónde viven los enlaces que comparten cabecera, menú y pie | En `src/data/site.ts` (`data-shape-first`), con nombres en camelCase | agent | internal |
+| D14 | Convenciones del código | Componentes en `src/components/`, en PascalCase; la cabecera va en `PageLayout`, así toda página la recibe; colores nuevos como tokens `surface`, `surface-muted`, `muted`, `line` y `line-strong`; "↗" no se lee en el lector de pantalla | agent | internal |

@@ -16,6 +16,8 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
   Tailwind and the colours, once, as `@theme` tokens.
+- `src/components/`: the parts of a page, in PascalCase. The header lives in `PageLayout`.
+- `src/data/site.ts`: the links and the arrow that more than one part of a page uses.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
@@ -125,8 +127,7 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `npx playwright test tests/browser/<feature>.spec.ts`. The script is `test:browser`.
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
-`home.spec.ts` presses Tab from the top of the page: a phase that puts links before Email (P2, the
-header) adjusts it.
+`home.spec.ts` clicks the h1 before pressing Tab, so that the links of the header do not count.
 
 ## Never
 
@@ -136,6 +137,8 @@ header) adjusts it.
 
 ## Gotchas
 
+- A bare "↗" is painted as a blue emoji on Windows and iOS: use `externalArrow` of `src/data/site.ts`.
+- A focus outline takes the colour of the text: on a black element it needs `outline-ink` to be seen.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
