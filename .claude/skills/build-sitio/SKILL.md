@@ -233,6 +233,7 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   word: a list of cards declares `grid-cols-1`. Real text can hide it, so "long words break" is walked with
   an invented long word.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
+- A full-page Playwright capture taken after changing the page can repeat its top: measure the DOM as well.
 - npmjs.com and curseforge.com answer 403 to `curl`: it does not mean that a link is broken.
 - `aria-pressed` in a `.astro` file takes a boolean: `String(...)` fails the type check.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
