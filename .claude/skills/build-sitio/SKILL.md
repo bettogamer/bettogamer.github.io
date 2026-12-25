@@ -157,17 +157,19 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
+`home.spec.ts` also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
+`navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
+links updates it.
+The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
+(`full-home.spec.ts`: the buttons of the home page down to their sections, and a project card out to its
+address).
+A test that follows a link out of the site answers that address itself with `page.route`: no test needs
+the network, and none proves that an outside address responds.
 `getByRole` does not see the links of the phone menu while it is closed: a script that looks for one
 before opening the menu passes `includeHidden: true`.
 `getByRole` with a string as the name matches any name that contains it ("GitHub" also finds a card whose
 text says "GitHub Action"): give the name of a card as a pattern anchored at its start, `/^GitHub/`.
-It also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
-The file of a new feature covers only the path those two do not walk (`full-home.spec.ts`: the buttons of
-the home page down to their sections, and a project card out to its address).
-A test that follows a link out of the site answers that address itself with `page.route`: no test needs
-the network, and none proves that an outside address responds.
-`navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
-links updates it. A browser test closes the build, so `build.js red` and `green` do not apply to it.
+A browser test closes the build, so `build.js red` and `green` do not apply to it.
 
 ## Never
 
