@@ -1,4 +1,4 @@
-Next session: write-spec, on fable
+Next session: build-from-spec, on opus
 
 ## Said and not written
 - El dueño descartó crear una organización `betto-gomez`: se queda con `bettogamer.github.io` (D4 del plan).
@@ -7,8 +7,7 @@ Next session: write-spec, on fable
 - `origin/feat/p2-poteto-look-windows` (termina en 2595b9f) no se fusiona ni se borra sin que lo pida.
 
 ## Waiting for the owner
-- La spec de P5 se le mostró otra vez el 2026-12-25 y respondió solo el veredicto de P4 (pasa, ya en el plan): falta que diga si la aprueba. P4 se miró en Chrome de Mac a todos los tamaños, no en un teléfono.
-- La spec de P5: dijo que los addons de WoW los hizo "for fun" y preguntó si van en el CV. Se le respondió que sí (ya están en `CV.md`) y que la spec no cambia; si quiere otro orden es D8, y quitar proyectos es cambiar el plan. Recomiendo aprobarla como está.
+- Nada de P5: aprobó la spec el 2026-12-25 y está en `main` (685bc55). P4 pasó su veredicto (ya en el plan): se miró en Chrome de Mac a todos los tamaños, no en un teléfono.
 - `main` tiene commits sin subir: el push es suyo, y publica el sitio.
 - N10, N11 y N13, y S1 de la revisión de P4 (las pestañas leen el nombre de `owner.ts`): aceptó un cambio aparte, que nadie ha abierto. Recomiendo uno solo para los cuatro.
 - N2: el título de bstack se cambia en GitHub.
@@ -27,7 +26,7 @@ Next session: write-spec, on fable
 - `withastro/action` instala con `npm install`, no con `npm ci`: un `package-lock.json` desfasado no haría fallar el CI.
 
 ## Before touching
-- `docs/specs/p5-pagina-de-proyectos.md` queda sin commit a propósito: es un borrador, y `write-spec` lo guarda al aprobarse (`spec.js approve`). Solo está en este Mac.
+- La spec de P5 está aprobada y sus criterios congelados: cambiar uno pide una aprobación nueva. `main` no está subido: la spec solo está en este Mac.
 - Cada push a `main` publica el sitio, también si solo cambia documentación; tarda alrededor de un minuto.
 - Node 24 no es el predeterminado: `. ~/.nvm/nvm.sh && nvm use 24` antes de cualquier script.
 - Los PDF de `../CV/cv/` llevan el teléfono: no copiarlos aquí. El comando del publicado está en la receta `build-sitio`; si el CV cambia hay que generarlo otra vez.
