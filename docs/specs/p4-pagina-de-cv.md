@@ -32,7 +32,7 @@ la cabecera y desde la portada, y un botón descarga el PDF de dos páginas, sin
 - Los tres logros destacados y los proyectos del CV dentro de `/cv`: los logros ya están en la portada (P3); los proyectos son P5.
 - El PDF extendido, de 3 páginas: no se publica; lo que trae de más ya se lee en la página.
 - Datos de contacto dentro de `/cv`: siguen en las tarjetas "Contact" de la portada, adonde lleva la cabecera.
-- El PDF dice que craft tiene 16 componentes cuando su README dice 29: se corrige en el repositorio CV, por el dueño, y entra con la siguiente copia del PDF. El enlace de Pronóstico Mundial 2026, que responde 404, se quita en este cambio (D31).
+- El PDF extendido del CV, que no se publica, dice que craft tiene 16 componentes cuando su README dice 29: se corrige en el repositorio CV, por el dueño. El PDF publicado no nombra craft. El enlace de Pronóstico Mundial 2026, que responde 404, se quita en este cambio (D31).
 - Que el PDF y los textos se pongan al día solos cuando cambia el CV: se copian a mano en cada cambio (D13 del plan).
 - El índice lateral de las páginas de artículo de la referencia: P9. La imagen para compartir y el mapa del sitio: P6.
 

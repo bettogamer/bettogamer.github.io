@@ -67,7 +67,11 @@ await page.goto('http://localhost:43210/');
   `gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`. That file has a
   phone number: never write it in the report or in the evidence.
   It breaks sentences over several lines: join the white space on both sides before comparing, and take
-  the optional hyphens (U+00AD) out of the page, which the title of `/cv` has.
+  the optional hyphens (U+00AD) out of the page, which the title of `/cv` has. The label of a "Stack"
+  line is bold too and sits inside the `li` of its position: leave it out when reading the bold of the
+  achievements.
+- The downloaded PDF: `pdfinfo` (pages, size), `pdfinfo -url` (its links), `pdftotext` (its text) and
+  `pdftoppm -png` (its pages as images), on this Mac.
 
 ## Evidence
 
