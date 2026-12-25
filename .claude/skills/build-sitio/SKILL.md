@@ -26,6 +26,10 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   the description is written in the page.
   It also prints the structured data, the same on every page, from `owner.ts` (`jobTitle` is the job title without
   the platforms) and from `elsewhereLinks`: a profile added to the footer enters it too.
+- The sitemap comes from `@astrojs/sitemap`, which adds every generated page by itself. The `P6 C7` tests of
+  `tests/integration/pages.test.ts` hold every page to its title, description, canonical, image, structured
+  data and place in the map, and look for contacts in the files at the root that are not HTML: a new page
+  or root file is covered with nothing to add. A `404.html` would fail them: its phase decides the exception.
 - `scripts/`: tools run by hand, never by the build. `node scripts/draw-share-images.ts` draws every image to
   share: a new page adds its entry to `shareImages`, runs it on a Mac (it needs Georgia and Chrome) and
   looks at the PNG. The line with the city and the availability is written there and in `index.astro`: a change
