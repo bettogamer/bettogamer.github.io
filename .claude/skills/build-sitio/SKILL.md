@@ -89,6 +89,8 @@ Chrome does not make a window narrower than about 500 px: a 390 px capture taken
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
 In Git Bash, stopping the shell of `npx astro preview` leaves its `node` listening: look for it by the
 port, confirm it is yours and stop that one.
+Playwright's `locator.click()` on the header takes a scrolled page back to the top, because of the
+`scroll-pt-16` of `<html>`: there use `page.mouse.click(x, y)`. Give captures an absolute path.
 To look at scrolling, use a short window too (1440x500): in a tall one the home may fit whole.
 The shortest way to do all of this: a throwaway script in the temporary folder with the installed
 `@playwright/test` and `channel: 'chrome'` (viewport, hover, focus, computed styles, captures).
@@ -146,6 +148,7 @@ It holds a snapshot of `<main>`: a slice that changes the content of the home up
 
 ## Gotchas
 
+- `element.hidden` is typed `boolean | 'until-found'`: `astro check` rejects it where a boolean goes.
 - A bare "↗" is painted as a blue emoji on Windows and iOS: use `externalArrow` of `src/data/site.ts`.
 - A focus outline takes the colour of the text: on a black element it needs `outline-ink` to be seen.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
