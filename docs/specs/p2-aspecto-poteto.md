@@ -46,3 +46,7 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D8 | Cómo se abre el menú | Empuja la página en vez de taparla, como la referencia; Escape y elegir un enlace lo cierran | agent | C3 |
 | D9 | Textos nuevos del pie y títulos de sección | "Contact", "Site", "Elsewhere" y "© 2026 Carlos Gomez"; el correo no se repite en el pie | agent | C5, C6 |
 | D10 | Ancho de la columna de P1 (768 px) | Lo sustituye el de la referencia: 1104 px de contenido, con el resumen en 768 px como máximo para que se lea bien | agent | C4, C7 |
+| D11 | Cómo abren los enlaces externos | En la misma pestaña, como los de P1 | agent | C1, C5, C6 |
+| D12 | Tono de "@bettogamer" en la cabecera | El apagado `#57534e`: el gris más claro de la referencia no está en el plan | agent | C1 |
+| D13 | Dónde se definen los enlaces que comparten cabecera, menú, tarjetas y pie | Una sola vez, en `src/data/links.ts` (`data-shape-first`) | agent | internal |
+| D14 | Convenciones del código | Componentes en `src/components/` con PascalCase; colores `surface`, `surface-2`, `muted` y `line`; foco con contorno de tinta de 2 px; la flecha "↗" no la lee el lector de pantalla | agent | internal |

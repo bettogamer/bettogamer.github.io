@@ -16,6 +16,7 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
   Tailwind and the colours, once, as `@theme` tokens.
+- `src/components/`: the parts of a page, PascalCase (`SiteHeader.astro`).
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
@@ -86,6 +87,8 @@ the page at 390 and 1440 px with the Chrome of this machine
 Chrome does not make a window narrower than about 500 px: a 390 px capture taken with
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
+Simpler than what follows, and with a true 390 px: a script in the temporary folder that imports the
+`@playwright/test` installed here, with `channel: 'chrome'`.
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
 through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runtime.evaluate`,
 `Input.dispatchMouseEvent`, `CSS.getPlatformFontsForNode`, `Network.enable`,
@@ -128,8 +131,7 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `npx playwright test tests/browser/<feature>.spec.ts`. The script is `test:browser`.
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
-`home.spec.ts` presses Tab from the top of the page: a phase that puts links before Email (P2, the
-header) adjusts it.
+`home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
 
 ## Never
 
