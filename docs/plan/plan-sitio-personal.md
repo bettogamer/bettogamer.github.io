@@ -62,7 +62,7 @@ Signed: 2026-12-24
 |----|------|--------|-----------|
 | P1 | Portada mínima publicada | verified | `https://bettogamer.github.io` abre con nombre, titular, resumen y enlaces de contacto; un push a `main` la republica |
 | P2 | Aspecto poteto | verified | Cabecera con navegación y enlace de LinkedIn, menú móvil, portada con cuadrícula y pie, en escritorio y móvil, lado a lado con la referencia |
-| P3 | Portada completa | built | Tarjetas de cifras, los tres logros del CV y los proyectos destacados en la portada |
+| P3 | Portada completa | verified | Tarjetas de cifras, los tres logros del CV y los proyectos destacados en la portada |
 | P4 | Página de CV | planned | `/cv` con resumen, habilidades, experiencia y educación, y un botón que descarga el PDF |
 | P5 | Página de proyectos | planned | `/projects` con una tarjeta por proyecto y un filtro por tipo que oculta las demás |
 | P6 | Compartir y buscadores | planned | Al pegar la URL en el inspector de publicaciones de LinkedIn sale la tarjeta con imagen; `/sitemap-index.xml` lista todas las páginas |
@@ -76,6 +76,7 @@ Signed: 2026-12-24
 |-------|------|---------|-----------|--------|
 | 2026-12-24 | P1 | https://bettogamer.github.io (62df005); navegador no indicado | pass | 62df005 |
 | 2026-12-24 | P2 | https://bettogamer.github.io (81b13c1); navegador no indicado | pass | 81b13c1 |
+| 2026-12-24 | P3 | https://bettogamer.github.io (fa657a2), Chrome y su teléfono (modelo y navegador del teléfono no indicados) | pass | fa657a2 |
 
 ## P1 - Portada mínima publicada
 
