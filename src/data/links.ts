@@ -34,3 +34,6 @@ export const contactLinks: ContactLink[] = [
   { ...linkedInLink, detail: 'in/c-alberto-gomez' },
   { ...gitHubLink, detail: '@bettogamer' },
 ];
+
+/** The profiles on other sites that the footer lists, in order. */
+export const elsewhereLinks: SiteLink[] = [linkedInLink, gitHubLink];

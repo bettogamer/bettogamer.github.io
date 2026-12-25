@@ -1,0 +1,48 @@
+---
+import { elsewhereLinks, navigationLinks } from '../data/links';
+import { owner } from '../data/owner';
+
+const linkClass =
+  'inline-flex items-center gap-1 rounded-sm py-1 outline-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2';
+---
+
+<footer class="border-t border-line bg-surface-2/60">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="text-sm font-semibold">{owner.name}</p>
+        <p class="mt-2 text-xs leading-relaxed text-muted">{owner.headline}</p>
+      </div>
+      <nav aria-labelledby="footer-site">
+        <h2 id="footer-site" class="text-sm font-semibold">
+          Site
+        </h2>
+        <ul class="mt-1 text-xs text-muted">
+          {navigationLinks.map(({ label, href }) => (
+            <li>
+              <a href={href} class={linkClass}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div>
+        <h2 class="text-sm font-semibold">Elsewhere</h2>
+        <ul class="mt-1 text-xs text-muted">
+          {elsewhereLinks.map(({ label, href }) => (
+            <li>
+              <a href={href} class={linkClass}>
+                {label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <p class="mt-8 border-t border-line pt-6 font-mono text-[11px] text-muted">
+      © 2026 {owner.name}
+    </p>
+  </div>
+</footer>

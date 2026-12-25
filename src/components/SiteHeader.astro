@@ -1,5 +1,6 @@
 ---
 import { linkedInLink, navigationLinks } from '../data/links';
+import { owner } from '../data/owner';
 
 const pageLinks = navigationLinks.map((link) => ({
   ...link,
@@ -20,7 +21,7 @@ const pageLinks = navigationLinks.map((link) => ({
       </span>
       <span class="leading-tight">
         <span class="block text-sm font-semibold tracking-tight group-hover:text-accent">
-          Carlos Gomez
+          {owner.name}
         </span>
         <span class="block font-mono text-[11px] text-muted">@bettogamer</span>
       </span>
