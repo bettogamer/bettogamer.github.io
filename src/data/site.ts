@@ -1,4 +1,7 @@
+export const headline = 'Senior Mobile Engineer · iOS & Android';
+
 export const linkedInUrl = 'https://www.linkedin.com/in/c-alberto-gomez/';
+export const gitHubUrl = 'https://github.com/bettogamer';
 
 export const navigation = [
   { label: 'Home', href: '/' },

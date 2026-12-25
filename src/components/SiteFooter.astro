@@ -1,0 +1,58 @@
+---
+import {
+  externalArrow,
+  gitHubUrl,
+  headline,
+  linkedInUrl,
+  navigation,
+} from '../data/site';
+
+const columns = [
+  { id: 'footer-site', title: 'Site', links: navigation, external: false },
+  {
+    id: 'footer-elsewhere',
+    title: 'Elsewhere',
+    links: [
+      { label: 'LinkedIn', href: linkedInUrl },
+      { label: 'GitHub', href: gitHubUrl },
+    ],
+    external: true,
+  },
+];
+---
+
+<footer class="border-t border-line bg-surface-muted/60">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="text-sm font-semibold">Carlos Gomez</p>
+        <p class="mt-2 text-xs leading-relaxed text-muted">{headline}</p>
+      </div>
+      {columns.map(({ id, title, links, external }) => (
+        <nav aria-labelledby={id}>
+          <p id={id} class="text-sm font-semibold">
+            {title}
+          </p>
+          <ul class="mt-1 text-xs text-muted">
+            {links.map(({ label, href }) => (
+              <li>
+                <a
+                  href={href}
+                  class="inline-block rounded-sm py-1 outline-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  {label}
+                  {external && (
+                    <span aria-hidden="true">{` ${externalArrow}`}</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <p class="mt-8 border-t border-line pt-6 text-xs text-muted">
+      © 2026 Carlos Gomez
+    </p>
+  </div>
+</footer>

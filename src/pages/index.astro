@@ -1,5 +1,5 @@
 ---
-import { linkedInUrl } from '../data/site';
+import { gitHubUrl, headline, linkedInUrl } from '../data/site';
 import PageLayout from '../layouts/PageLayout.astro';
 
 const contactCards = [
@@ -12,7 +12,7 @@ const contactCards = [
   {
     label: 'GitHub',
     detail: '@bettogamer',
-    href: 'https://github.com/bettogamer',
+    href: gitHubUrl,
   },
 ];
 ---
@@ -24,7 +24,7 @@ const contactCards = [
         <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-5xl">
           Carlos Gomez
         </h1>
-        <p class="mt-4 text-xl">Senior Mobile Engineer · iOS & Android</p>
+        <p class="mt-4 text-xl">{headline}</p>
         <p class="mt-5 max-w-3xl leading-relaxed text-muted sm:text-lg">
           Senior mobile engineer with over 20 years in software development, 16
           of them building native iOS applications — from Objective-C in 2010
