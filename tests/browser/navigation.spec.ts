@@ -69,6 +69,6 @@ test('P2 C1, C2, C3, C6: a visitor goes to Contact and back with the header, and
         - listitem:
           - link "GitHub":
             - /url: https://github.com/bettogamer
-      - paragraph: © 2026 Carlos Gomez
+      - paragraph: © ${new Date().getFullYear()} Carlos Gomez
   `);
 });

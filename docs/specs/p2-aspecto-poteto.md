@@ -64,7 +64,7 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D26 | Tamaños de la portada | Los de la referencia: título de 30 y 48 px en negrita, resumen de 16 y 18 px (teléfono y computador) | agent | C4, C7 |
 | D27 | Convenciones de la portada | La lista de D5 es el token `--font-serif`; la cuadrícula, la utilidad `faint-grid`, las dos en `global.css` | agent | internal |
 | D28 | Medidas del pie | Las de la referencia, con tres columnas desde 768 px como ella. Se aparta en tres cosas: enlaces de 24 px de alto para tocarlos mejor, el copyright en el tono apagado y sin margen extra encima | agent | C6, C7 |
-| D29 | El año del copyright | Texto fijo "2026", como lo escribe C6: hay que cambiarlo a mano cada año | agent | C6 |
+| D29 | El año del copyright | Se actualiza solo: es el año en que se publica el sitio, y cambia con la primera publicación de cada año. El "2026" de C6 es el de este año, 2026-12-24 | owner | C6 |
 | D30 | Dónde se definen el nombre y el titular | Una sola vez, en `src/data/owner.ts`; los enlaces de "Elsewhere", en `elsewhereLinks` (`data-shape-first`) | agent | internal |
 | D31 | Diferencias con la referencia que se dejan | El interlineado del título y del cuerpo es el de Tailwind (D26 vale para el tamaño de letra); la navegación queda unos 19 px a la derecha del centro exacto, repartida como en la referencia; en Mac la referencia pinta Songti SC y aquí Georgia (D5) | agent | C1, C7 |
 | D32 | Colores de la Referencia sin uso todavía | `line-strong` y `accent-soft` quedan como tokens: el plan pide los colores de la Referencia en esta fase | agent | C7 |
