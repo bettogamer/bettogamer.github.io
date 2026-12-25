@@ -16,7 +16,8 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
   Tailwind and the colours, once, as `@theme` tokens.
-- `src/components/`: the parts of a page, in PascalCase. The header lives in `PageLayout`.
+- `src/components/`: the parts of a page, in PascalCase. The header and the footer live
+  in `PageLayout`.
 - A block of a page is a `<section>` with its own container inside, the same as the header
   (`mx-auto max-w-6xl px-4 sm:px-6`): `<main>` has no width or padding.
 - `src/data/site.ts`: the links and the arrow that more than one part of a page uses.
@@ -90,7 +91,8 @@ page, or set the device size through the DevTools protocol. Stop the server you 
 In Git Bash, stopping the shell of `npx astro preview` leaves its `node` listening: look for it by the
 port, confirm it is yours and stop that one.
 Playwright's `locator.click()` on the header takes a scrolled page back to the top, because of the
-`scroll-pt-16` of `<html>`: there use `page.mouse.click(x, y)`. Give captures an absolute path.
+`scroll-pt-16` of `<html>`: there use `page.mouse.click(x, y)`. Give captures an absolute path,
+and scroll to the top before a `fullPage` one: the header is painted where it was.
 To look at scrolling, use a short window too (1440x500): in a tall one the home may fit whole.
 The shortest way to do all of this: a throwaway script in the temporary folder with the installed
 `@playwright/test` and `channel: 'chrome'` (viewport, hover, focus, computed styles, captures).
@@ -148,6 +150,7 @@ It holds a snapshot of `<main>`: a slice that changes the content of the home up
 
 ## Gotchas
 
+- Astro drops the space between `{label}` and a following `{condition && <span>}`: put it inside the span.
 - `element.hidden` is typed `boolean | 'until-found'`: `astro check` rejects it where a boolean goes.
 - A bare "↗" is painted as a blue emoji on Windows and iOS: use `externalArrow` of `src/data/site.ts`.
 - A focus outline takes the colour of the text: on a black element it needs `outline-ink` to be seen.
