@@ -123,6 +123,8 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 - Texts about the owner are copied from the CV by hand, word for word, never rewritten:
   `gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`. That file
   carries a phone number: never write it anywhere here, not in a test, a commit or a report.
+  The CV wraps its lines and ends each bold title with a full stop: to compare word for word, join the
+  lines first; a title is shown as its spec quotes it.
 - The colours are tokens of `global.css`; no hexadecimal in a component.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
