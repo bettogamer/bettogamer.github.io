@@ -7,7 +7,7 @@ Next session: write-spec, on fable
 - `origin/feat/p2-poteto-look-windows` (termina en 2595b9f) no se fusiona ni se borra sin que lo pida.
 
 ## Waiting for the owner
-- Respondió "todo se ve bien" a dos preguntas a la vez (aprobar la spec de P5 y el veredicto de P4): no se registró ninguna. Falta que diga a cuál se refiere y, para P4, navegador y teléfono.
+- La spec de P5 se le mostró otra vez el 2026-12-25 y respondió solo el veredicto de P4 (pasa, ya en el plan): falta que diga si la aprueba. P4 se miró en Chrome de Mac a todos los tamaños, no en un teléfono.
 - La spec de P5: dijo que los addons de WoW los hizo "for fun" y preguntó si van en el CV. Se le respondió que sí (ya están en `CV.md`) y que la spec no cambia; si quiere otro orden es D8, y quitar proyectos es cambiar el plan. Recomiendo aprobarla como está.
 - `main` tiene commits sin subir: el push es suyo, y publica el sitio.
 - N10, N11 y N13, y S1 de la revisión de P4 (las pestañas leen el nombre de `owner.ts`): aceptó un cambio aparte, que nadie ha abierto. Recomiendo uno solo para los cuatro.
