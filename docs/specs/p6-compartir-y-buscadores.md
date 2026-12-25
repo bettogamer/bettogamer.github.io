@@ -1,6 +1,7 @@
 # Cada página se comparte con su tarjeta, y los buscadores encuentran el sitio
 
 Spec: approved 2026-12-25 12:22 · criteria ae55cd94c3cb
+Landed: 2026-12-25 · https://github.com/bettogamer/bettogamer.github.io/pull/7
 Phase: P6
 
 Hoy quien pega `https://bettogamer.github.io` en una publicación de LinkedIn, o lo manda por un

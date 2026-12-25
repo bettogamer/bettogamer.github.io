@@ -65,7 +65,7 @@ Signed: 2026-12-24
 | P3 | Portada completa | verified | Tarjetas de cifras, los tres logros del CV y los proyectos destacados en la portada |
 | P4 | Página de CV | verified | `/cv` con resumen, habilidades, experiencia y educación, y un botón que descarga el PDF |
 | P5 | Página de proyectos | verified | `/projects` con una tarjeta por proyecto y un filtro por tipo que oculta las demás |
-| P6 | Compartir y buscadores | planned | Al pegar la URL en el inspector de publicaciones de LinkedIn sale la tarjeta con imagen; `/sitemap-index.xml` lista todas las páginas |
+| P6 | Compartir y buscadores | built | Al pegar la URL en el inspector de publicaciones de LinkedIn sale la tarjeta con imagen; `/sitemap-index.xml` lista todas las páginas |
 | P7 | Español | planned | El selector EN/ES de la cabecera lleva a `/es/` y cada página del portafolio se lee en español |
 | P8 | Página de bstack | planned | `/bstack` explica qué es, lista sus skills y enseña cómo instalarlo |
 | P9 | Escritos | planned | `/writing` lista los artículos, el primero se abre con índice lateral y `/feed.xml` lo incluye |
