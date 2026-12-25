@@ -87,7 +87,7 @@ test('P2 C2: with the phone menu open, the keyboard never leaves the focus behin
     .getByRole('contentinfo')
     .getByRole('link', { name: 'GitHub' });
   await lastLink.focus();
-  const card = page.getByRole('main').getByRole('link', { name: 'GitHub' });
+  const card = page.getByRole('main').getByRole('link', { name: /^GitHub/ });
   const isFocused = () =>
     card.evaluate((element) => element === document.activeElement);
   for (let i = 0; i < 6 && !(await isFocused()); i++) {
