@@ -21,11 +21,17 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   The browser script of a component goes in its own `.astro` file.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
   `owner.ts` (name and headline) and `links.ts`.
+  A text that one page alone uses (the summary, the label and the buttons of the home page) is written
+  in that page. A list the page loops over goes in `src/data/` even when one page uses it.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
 - `.github/workflows/`: the checks and the deploy. `tests/`: the tests.
 
 These are created by the first slice that needs them.
+
+The plan gives the colours and the radius of a card, not the measures of every part of the reference. One
+that is missing (a label, a button) is measured on poteto.fyi with Playwright, as "Never" says, and the
+measures go in the report.
 
 Besides the spec, read the "Dentro" line of its phase in the plan: it may name a part that no
 criterion shows. If your slice is where it belongs, it is yours.
