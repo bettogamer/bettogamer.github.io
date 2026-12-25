@@ -55,3 +55,6 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D17 | Convenciones de las secciones | `<section id>` con el ancho y los márgenes de D10; los contactos y su orden, en `contactLinks` (`data-shape-first`) | agent | internal |
 | D18 | Cómo se evita que la cabecera tape el destino de un enlace | 72 px de margen de desplazamiento puestos una vez en `<html>`, en `PageLayout.astro`: vale para toda página y ancla; si cambia el alto de la cabecera, cambia también | agent | C2 |
 | D19 | Cómo baja la página a "Contact" | De golpe, sin desplazamiento suave: el sitio no lleva animaciones | agent | C2 |
+| D20 | Cómo empuja el menú con la página ya bajada | Sin el anclaje de desplazamiento del navegador en `<html>`: con él, Chrome compensa y el menú tapa el texto | agent | C3 |
+| D21 | Detalles del menú | Escape lo cierra esté donde esté el foco; el icono pasa de tres líneas a una cruz; la página actual va en negro, como en el computador. Sin JavaScript el botón no hace nada y quedan las tarjetas | agent | C3 |
+| D22 | Convenciones del menú | El script de un componente va en su mismo `.astro`; abierto o cerrado cambia solo en `setMenuOpen`; la página actual se calcula una vez para las dos navegaciones (`domain-in-one-place`) | agent | internal |

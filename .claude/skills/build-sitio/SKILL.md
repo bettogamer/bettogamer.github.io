@@ -17,6 +17,7 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
   Tailwind and the colours, once, as `@theme` tokens.
 - `src/components/`: the parts of a page, PascalCase (`SiteHeader.astro`).
+  The browser script of a component goes in its own `.astro` file.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
@@ -91,6 +92,8 @@ Simpler than what follows, and with a true 390 px: a script in the temporary fol
 `@playwright/test` installed here, with `channel: 'chrome'`.
 To check an anchor, the focus or the fixed header, use a short window (300 to 450 px high): when the
 page fits the window nothing scrolls and a defect does not show.
+Playwright's `click()` may scroll the page by itself when the target is in the fixed header: to measure
+scroll positions use `page.mouse`.
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
 through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runtime.evaluate`,
 `Input.dispatchMouseEvent`, `CSS.getPlatformFontsForNode`, `Network.enable`,
