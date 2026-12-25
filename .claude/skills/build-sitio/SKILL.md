@@ -89,6 +89,8 @@ Chrome does not make a window narrower than about 500 px: a 390 px capture taken
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
 Simpler than what follows, and with a true 390 px: a script in the temporary folder that imports the
 `@playwright/test` installed here, with `channel: 'chrome'`.
+To check an anchor, the focus or the fixed header, use a short window (300 to 450 px high): when the
+page fits the window nothing scrolls and a defect does not show.
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
 through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runtime.evaluate`,
 `Input.dispatchMouseEvent`, `CSS.getPlatformFontsForNode`, `Network.enable`,

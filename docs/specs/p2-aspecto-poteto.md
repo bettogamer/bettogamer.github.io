@@ -53,3 +53,5 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D15 | Desde qué ancho van las tarjetas en una fila | 1024 px, como D6: a 640 px el correo no cabe en tres columnas | agent | C5 |
 | D16 | Aspecto del dato y de la tarjeta al pasar | El dato en monoespaciada y tono apagado; al pasar, el borde se oscurece como en el botón de LinkedIn | agent | C5 |
 | D17 | Convenciones de las secciones | `<section id>` con el ancho y los márgenes de D10; los contactos y su orden, en `contactLinks` (`data-shape-first`) | agent | internal |
+| D18 | Cómo se evita que la cabecera tape el destino de un enlace | 72 px de margen de desplazamiento puestos una vez en `<html>`, en `PageLayout.astro`: vale para toda página y ancla; si cambia el alto de la cabecera, cambia también | agent | C2 |
+| D19 | Cómo baja la página a "Contact" | De golpe, sin desplazamiento suave: el sitio no lleva animaciones | agent | C2 |
