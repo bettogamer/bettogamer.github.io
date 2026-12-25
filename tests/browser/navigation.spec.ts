@@ -171,4 +171,32 @@ test('the menu button stays inside a 320 px window when the text is twice as lar
       return text.getBoundingClientRect().right;
     });
   expect(nameRight, 'right edge of the name').toBeLessThanOrEqual(buttonBox.x);
+  const headerBox = (await header.boundingBox())!;
+  const nameBox = (await header
+    .getByRole('link', { name: 'Carlos Gomez' })
+    .boundingBox())!;
+  expect(nameBox.y, 'top of the name').toBeGreaterThanOrEqual(headerBox.y);
+  expect(nameBox.y + nameBox.height, 'bottom of the name').toBeLessThanOrEqual(
+    headerBox.y + headerBox.height,
+  );
+});
+
+test('N9: every text of the header and the footer grows with the text size of the visitor', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const readSizes = () =>
+    page
+      .locator('header :is(a, span), footer :is(a, p, h2)')
+      .evaluateAll((elements) =>
+        elements.map((element) => ({
+          text: element.textContent.trim(),
+          size: parseFloat(getComputedStyle(element).fontSize),
+        })),
+      );
+  const before = await readSizes();
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  expect(await readSizes()).toEqual(
+    before.map(({ text, size }) => ({ text, size: size * 2 })),
+  );
 });

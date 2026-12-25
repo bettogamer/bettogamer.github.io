@@ -85,3 +85,21 @@ test('nothing on the CV page goes past the right edge when the text is twice as 
     page.viewportSize()!.width,
   );
 });
+
+test('the title of the CV page breaks only at a syllable, also at 320 px with the text twice as large', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'a width that only phones have');
+  await page.setViewportSize({ width: 320, height: 664 });
+  await page.goto('/cv');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  // Without the last resort of breaking anywhere, the optional hyphens have to be enough.
+  const fits = await page
+    .getByRole('heading', { level: 1 })
+    .evaluate((title) => {
+      title.style.overflowWrap = 'normal';
+      return title.scrollWidth <= title.clientWidth;
+    });
+  expect(fits, 'the title fits with its optional hyphens').toBe(true);
+});

@@ -58,3 +58,25 @@ test('the contact cards stay inside the page when the text is twice as large', a
     expect(textFits, 'the text fits in the card').toBe(true);
   }
 });
+
+test('the text of the figure cards stays inside them at 320 px when it is twice as large', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'a width that only phones have');
+  await page.setViewportSize({ width: 320, height: 664 });
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  const cards = page.getByRole('main').getByRole('list').first();
+  const overflowing = await cards.locator('li > div').evaluateAll((elements) =>
+    elements
+      .filter((element) => {
+        const text = document.createRange();
+        text.selectNodeContents(element);
+        const { right } = text.getBoundingClientRect();
+        return right > element.getBoundingClientRect().right;
+      })
+      .map((element) => element.textContent),
+  );
+  expect(overflowing, 'cards with text past their edge').toEqual([]);
+});

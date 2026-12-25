@@ -141,6 +141,7 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
   A CV text with bold or code is kept as an HTML string with only `<strong>` and `<code>`, shown with
   `set:html` (`positions` in `resume.ts`).
 - The colours are tokens of `global.css`; no hexadecimal in a component.
+- A text size is written in rem, never in px (`text-[0.6875rem]`), so that it grows with the text of the visitor.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
 - The code is in English; what a visitor reads is in English too until P7.
