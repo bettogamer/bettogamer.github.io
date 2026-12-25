@@ -141,6 +141,8 @@ port free. What a failed run leaves is in `.gitignore`, which Prettier reads too
 `home.spec.ts` clicks the h1 before pressing Tab, so that the links of the header do not count.
 It holds a snapshot of `<main>`: a slice that changes the content of the home updates it, and runs
 `npm run check:full`, because `check` does not run it.
+From `/#contact`, "Home" loads the page again: a test waits for the URL and the load before it measures.
+`navigation.spec.ts` uses a window 500 px high, so that Contact starts out of view.
 
 ## Never
 
