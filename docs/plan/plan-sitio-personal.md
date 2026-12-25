@@ -63,7 +63,7 @@ Signed: 2026-12-24
 | P1 | Portada mínima publicada | verified | `https://bettogamer.github.io` abre con nombre, titular, resumen y enlaces de contacto; un push a `main` la republica |
 | P2 | Aspecto poteto | verified | Cabecera con navegación y enlace de LinkedIn, menú móvil, portada con cuadrícula y pie, en escritorio y móvil, lado a lado con la referencia |
 | P3 | Portada completa | verified | Tarjetas de cifras, los tres logros del CV y los proyectos destacados en la portada |
-| P4 | Página de CV | planned | `/cv` con resumen, habilidades, experiencia y educación, y un botón que descarga el PDF |
+| P4 | Página de CV | built | `/cv` con resumen, habilidades, experiencia y educación, y un botón que descarga el PDF |
 | P5 | Página de proyectos | planned | `/projects` con una tarjeta por proyecto y un filtro por tipo que oculta las demás |
 | P6 | Compartir y buscadores | planned | Al pegar la URL en el inspector de publicaciones de LinkedIn sale la tarjeta con imagen; `/sitemap-index.xml` lista todas las páginas |
 | P7 | Español | planned | El selector EN/ES de la cabecera lleva a `/es/` y cada página del portafolio se lee en español |
