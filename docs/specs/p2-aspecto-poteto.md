@@ -63,3 +63,6 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D25 | Qué lleva el tono apagado en la portada | Solo el resumen; el titular sigue en tinta | agent | C4 |
 | D26 | Tamaños de la portada | Los de la referencia: título de 30 y 48 px en negrita, resumen de 16 y 18 px (teléfono y computador) | agent | C4, C7 |
 | D27 | Convenciones de la portada | La lista de D5 es el token `--font-serif`; la cuadrícula, la utilidad `faint-grid`, las dos en `global.css` | agent | internal |
+| D28 | Medidas del pie | Las de la referencia, con tres columnas desde 768 px como ella. Se aparta en tres cosas: enlaces de 24 px de alto para tocarlos mejor, el copyright en el tono apagado y sin margen extra encima | agent | C6, C7 |
+| D29 | El año del copyright | Texto fijo "2026", como lo escribe C6: hay que cambiarlo a mano cada año | agent | C6 |
+| D30 | Dónde se definen el nombre y el titular | Una sola vez, en `src/data/owner.ts`; los enlaces de "Elsewhere", en `elsewhereLinks` (`data-shape-first`) | agent | internal |

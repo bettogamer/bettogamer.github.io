@@ -19,7 +19,8 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   and the grid (`faint-grid`).
 - `src/components/`: the parts of a page, PascalCase (`SiteHeader.astro`).
   The browser script of a component goes in its own `.astro` file.
-- `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
+- `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
+  `owner.ts` (name and headline) and `links.ts`.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
 - `.github/workflows/`: the checks and the deploy. `tests/`: the tests.
@@ -145,7 +146,7 @@ It also pins the whole content of `main`: a slice that changes `main` updates it
 
 - Push, create a repository, turn on Pages or change anything on GitHub: that is the owner's.
 - Write to the CV repository, or bring here anything of it other than the text of the CV.
-- Copy files or content of poteto.fyi.
+- Copy files or content of poteto.fyi, or read its raw HTML: it is measured and captured with Playwright.
 
 ## Gotchas
 
