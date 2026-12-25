@@ -76,6 +76,9 @@ test library.
 - Browser: section below.
 
 Before each commit: `npm run check`. It does not cover how the page looks.
+The same checks, faster, in one shell call: `npm run format:check` at the same time as
+`npm run types && npm run build && npm test`, then `wait` for each and look at both exit codes. The
+browser test builds `dist/` again: run it after them, never at the same time.
 For a criterion proven by a walk: `npm run build`, `npm run preview` in the background, and look at
 the page at 390 and 1440 px with the Chrome of this machine
 (`C:/Program Files/Google/Chrome/Application/chrome.exe`, `--headless=new --screenshot=<file>
@@ -136,6 +139,10 @@ header) adjusts it.
 
 ## Gotchas
 
+- On macOS: Node 24 comes from nvm and is not the default there, so each shell starts with
+  `. ~/.nvm/nvm.sh && nvm use 24`; Chrome is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
+- Run by an agent on macOS or Linux, `npm run preview` goes to the background by itself and keeps the
+  port: stop it with `npm run preview -- stop`. `npm run preview -- --ignore-lock` stays in the foreground.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
