@@ -39,8 +39,8 @@ the commits: `La portada mínima, publicada en bettogamer.github.io`.
 
 A push to `main` runs `.github/workflows/deploy.yml`: `check`, then `deploy`. To see it end:
 `gh run list --branch main --limit 1`, then `gh run watch <id> --exit-status`. Then the page has to
-answer with the new content: `curl -s https://bettogamer.github.io/ | grep -o "<title>.*</title>"`. How
-long all this takes has not been measured yet: write it here after the first time.
+answer with the new content: `curl -s https://bettogamer.github.io/ | grep -o "<title>.*</title>"`. The
+first time (2026-12-25) the run took about one minute and the page answered right after it.
 Then `git switch main`, `git pull`, and delete the local and the remote branch.
 
 ## When what is deployed breaks
