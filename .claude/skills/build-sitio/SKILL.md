@@ -19,6 +19,7 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   and the grid (`faint-grid`).
 - `src/components/`: the parts of a page, PascalCase (`SiteHeader.astro`).
   The browser script of a component goes in its own `.astro` file.
+- `public/`: files served as they are, in the folder of their route (`public/cv/`).
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
   `owner.ts` (name and headline) and `links.ts`.
   A text that one page alone uses (the summary, the label and the buttons of the home page) is written
@@ -147,7 +148,8 @@ The owner decided it (D1 of the spec of P4). The CV repository is cloned at `../
   style of its `git log`; never a push, and nothing else of that repository is read or touched. If
   `cv/CV.typ` has changes of someone else, stop and say so.
 - The file is generated into the temporary folder, never into `../CV/cv/`, with
-  `typst compile --input compact=true` plus the new input, and copied here. The PDFs that `../CV` already
+  `typst compile --input compact=true --input phone=false cv/CV.typ <temp>/<name>.pdf` run from `../CV`,
+  and copied to `public/cv/`. The PDFs that `../CV` already
   tracks carry the phone: they are never copied into this repository, not even for a moment. To see the
   check fail on a phone, use a copy of `dist/` in the temporary folder, or a PDF made there with an
   invented number.
@@ -215,5 +217,5 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   2026-12-24, and its only fix downgrades Astro to 5: not applied.
 - `tests/integration/pages.test.ts` already looks for phones and other emails in every generated page:
   a later phase does not write another. It takes a full date in digits (`2026-12-24`) for a phone, also in a
-  `datetime` attribute: the phase that shows dates adjusts the pattern. It does not read a PDF, and it
-  misses a number whose separators are written `&nbsp;`.
+  `datetime` attribute: the phase that shows dates adjusts the pattern. Its C8 test reads every PDF of
+  `dist/` with `pdfjs-dist` and the same pattern. The pattern misses a number whose separators are written `&nbsp;`.

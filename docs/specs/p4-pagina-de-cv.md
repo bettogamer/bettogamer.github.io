@@ -53,3 +53,6 @@ la cabecera y desde la portada, y un botón descarga el PDF de dos páginas, sin
 | D10 | Qué impide que un PDF con teléfono se publique | Una prueba lee el texto del PDF del sitio ya generado, con la misma regla que la prueba de las páginas (C5 de P1), y la publicación espera a los checks (C6 de P1) | agent | C8 |
 | D11 | Dónde viven los datos del currículum | Una sola vez, en un archivo de datos o de contenido (`data-shape-first`); la página los recorre. El resumen, que ahora usan dos páginas, sale de un solo sitio | agent | internal |
 | D12 | Cómo se mantiene al día el PDF | A mano, como los textos (D13 del plan): cuando cambia el CV se genera otra vez la variante y se copia | agent | internal |
+| D13 | Cómo se llama el interruptor del CV | `--input phone=false`; sin él, el PDF de las postulaciones sale idéntico | agent | C2, C8 |
+| D14 | Con qué se lee el PDF en los checks | `pdfjs-dist`, dependencia de desarrollo: el CI no trae `pdftotext`. La prueba vive en `pages.test.ts` para que la regla del teléfono exista una sola vez (`domain-in-one-place`) | agent | C8 |
+| D15 | Dónde van los archivos que se sirven tal cual | En `public/`, dentro de la carpeta de su ruta (`public/cv/`) | agent | internal |
