@@ -170,7 +170,8 @@ links updates it. A browser test closes the build, so `build.js red` and `green`
 - Run by an agent on macOS or Linux, `npm run preview` goes to the background by itself and keeps the
   port: stop it with `npm run preview -- stop`. `npm run preview -- --ignore-lock` stays in the foreground.
 - Astro drops the line break between a text and the `<span>` after it, so an "↗" sticks to its word: put
-  both in `flex items-center gap-1`, as `ProjectCard.astro` does.
+  both in `flex items-center gap-1`, as `ProjectCard.astro` does. Where the two must sit on one baseline,
+  write the space, `{value}{' '}`, as `StatCard.astro` does.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
