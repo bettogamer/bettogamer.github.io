@@ -85,7 +85,8 @@ The same checks, faster, in one shell call: `npm run format:check` at the same t
 browser test builds `dist/` again: run it after them, never at the same time.
 For a criterion proven by a walk: `npm run build`, `npm run preview` in the background, and look at
 the page at 390 and 1440 px with the Chrome of this machine
-(`C:/Program Files/Google/Chrome/Application/chrome.exe`, `--headless=new --screenshot=<file>
+(`C:/Program Files/Google/Chrome/Application/chrome.exe` on Windows,
+`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on macOS; `--headless=new --screenshot=<file>
 --window-size=1440,900 <url>`), captures in the temporary folder, never in the repository. Headless
 Chrome does not make a window narrower than about 500 px: a 390 px capture taken with
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
@@ -140,6 +141,8 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
+`getByRole` with a string as the name matches any name that contains it ("GitHub" also finds a card whose
+text says "GitHub Action"): give the name of a card as a pattern anchored at its start, `/^GitHub/`.
 It also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
 `navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
 links updates it. A browser test closes the build, so `build.js red` and `green` do not apply to it.
@@ -158,6 +161,8 @@ links updates it. A browser test closes the build, so `build.js red` and `green`
   `. ~/.nvm/nvm.sh && nvm use 24`; Chrome is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
 - Run by an agent on macOS or Linux, `npm run preview` goes to the background by itself and keeps the
   port: stop it with `npm run preview -- stop`. `npm run preview -- --ignore-lock` stays in the foreground.
+- Astro drops the line break between a text and the `<span>` after it, so an "↗" sticks to its word: put
+  both in `flex items-center gap-1`, as `ProjectCard.astro` does.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
