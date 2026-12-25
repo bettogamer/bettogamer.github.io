@@ -2,7 +2,25 @@
 
 @theme {
   --color-paper: #faf8f4;
+  --color-surface: #fff;
+  --color-surface-2: #f3efe8;
   --color-ink: #171614;
+  --color-muted: #57534e;
+  --color-line: #e5dfd5;
+  --color-line-strong: #d6cec2;
   --color-accent: #c2410c;
   --color-accent-hover: #9a3412;
+  --color-accent-soft: #fff7ed;
+
+  /* Georgia before the system serif, which on a Mac would be New York. */
+  --font-serif: Georgia, ui-serif, Cambria, 'Times New Roman', Times, serif;
+}
+
+/* Lines of 1 px every 36 px, in both directions. */
+@utility faint-grid {
+  --grid-line: --alpha(var(--color-ink) / 4%);
+  background-image:
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
 }

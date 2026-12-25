@@ -1,0 +1,103 @@
+import { expect, test } from '@playwright/test';
+
+test('P2 C1, C2, C3, C6: a visitor goes to Contact and back with the header, and ends at the footer', async ({
+  page,
+}, { project }) => {
+  // In a short window the page has to scroll, so a header that covers the title shows.
+  const { width } = project.use.viewport!;
+  await page.setViewportSize({ width, height: 400 });
+  await page.goto('/');
+
+  const header = page.getByRole('banner');
+  // On the phone the menu is hidden until its button opens it.
+  const navigation = header.getByRole('navigation', { name: 'Main' });
+  const menuButton = header.getByRole('button', { name: 'Open menu' });
+  const isPhone = project.name === 'phone';
+
+  if (isPhone) {
+    await expect(navigation).toBeHidden();
+    await menuButton.click();
+  }
+  await expect(navigation.getByRole('link', { name: 'Home' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(header.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/c-alberto-gomez/',
+  );
+
+  await navigation.getByRole('link', { name: 'Contact' }).press('Enter');
+  if (isPhone) {
+    await expect(navigation).toBeHidden();
+    await expect(menuButton).toBeVisible();
+  }
+  const contactTitle = page.getByRole('heading', { name: 'Contact' });
+  await expect(contactTitle).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  const headerBox = (await header.boundingBox())!;
+  const titleBox = (await contactTitle.boundingBox())!;
+  expect(headerBox.y, 'top of the header after scrolling').toBe(0);
+  expect(titleBox.y, 'top of the Contact title').toBeGreaterThanOrEqual(
+    headerBox.y + headerBox.height,
+  );
+
+  await header.getByRole('link', { name: 'Carlos Gomez' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  const footer = page.getByRole('contentinfo');
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer).toMatchAriaSnapshot(`
+    - contentinfo:
+      - paragraph: Carlos Gomez
+      - paragraph: Senior Mobile Engineer · iOS & Android
+      - navigation "Site":
+        - heading "Site" [level=2]
+        - list:
+          - listitem:
+            - link "Home":
+              - /url: /
+          - listitem:
+            - link "Contact":
+              - /url: /#contact
+      - heading "Elsewhere" [level=2]
+      - list:
+        - listitem:
+          - link "LinkedIn":
+            - /url: https://www.linkedin.com/in/c-alberto-gomez/
+        - listitem:
+          - link "GitHub":
+            - /url: https://github.com/bettogamer
+      - paragraph: © ${new Date().getFullYear()} Carlos Gomez
+  `);
+});
+
+test('P2 C2: with the phone menu open, the keyboard never leaves the focus behind the header', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'the menu only exists on the phone');
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/');
+  const header = page.getByRole('banner');
+  await header.getByRole('button', { name: 'Open menu' }).click();
+
+  // Down to the last link of the footer, then back up to the last card.
+  const lastLink = page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'GitHub' });
+  await lastLink.focus();
+  const card = page.getByRole('main').getByRole('link', { name: 'GitHub' });
+  const isFocused = () =>
+    card.evaluate((element) => element === document.activeElement);
+  for (let i = 0; i < 6 && !(await isFocused()); i++) {
+    await page.keyboard.press('Shift+Tab');
+  }
+  await expect(card).toBeFocused();
+
+  const headerBox = (await header.boundingBox())!;
+  const cardBox = (await card.boundingBox())!;
+  expect(cardBox.y, 'top of the focused card').toBeGreaterThanOrEqual(
+    headerBox.y + headerBox.height,
+  );
+});

@@ -15,8 +15,12 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 ## Layout
 
 - `src/pages/`: one file per route. `src/layouts/`: the shell of a page. `src/styles/global.css`:
-  Tailwind and the colours, once, as `@theme` tokens.
-- `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses.
+  Tailwind and the colours, once, as `@theme` tokens; also the serif list of the titles (`font-serif`)
+  and the grid (`faint-grid`).
+- `src/components/`: the parts of a page, PascalCase (`SiteHeader.astro`).
+  The browser script of a component goes in its own `.astro` file.
+- `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
+  `owner.ts` (name and headline) and `links.ts`.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
 - `.github/workflows/`: the checks and the deploy. `tests/`: the tests.
@@ -76,6 +80,9 @@ test library.
 - Browser: section below.
 
 Before each commit: `npm run check`. It does not cover how the page looks.
+The same checks, faster, in one shell call: `npm run format:check` at the same time as
+`npm run types && npm run build && npm test`, then `wait` for each and look at both exit codes. The
+browser test builds `dist/` again: run it after them, never at the same time.
 For a criterion proven by a walk: `npm run build`, `npm run preview` in the background, and look at
 the page at 390 and 1440 px with the Chrome of this machine
 (`C:/Program Files/Google/Chrome/Application/chrome.exe`, `--headless=new --screenshot=<file>
@@ -83,6 +90,13 @@ the page at 390 and 1440 px with the Chrome of this machine
 Chrome does not make a window narrower than about 500 px: a 390 px capture taken with
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
+Simpler than what follows, and with a true 390 px: a script in the temporary folder that imports the
+`@playwright/test` installed here, with `channel: 'chrome'`.
+To check an anchor, the focus or the fixed header, use a short window (300 to 450 px high): when the
+page fits the window nothing scrolls and a defect does not show.
+A change to the scroll padding or margins is also checked with Page Down: no text may stay under the header.
+Playwright's `click()` may scroll the page by itself when the target is in the fixed header: to measure
+scroll positions use `page.mouse`.
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
 through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runtime.evaluate`,
 `Input.dispatchMouseEvent`, `CSS.getPlatformFontsForNode`, `Network.enable`,
@@ -125,17 +139,25 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `npx playwright test tests/browser/<feature>.spec.ts`. The script is `test:browser`.
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
-`home.spec.ts` presses Tab from the top of the page: a phase that puts links before Email (P2, the
-header) adjusts it.
+`home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
+It also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
+`navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
+links updates it. A browser test closes the build, so `build.js red` and `green` do not apply to it.
 
 ## Never
 
 - Push, create a repository, turn on Pages or change anything on GitHub: that is the owner's.
 - Write to the CV repository, or bring here anything of it other than the text of the CV.
-- Copy files or content of poteto.fyi.
+- Copy files or content of poteto.fyi, or read its raw HTML: it is measured and captured with Playwright.
 
 ## Gotchas
 
+- Comparing `scrollHeight` with `clientHeight` reports the h1 as cut from 640 px up: a false alarm, its
+  glyphs are taller than the line. Look at the capture.
+- On macOS: Node 24 comes from nvm and is not the default there, so each shell starts with
+  `. ~/.nvm/nvm.sh && nvm use 24`; Chrome is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
+- Run by an agent on macOS or Linux, `npm run preview` goes to the background by itself and keeps the
+  port: stop it with `npm run preview -- stop`. `npm run preview -- --ignore-lock` stays in the foreground.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before

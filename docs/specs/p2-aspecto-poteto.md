@@ -46,3 +46,26 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D8 | Cómo se abre el menú | Empuja la página en vez de taparla, como la referencia; Escape y elegir un enlace lo cierran | agent | C3 |
 | D9 | Textos nuevos del pie y títulos de sección | "Contact", "Site", "Elsewhere" y "© 2026 Carlos Gomez"; el correo no se repite en el pie | agent | C5, C6 |
 | D10 | Ancho de la columna de P1 (768 px) | Lo sustituye el de la referencia: 1104 px de contenido, con el resumen en 768 px como máximo para que se lea bien | agent | C4, C7 |
+| D11 | Cómo abren los enlaces externos | En la misma pestaña, como los de P1 | agent | C1, C5, C6 |
+| D12 | Tono de "@bettogamer" en la cabecera | El apagado `#57534e`: el gris más claro de la referencia no está en el plan | agent | C1 |
+| D13 | Dónde se definen los enlaces que comparten cabecera, menú, tarjetas y pie | Una sola vez, en `src/data/links.ts` (`data-shape-first`) | agent | internal |
+| D14 | Convenciones del código | Componentes en `src/components/` con PascalCase; colores `surface`, `surface-2`, `muted` y `line`; foco con contorno de tinta de 2 px; la flecha "↗" no la lee el lector de pantalla | agent | internal |
+| D15 | Desde qué ancho van las tarjetas en una fila | 1024 px, como D6: a 640 px el correo no cabe en tres columnas | agent | C5 |
+| D16 | Aspecto del dato y de la tarjeta al pasar | El dato en monoespaciada y tono apagado; al pasar, el borde se oscurece como en el botón de LinkedIn | agent | C5 |
+| D17 | Convenciones de las secciones | `<section id>` con el ancho y los márgenes de D10; los contactos y su orden, en `contactLinks` (`data-shape-first`) | agent | internal |
+| D18 | Cómo se evita que la cabecera tape el destino de un enlace | 72 px de margen de desplazamiento puestos una vez en `<html>`, en `PageLayout.astro`: vale para toda página y ancla; si cambia el alto de la cabecera, cambia también | agent | C2 |
+| D19 | Cómo baja la página a "Contact" | De golpe, sin desplazamiento suave: el sitio no lleva animaciones | agent | C2 |
+| D20 | Cómo empuja el menú con la página ya bajada | Sin el anclaje de desplazamiento del navegador en `<html>`: con él, Chrome compensa y el menú tapa el texto | agent | C3 |
+| D21 | Detalles del menú | Escape lo cierra esté donde esté el foco; el icono pasa de tres líneas a una cruz; la página actual va en negro, como en el computador. Sin JavaScript el botón no hace nada y quedan las tarjetas | agent | C3 |
+| D22 | Convenciones del menú | El script de un componente va en su mismo `.astro`; abierto o cerrado cambia solo en `setMenuOpen`; la página actual se calcula una vez para las dos navegaciones (`domain-in-one-place`) | agent | internal |
+| D23 | Cómo se evita que el foco en la cabecera mueva la página | Los elementos de la cabecera anulan para sí los 72 px de D18, que se queda; el valor vive en `PageLayout.astro` y en `SiteHeader.astro`, y se cambian juntos | agent | C2, C3 |
+| D24 | Hasta dónde llega la cuadrícula | Solo la sección de apertura, a todo el ancho y cerrada por una línea, como la referencia; Contact queda liso | agent | C4, C7 |
+| D25 | Qué lleva el tono apagado en la portada | Solo el resumen; el titular sigue en tinta | agent | C4 |
+| D26 | Tamaños de la portada | Los de la referencia: título de 30 y 48 px en negrita, resumen de 16 y 18 px (teléfono y computador) | agent | C4, C7 |
+| D27 | Convenciones de la portada | La lista de D5 es el token `--font-serif`; la cuadrícula, la utilidad `faint-grid`, las dos en `global.css` | agent | internal |
+| D28 | Medidas del pie | Las de la referencia, con tres columnas desde 768 px como ella. Se aparta en tres cosas: enlaces de 24 px de alto para tocarlos mejor, el copyright en el tono apagado y sin margen extra encima | agent | C6, C7 |
+| D29 | El año del copyright | Se actualiza solo: es el año en que se publica el sitio, y cambia con la primera publicación de cada año. El "2026" de C6 es el de este año, 2026-12-24 | owner | C6 |
+| D30 | Dónde se definen el nombre y el titular | Una sola vez, en `src/data/owner.ts`; los enlaces de "Elsewhere", en `elsewhereLinks` (`data-shape-first`) | agent | internal |
+| D31 | Diferencias con la referencia que se dejan | El interlineado del título y del cuerpo es el de Tailwind (D26 vale para el tamaño de letra); la navegación queda unos 19 px a la derecha del centro exacto, repartida como en la referencia; en Mac la referencia pinta Songti SC y aquí Georgia (D5) | agent | C1, C7 |
+| D32 | Colores de la Referencia sin uso todavía | `line-strong` y `accent-soft` quedan como tokens: el plan pide los colores de la Referencia en esta fase | agent | C7 |
+| D33 | Cómo se ve el foco con el menú del teléfono abierto | El contenido suma a los 72 px de D18 el alto del menú, que `setMenuOpen` mide al abrirlo y cerrarlo; los enlaces de la cabecera no lo suman, para no mover la página (D23) | agent | C2, C3 |
