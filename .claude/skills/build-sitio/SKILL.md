@@ -137,6 +137,9 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
   carries a phone number: never write it anywhere here, not in a test, a commit or a report.
   The CV wraps its lines and ends each bold title with a full stop: to compare word for word, join the
   lines first; a title is shown as its spec quotes it.
+  Many lines are copied with a throwaway script in the temporary folder, and compared with the CV after.
+  A CV text with bold or code is kept as an HTML string with only `<strong>` and `<code>`, shown with
+  `set:html` (`positions` in `resume.ts`).
 - The colours are tokens of `global.css`; no hexadecimal in a component.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
