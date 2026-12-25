@@ -50,7 +50,9 @@ const contactCards = [
                 class="block rounded-2xl border border-line bg-surface p-5 outline-ink hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <span class="block text-xs text-muted">{label}</span>
-                <span class="mt-1 block text-lg font-semibold">{detail}</span>
+                <span class="mt-1 block text-lg font-semibold wrap-anywhere">
+                  {detail}
+                </span>
               </a>
             </li>
           ))}

@@ -18,6 +18,13 @@ async function expectSeen(page: Page, link: Locator) {
     .toBeLessThanOrEqual(height);
 }
 
+// The text size a visitor sets in the browser: 16 px unless it is changed.
+async function setTextSize(page: Page, size: number) {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Page.setFontSizes', { fontSizes: { standard: size } });
+  await expect(page.locator('html')).toHaveCSS('font-size', `${size}px`);
+}
+
 test('C1, C2, C3: a visitor goes to Contact and back to the top from the header', async ({
   page,
   viewport,
@@ -153,5 +160,76 @@ test('C2: going back with the keyboard from the cards to the header does not mov
     await page.keyboard.press('Shift+Tab');
     await expect(control).toBeFocused();
     expect(await scrollY(), 'scroll of the page').toBe(before);
+  }
+});
+
+test('C2: Contact of the footer leaves its title uncovered also with the menu open', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'the menu is only on narrow windows');
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 390, height: 664 },
+    { width: 820, height: 700 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const header = page.getByRole('banner');
+    const title = page.getByRole('heading', { name: 'Contact', exact: true });
+    await header.getByRole('button', { name: 'Open menu' }).click();
+    await page
+      .getByRole('contentinfo')
+      .getByRole('link', { name: 'Contact' })
+      .click();
+    await expect(page).toHaveURL('/#contact');
+
+    const where = `at ${size.width}x${size.height}`;
+    const headerBox = (await header.boundingBox())!;
+    const titleBox = (await title.boundingBox())!;
+    expect
+      .soft(titleBox.y, `top of the title ${where}`)
+      .toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+    await expect.soft(title).toBeInViewport({ ratio: 1 });
+    await expect
+      .soft(header.getByRole('button', { name: 'Open menu' }))
+      .toHaveAttribute('aria-expanded', 'false');
+  }
+});
+
+test('C2: with larger text in the browser, going back with the keyboard shows each card whole', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'the cards are stacked on a phone');
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/');
+  for (const textSize of [20, 24]) {
+    await setTextSize(page, textSize);
+    for (const menu of ['closed', 'open']) {
+      await page.reload();
+      if (menu === 'open')
+        await page.getByRole('button', { name: 'Open menu' }).click();
+      await page.getByRole('contentinfo').getByRole('link').first().focus();
+      for (const name of ['GitHub', 'LinkedIn', 'Email']) {
+        await page.keyboard.press('Shift+Tab');
+        await test.step(`text at ${textSize} px, menu ${menu}`, () =>
+          expectSeen(page, page.getByRole('main').getByRole('link', { name })));
+      }
+    }
+  }
+});
+
+test('C7: with larger text in the browser, nothing scrolls sideways', async ({
+  page,
+}) => {
+  await page.goto('/');
+  for (const textSize of [20, 24]) {
+    await setTextSize(page, textSize);
+    const sidewaysScroll = await page.evaluate(() => {
+      const { scrollWidth, clientWidth } = document.documentElement;
+      return scrollWidth - clientWidth;
+    });
+    expect
+      .soft(sidewaysScroll, `sideways scroll with text at ${textSize} px`)
+      .toBe(0);
   }
 });

@@ -16,16 +16,17 @@
 
 /*
   Keeps the header from covering the link that has the focus: its height and the focus outline are
-  69 px, or 210 px with the menu open. It is on the links and not on the page because there it
-  would also scroll the page when the focus goes to the header.
+  69 px, or 210 px with the menu open. The rem part grows with the text of the browser, as the
+  header does; the px part is the borders and the outline, which do not. It is on the links and not
+  on the page because there it would also scroll the page when the focus goes to the header.
 */
 @layer base {
   :is(main, footer) a {
-    scroll-margin-top: 72px;
+    scroll-margin-top: calc(4rem + 8px);
   }
   @variant max-lg {
     html:has(#menu:not([hidden])) :is(main, footer) a {
-      scroll-margin-top: 212px;
+      scroll-margin-top: calc(12.75rem + 8px);
     }
   }
 }

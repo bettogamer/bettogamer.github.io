@@ -95,8 +95,10 @@ import { externalArrow, linkedInUrl, navigation } from '../data/site';
 
   button.addEventListener('click', () => setMenuOpen(Boolean(menu.hidden)));
 
-  menu.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a')) setMenuOpen(false);
+  // On the document: a link of the footer to a place on the page would leave it behind the menu.
+  document.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('#menu a, a[href*="#"]'))
+      setMenuOpen(false);
   });
 
   // On the document: Safari does not focus a button when it is tapped.
