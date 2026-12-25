@@ -1,39 +1,36 @@
 ---
-import { linkedInLink } from '../data/links';
+import ContactCard from '../components/ContactCard.astro';
+import { contactLinks } from '../data/links';
 import PageLayout from '../layouts/PageLayout.astro';
-
-const contactLinks = [
-  { label: 'Email', href: 'mailto:betto.gomez@icloud.com' },
-  linkedInLink,
-  { label: 'GitHub', href: 'https://github.com/bettogamer' },
-];
 ---
 
 <PageLayout title="Carlos Gomez · Senior Mobile Engineer">
-  <main class="mx-auto max-w-3xl px-5 py-16 sm:py-24">
-    <h1 class="font-serif text-4xl font-semibold sm:text-6xl">Carlos Gomez</h1>
-    <p class="mt-4 text-xl">Senior Mobile Engineer · iOS & Android</p>
-    <p class="mt-8 text-lg leading-relaxed">
-      Senior mobile engineer with over 20 years in software development, 16 of
-      them building native iOS applications — from Objective-C in 2010 through
-      UIKit and Swift to SwiftUI, in production since its first release — and
-      now shipping the same features on both iOS and Android, in Swift and
-      Kotlin. Methodical and test-driven, at home in large, long-lived codebases
-      across smart home, fintech, retail and e-commerce. Have led small teams
-      and trained developers; understanding client needs and communicating
-      clearly are core to how I work.
-    </p>
-    <ul id="contact" class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-lg">
-      {contactLinks.map(({ label, href }) => (
-        <li>
-          <a
-            href={href}
-            class="rounded-sm text-accent underline underline-offset-4 hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
+  <main>
+    <div class="mx-auto max-w-3xl px-5 py-16 sm:py-24">
+      <h1 class="font-serif text-4xl font-semibold sm:text-6xl">
+        Carlos Gomez
+      </h1>
+      <p class="mt-4 text-xl">Senior Mobile Engineer · iOS & Android</p>
+      <p class="mt-8 text-lg leading-relaxed">
+        Senior mobile engineer with over 20 years in software development, 16 of
+        them building native iOS applications — from Objective-C in 2010 through
+        UIKit and Swift to SwiftUI, in production since its first release — and
+        now shipping the same features on both iOS and Android, in Swift and
+        Kotlin. Methodical and test-driven, at home in large, long-lived
+        codebases across smart home, fintech, retail and e-commerce. Have led
+        small teams and trained developers; understanding client needs and
+        communicating clearly are core to how I work.
+      </p>
+    </div>
+    <section id="contact" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Contact</h2>
+      <ul class="mt-6 grid gap-3 sm:gap-4 lg:grid-cols-3">
+        {contactLinks.map((link) => (
+          <li>
+            <ContactCard {...link} />
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
 </PageLayout>
