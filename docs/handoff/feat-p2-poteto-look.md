@@ -23,7 +23,7 @@ Next session: prove-it-works
 
 ## Before touching
 
-- Nada se publicó: la rama solo está en esta máquina.
+- La rama está en GitHub desde el 2026-12-24, porque el dueño lo pidió; sin pull request y sin tocar `main`, así que el sitio público no cambió. Un push nuevo lo pide el dueño.
 - Mientras un recorrido está abierto no se toca ningún archivo del repositorio, tampoco recetas ni docs: `record` rechaza el árbol cambiado.
 - `design.json` del lector de diseño: cada respuesta necesita un `archivo:línea` o una imagen del recorrido; un `.txt` no cuenta y `record` lo rechaza (pasó dos veces).
 - "Home" desde `/#contact` recarga la página en vez de solo subir: al medir, esperar a la carga.
