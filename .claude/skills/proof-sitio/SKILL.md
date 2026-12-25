@@ -60,7 +60,8 @@ await page.goto('http://localhost:43210/');
   `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
 - A link to another site: click it and read the address the browser asks for (`page.route` can answer in
   place of the site, which is what to do with LinkedIn: it refuses automatic visits with a 999 and that
-  is not a failure of ours). A `mailto:` opens a program of the machine: do not open it: with
+  is not a failure of ours; npm and CurseForge refuse them too, with a 403 or a challenge: check the
+  address asked for, and say in the report that their pages were not seen). A `mailto:` opens a program of the machine: do not open it: with
   `page.addInitScript`, a click listener that keeps the `href` and calls `preventDefault` gives the
   address, and say in the report that no mail program was seen opening.
 - Texts about the owner are compared with the CV, word for word:
@@ -108,4 +109,10 @@ the window, without `fullPage`: one of the whole page does not show where the wi
   crop. After the merge the published site is the change itself: build the commit before it instead, as
   `.claude/skills/build-sitio/SKILL.md` says.
 - A capture of an element taller than the window shows the sticky header across it: not a fault of the page.
+- The Back button cannot be judged with Playwright: its Chrome keeps no pages in the back/forward cache, so
+  the page loads again, while the Chrome of a visitor may bring it back as it was left. Say so in the report.
+- The cards of `/projects` have `li` elements inside: `main li` matches more than the cards. Count only the
+  direct children of the grid.
+- A capture of the whole page taken while scrolled draws the sticky header out of place: go back to
+  `scrollY` 0 first, also after a reload, which keeps the scroll.
 - The accessibility tree of a part of the page is `locator.ariaSnapshot()`.

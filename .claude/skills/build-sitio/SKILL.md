@@ -36,6 +36,7 @@ that is missing (a label, a button) is measured on poteto.fyi with Playwright, a
 measures go in the report.
 
 The head of an inner page is in `cv.astro`, with its measures in D17 of the spec of P4.
+A listing page puts its filter below that head, on the plain background (`projects.astro`).
 
 Besides the spec, read the "Dentro" line of its phase in the plan: it may name a part that no
 criterion shows. If your slice is where it belongs, it is yours.
@@ -81,6 +82,7 @@ The port of `dev` and `preview` is the variable `SITE_PORT` (`server.port` in `a
 
 Node 24 runs the tests by itself (`node:test`, `node:assert/strict`), TypeScript included: no other
 test library.
+On macOS every shell starts with `. ~/.nvm/nvm.sh && nvm use 24`: with the default Node, `npm run check` fails.
 
 - Unit or contract, one file: `node --test tests/contract/<name>.test.ts`. A second.
 - Integration, one file: it reads `dist/`, so
@@ -126,6 +128,8 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 - `tests/unit/`, `tests/integration/` (what the build generated), `tests/contract/` (the workflow
   and other configuration that an outside service reads), `tests/browser/`. File `<name>.test.ts`;
   browser `<name>.spec.ts`.
+- An integration test reads the generated HTML as text, with regular expressions: no HTML parser is installed.
+- The IDs of the criteria repeat in every phase: a test name starts with its phase (`P5 C8: ...`).
 - A contract test reads the YAML with a parser (`yaml`, a development dependency), not with regular
   expressions, and asserts the rule (which event, which branch, which job waits for which), not
   the text of the file.
@@ -144,6 +148,7 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
 - A text size is written in rem, never in px (`text-[0.6875rem]`), so that it grows with the text of the visitor.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
+- A text link turns `hover:text-accent` under the mouse, as in `SiteFooter.astro`; no text is orange at rest.
 - The code is in English; what a visitor reads is in English too until P7.
 
 ## The published PDF
@@ -188,10 +193,13 @@ port free. What a failed run leaves is in `.gitignore`, which Prettier reads too
 `home.spec.ts` also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
 `navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, and the whole footer: a phase that adds navigation or footer
 links updates it.
+`cv.spec.ts` also pins where "Projects" of the header goes, and `home.spec.ts` the whole home page and its Tab order.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
 (`full-home.spec.ts`: the buttons of the home page down to their sections, a project card out to its
 address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the home page to `/cv`, one section, the header there and back, the
-download of the PDF, and the width of the page with the text at 200 %).
+download of the PDF, and the width of the page with the text at 200 %; `projects.spec.ts`: from the home page to
+`/projects`, the filter with the mouse and the keyboard, and the reload; its counts and card names are literals, so a phase that
+adds a project updates it).
 A test that follows a link out of the site answers that address itself with `page.route`: no test needs
 the network, and none proves that an outside address responds.
 `getByRole` does not see the links of the phone menu while it is closed: a script that looks for one
@@ -227,6 +235,9 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   word: a list of cards declares `grid-cols-1`. Real text can hide it, so "long words break" is walked with
   an invented long word.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
+- A full-page Playwright capture taken after changing the page can repeat its top: measure the DOM as well.
+- npmjs.com and curseforge.com answer 403 to `curl`: it does not mean that a link is broken.
+- `aria-pressed` in a `.astro` file takes a boolean: `String(...)` fails the type check.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
   opening Chrome.
