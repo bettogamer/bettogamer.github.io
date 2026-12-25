@@ -71,3 +71,17 @@ test('P4 C7, C1, C6, C2: a recruiter opens the CV from the home page and from th
   }
   await loading.destroy();
 });
+
+test('nothing on the CV page goes past the right edge when the text is twice as large', async ({
+  page,
+}) => {
+  await page.goto('/cv');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  const pageWidth = await page.evaluate(
+    () => document.documentElement.scrollWidth,
+  );
+  expect(pageWidth, 'width of the page').toBeLessThanOrEqual(
+    page.viewportSize()!.width,
+  );
+});
