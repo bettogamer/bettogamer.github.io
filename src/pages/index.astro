@@ -12,6 +12,14 @@ import PageLayout from '../layouts/PageLayout.astro';
     <section class="faint-grid border-b border-line">
       <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div class="max-w-3xl">
+          <p class="mb-5 inline-flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3 py-1.5 font-mono text-xs leading-relaxed text-muted">
+            <span
+              aria-hidden="true"
+              class="size-2 shrink-0 rounded-full bg-accent"
+            />
+            Cochabamba, Bolivia (UTC−4) · Available for remote roles in US time
+            zones
+          </p>
           <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-5xl">
             {owner.name}
           </h1>
@@ -27,6 +35,21 @@ import PageLayout from '../layouts/PageLayout.astro';
             understanding client needs and communicating clearly are core to how
             I work.
           </p>
+          <div class="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+            <a
+              href="#projects"
+              class="flex items-center gap-1 rounded-xl border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper outline-ink hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              See projects
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="#contact"
+              class="rounded-xl border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Get in touch
+            </a>
+          </div>
         </div>
       </div>
     </section>

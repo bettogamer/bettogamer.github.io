@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P1 C1, C2, P3 C4: a visitor reads who this is and finds the projects and the contact cards', async ({
+test('P1 C1, C2, P3 C1, C4: a visitor reads who this is and finds the buttons, the projects and the contact cards', async ({
   page,
 }) => {
   await page.goto('/');
@@ -8,9 +8,14 @@ test('P1 C1, C2, P3 C4: a visitor reads who this is and finds the projects and t
   // The snapshot checks the order, and `/url` where each link points.
   await expect(page.getByRole('main')).toMatchAriaSnapshot(`
     - main:
+      - paragraph: Cochabamba, Bolivia (UTC−4) · Available for remote roles in US time zones
       - heading "Carlos Gomez" [level=1]
       - paragraph: Senior Mobile Engineer · iOS & Android
       - paragraph: /^Senior mobile engineer with over 20 years .* core to how I work\\.$/
+      - link "See projects":
+        - /url: "#projects"
+      - link "Get in touch":
+        - /url: "#contact"
       - heading "Projects" [level=2]
       - list:
         - listitem:
@@ -47,6 +52,8 @@ test('P1 C1, C2, P3 C4: a visitor reads who this is and finds the projects and t
   // A click on the title makes Tab continue from there, past the links of the header.
   await page.getByRole('heading', { level: 1 }).click();
   for (const name of [
+    /^See projects/,
+    /^Get in touch/,
     /^bstack/,
     /^taintlint/,
     /^weave/,
