@@ -81,6 +81,7 @@ The port of `dev` and `preview` is the variable `SITE_PORT` (`server.port` in `a
 
 Node 24 runs the tests by itself (`node:test`, `node:assert/strict`), TypeScript included: no other
 test library.
+On macOS every shell starts with `. ~/.nvm/nvm.sh && nvm use 24`: with the default Node, `npm run check` fails.
 
 - Unit or contract, one file: `node --test tests/contract/<name>.test.ts`. A second.
 - Integration, one file: it reads `dist/`, so
@@ -229,6 +230,7 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   word: a list of cards declares `grid-cols-1`. Real text can hide it, so "long words break" is walked with
   an invented long word.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
+- `aria-pressed` in a `.astro` file takes a boolean: `String(...)` fails the type check.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
   opening Chrome.

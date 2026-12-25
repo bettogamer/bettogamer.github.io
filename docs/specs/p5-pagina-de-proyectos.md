@@ -63,3 +63,7 @@ de la portada.
 | D21 | Qué puede llevar un proyecto al pie | Al menos un enlace, o una nota: el tipo no admite las dos cosas ni ninguna (`types-reject-impossible`) | agent | internal |
 | D22 | Qué medidas tiene la etiqueta del tipo | Relleno de 2 y 8 px y esquinas de 4 px, como las etiquetas pequeñas de la referencia | agent | C2 |
 | D23 | Convenciones que fijó la primera entrega | La tarjeta de `/projects` es `ProjectDetailCard`; los tipos y sus textos viven en `projectTypes`; el nombre del proyecto es `name`; en `/projects` cada nombre es un `h2`; las pruebas llevan la fase delante ("P5 C8") | agent | internal |
+| D24 | Qué medidas llevan las píldoras del filtro | Relleno de 6 y 12 px, 8 px entre ellas y 30 px de alto. En la referencia, medida el 2026-12-25, son 4 y 12 px, 6 px entre ellas y 26 px de alto: aquí son algo mayores para pulsarlas mejor con el dedo | agent | C4 |
+| D25 | Cómo se anuncia la cuenta cuando dos tipos tienen las mismas tarjetas | Al pasar de uno a otro la línea no cambia y un lector de pantalla podría callar: el script alterna al final un espacio que no se ve | agent | C5 |
+| D26 | Qué pasa con los botones del filtro sin JavaScript | Se ven, pero no hacen nada; las seis tarjetas están a la vista (D18) | agent | C8 |
+| D27 | De dónde salen los botones y sus cuentas | De `projectTypes`, cuyo orden es el de los botones y que lleva el plural en `filterLabel`, y de `projects` (`domain-in-one-place`). El filtro entero, con su script, es `ProjectFilter`; `data-project-type` marca lo que oculta | agent | internal |
