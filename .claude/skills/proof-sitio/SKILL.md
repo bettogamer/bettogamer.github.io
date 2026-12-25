@@ -46,7 +46,9 @@ await page.goto('http://localhost:43210/');
 
 - Viewports: `phone` 390x844 and `desktop` 1440x900. Every criterion a visitor sees, at both.
 - What happens around the fixed header (focus, the jump to Contact) is also looked at in low windows:
-  390 px wide with heights 500, 560, 664 and 760, and 1440x400. The two viewports hide it.
+  390 px wide with heights 500, 560, 664 and 760, and 1440x400. The two viewports hide it. With the menu
+  open too, and with the links of the footer, not only those of the menu.
+- Larger text of the browser (20 and 24 px): `Page.setFontSizes` through a CDP session.
 - Handles: roles and names (`getByRole('link', { name: 'LinkedIn' })`), not classes.
 - For every walk: the keyboard alone (Tab, Shift+Tab, Enter) with the focus visible; no sideways scroll
   (`scrollWidth` equal to `clientWidth`); no error in the console (until P6 there is no icon: the 404 of

@@ -154,7 +154,8 @@ From `/#contact`, "Home" loads the page again: a test waits for the URL and the 
 - The room for the fixed header is a `scroll-margin-top` on the links of `main` and `footer`, in `global.css`,
   with a second value while the phone menu is open. Never `scroll-padding` on `<html>`: it moves the page when
   the focus goes to the header. A new section that is an anchor carries `scroll-mt-16`; a button or a form field
-  in `main` is added to the rule of the links. The second value depends on the number of links in the menu: a phase that adds one raises it, or a focused link
+  in `main` is added to the rule of the links. Both are `rem` plus `px`, because the header grows with the text
+  of the browser: `Page.setFontSizes` (DevTools protocol) sets that size in a test. The second value depends on the number of links in the menu: a phase that adds one raises it, or a focused link
   ends up under the header.
 - Astro drops the space between `{label}` and a following `{condition && <span>}`: put it inside the span.
 - `element.hidden` is typed `boolean | 'until-found'`: `astro check` rejects it where a boolean goes.
