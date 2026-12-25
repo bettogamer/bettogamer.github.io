@@ -204,10 +204,30 @@ test('P6 C7: the sitemap lists every generated page and nothing else', () => {
   );
 });
 
+test('P6 C7: robots.txt gives the public address of a sitemap that is published', () => {
+  assert.ok(published.includes('robots.txt'), 'the build published robots.txt');
+  const robots = readFileSync(dist + 'robots.txt', 'utf8');
+  const maps = [...robots.matchAll(/^Sitemap:[ \t]*(\S*)/gim)].map(
+    ([, address]) => address,
+  );
+  assert.ok(maps.length > 0, 'robots.txt has a Sitemap line');
+  for (const map of maps) {
+    assert.ok(map.startsWith(publicSite), `${map} is a public address`);
+    const file = map.slice(publicSite.length);
+    assert.ok(published.includes(file), `the build published ${file}`);
+    assert.match(
+      readFileSync(dist + file, 'utf8'),
+      /<(?:sitemapindex|urlset)\b/,
+      `${file} is a sitemap`,
+    );
+  }
+});
+
 test('P6 C7: neither robots.txt, the sitemap nor the icons contain an email or a phone', () => {
   // They are the files at the root that are not a page: a new one is checked without naming it here.
   const files = published.filter((name) => /^[^/]+\.(?!html$)\w+$/.test(name));
   for (const file of [
+    'robots.txt',
     'sitemap-index.xml',
     'favicon.svg',
     'favicon.ico',
