@@ -1,6 +1,8 @@
-/** Who the site is about: name and headline in the words of the CV, and the GitHub user name. */
+/** Who the site is about: name, headline and summary in the words of the CV, and the GitHub user name. */
 export const owner = {
   name: 'Carlos Gomez',
   headline: 'Senior Mobile Engineer · iOS & Android',
+  summary:
+    'Senior mobile engineer with over 20 years in software development, 16 of them building native iOS applications — from Objective-C in 2010 through UIKit and Swift to SwiftUI, in production since its first release — and now shipping the same features on both iOS and Android, in Swift and Kotlin. Methodical and test-driven, at home in large, long-lived codebases across smart home, fintech, retail and e-commerce. Have led small teams and trained developers; understanding client needs and communicating clearly are core to how I work.',
   userName: 'bettogamer',
 };

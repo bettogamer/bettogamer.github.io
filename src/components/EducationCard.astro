@@ -1,0 +1,16 @@
+---
+import type { Education } from '../data/resume';
+
+type Props = Education;
+
+const { title, institution, dates, coursework } = Astro.props;
+---
+
+<div class="rounded-2xl border border-line bg-surface p-4 wrap-break-word sm:p-5">
+  <h3 class="font-bold">{title}</h3>
+  <p class="mt-1 text-sm">{institution}</p>
+  <p class="mt-1 font-mono text-xs leading-relaxed text-muted">{dates}</p>
+  {coursework && (
+    <p class="mt-4 text-sm leading-relaxed text-muted">{coursework}</p>
+  )}
+</div>

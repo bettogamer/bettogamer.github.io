@@ -20,8 +20,8 @@ test('P2 C1, C2, C3, C6, P3 C5: a visitor goes to Projects, to Contact and back 
   }
   await expect(navigation.getByRole('link')).toHaveText(
     isPhone
-      ? ['Home', 'Projects', 'Contact', /^LinkedIn/]
-      : ['Home', 'Projects', 'Contact'],
+      ? ['Home', 'CV', 'Projects', 'Contact', /^LinkedIn/]
+      : ['Home', 'CV', 'Projects', 'Contact'],
   );
   await expect(navigation.getByRole('link', { name: 'Home' })).toHaveAttribute(
     'aria-current',
@@ -66,6 +66,9 @@ test('P2 C1, C2, C3, C6, P3 C5: a visitor goes to Projects, to Contact and back 
           - listitem:
             - link "Home":
               - /url: /
+          - listitem:
+            - link "CV":
+              - /url: /cv
           - listitem:
             - link "Projects":
               - /url: /#projects
@@ -142,4 +145,58 @@ test('N1: Tab never leaves the focus outline of a link outside the window', asyn
         .toBeLessThanOrEqual(windowHeight);
     }
   }
+});
+
+test('the menu button stays inside a 320 px window when the text is twice as large', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'the menu only exists on the phone');
+  await page.setViewportSize({ width: 320, height: 664 });
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  const header = page.getByRole('banner');
+  const button = header.getByRole('button', { name: 'Open menu' });
+  const buttonBox = (await button.boundingBox())!;
+  expect(
+    buttonBox.x + buttonBox.width,
+    'right edge of the button',
+  ).toBeLessThanOrEqual(320);
+  // The name gives up the room, without going under the button.
+  const nameRight = await header
+    .getByRole('link', { name: 'Carlos Gomez' })
+    .evaluate((link) => {
+      const text = document.createRange();
+      text.selectNodeContents(link);
+      return text.getBoundingClientRect().right;
+    });
+  expect(nameRight, 'right edge of the name').toBeLessThanOrEqual(buttonBox.x);
+  const headerBox = (await header.boundingBox())!;
+  const nameBox = (await header
+    .getByRole('link', { name: 'Carlos Gomez' })
+    .boundingBox())!;
+  expect(nameBox.y, 'top of the name').toBeGreaterThanOrEqual(headerBox.y);
+  expect(nameBox.y + nameBox.height, 'bottom of the name').toBeLessThanOrEqual(
+    headerBox.y + headerBox.height,
+  );
+});
+
+test('N9: every text of the header and the footer grows with the text size of the visitor', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const readSizes = () =>
+    page
+      .locator('header :is(a, span), footer :is(a, p, h2)')
+      .evaluateAll((elements) =>
+        elements.map((element) => ({
+          text: element.textContent.trim(),
+          size: parseFloat(getComputedStyle(element).fontSize),
+        })),
+      );
+  const before = await readSizes();
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  expect(await readSizes()).toEqual(
+    before.map(({ text, size }) => ({ text, size: size * 2 })),
+  );
 });

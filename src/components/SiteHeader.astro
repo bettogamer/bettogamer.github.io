@@ -2,28 +2,31 @@
 import { linkedInLink, navigationLinks } from '../data/links';
 import { owner } from '../data/owner';
 
+// The built page has the address `/cv/`, and `dev` has `/cv`.
+const currentPath = Astro.url.pathname.replace(/(?<=.)\/$/, '');
+
 const pageLinks = navigationLinks.map((link) => ({
   ...link,
-  isCurrent: link.href === Astro.url.pathname,
+  isCurrent: link.href === currentPath,
 }));
 ---
 
 {/* The scroll margins move the box that the browser brings into view below the scroll padding of
     <html>: without them, giving the focus to a link of the header would move the page. */}
 <header class="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md **:-scroll-mt-18 **:scroll-mb-18">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+  <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 py-0.5 sm:px-6">
     <a
       href="/"
-      class="group flex shrink-0 items-center gap-2.5 rounded-lg outline-ink focus-visible:outline-2 focus-visible:outline-offset-2"
+      class="group flex min-w-0 items-center gap-2.5 rounded-lg outline-ink focus-visible:outline-2 focus-visible:outline-offset-2"
     >
-      <span class="flex size-8 items-center justify-center rounded-lg bg-ink font-mono text-sm font-bold tracking-tight text-paper">
+      <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink font-mono text-sm font-bold tracking-tight text-paper">
         CG
       </span>
       <span class="leading-tight">
         <span class="block text-sm font-semibold tracking-tight group-hover:text-accent">
           {owner.name}
         </span>
-        <span class="block font-mono text-[11px] text-muted">
+        <span class="block font-mono text-[0.6875rem] wrap-anywhere text-muted">
           @{owner.userName}
         </span>
       </span>
@@ -34,7 +37,7 @@ const pageLinks = navigationLinks.map((link) => ({
           href={href}
           aria-current={isCurrent ? 'page' : undefined}
           class:list={[
-            'rounded-lg px-2.5 py-1.5 text-[13px] font-medium outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
+            'rounded-lg px-2.5 py-1.5 text-[0.8125rem] font-medium outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
             isCurrent
               ? 'bg-ink text-paper'
               : 'text-muted hover:bg-surface-2 hover:text-ink',
@@ -57,7 +60,7 @@ const pageLinks = navigationLinks.map((link) => ({
       aria-label="Open menu"
       aria-expanded="false"
       aria-controls="menu"
-      class="group inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
+      class="group inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
     >
       <svg
         aria-hidden="true"

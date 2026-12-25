@@ -15,5 +15,7 @@ const leavesSite = href.startsWith('https:');
     {label}
     {leavesSite && <span aria-hidden="true">↗</span>}
   </span>
-  <span class="mt-1 block font-mono text-sm text-muted">{detail}</span>
+  <span class="mt-1 block font-mono text-sm wrap-break-word text-muted">
+    {detail}
+  </span>
 </a>

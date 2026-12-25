@@ -1,0 +1,12 @@
+---
+import type { SkillGroup } from '../data/resume';
+
+type Props = SkillGroup;
+
+const { name, skills } = Astro.props;
+---
+
+<div class="h-full rounded-2xl border border-line bg-surface p-4 wrap-break-word sm:p-5">
+  <h3 class="font-bold">{name}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{skills}</p>
+</div>

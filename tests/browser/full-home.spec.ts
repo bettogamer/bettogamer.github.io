@@ -36,3 +36,47 @@ test('P3 C1, C4, C5: a recruiter goes down to the projects, opens one, comes bac
   await expect(page).toHaveURL('/#contact');
   await expectTitleBelowHeader('Contact');
 });
+
+test('the contact cards stay inside the page when the text is twice as large', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  const { width } = page.viewportSize()!;
+  const cards = page.locator('#contact').getByRole('link');
+  await expect(cards).toHaveCount(3);
+  for (const card of await cards.all()) {
+    const box = (await card.boundingBox())!;
+    expect(box.x + box.width, 'right edge of the card').toBeLessThanOrEqual(
+      width,
+    );
+    // The text also has to break inside its card, not only the card fit.
+    const textFits = await card.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth,
+    );
+    expect(textFits, 'the text fits in the card').toBe(true);
+  }
+});
+
+test('the text of the figure cards stays inside them at 320 px when it is twice as large', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'a width that only phones have');
+  await page.setViewportSize({ width: 320, height: 664 });
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  const cards = page.getByRole('main').getByRole('list').first();
+  const overflowing = await cards.locator('li > div').evaluateAll((elements) =>
+    elements
+      .filter((element) => {
+        const text = document.createRange();
+        text.selectNodeContents(element);
+        const { right } = text.getBoundingClientRect();
+        return right > element.getBoundingClientRect().right;
+      })
+      .map((element) => element.textContent),
+  );
+  expect(overflowing, 'cards with text past their edge').toEqual([]);
+});

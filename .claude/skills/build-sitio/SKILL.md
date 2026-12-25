@@ -19,9 +19,11 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   and the grid (`faint-grid`).
 - `src/components/`: the parts of a page, PascalCase (`SiteHeader.astro`).
   The browser script of a component goes in its own `.astro` file.
+- `public/`: files served as they are, in the folder of their route (`public/cv/`). A page and
+  such a folder can share a route.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
-  `owner.ts` (name and headline) and `links.ts`.
-  A text that one page alone uses (the summary, the label and the buttons of the home page) is written
+  `owner.ts` (name, headline and summary) and `links.ts`; `resume.ts` holds the rest of the CV.
+  A text that one page alone uses (the label and the buttons of the home page) is written
   in that page. A list the page loops over goes in `src/data/` even when one page uses it.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
@@ -32,6 +34,8 @@ These are created by the first slice that needs them.
 The plan gives the colours and the radius of a card, not the measures of every part of the reference. One
 that is missing (a label, a button) is measured on poteto.fyi with Playwright, as "Never" says, and the
 measures go in the report.
+
+The head of an inner page is in `cv.astro`, with its measures in D17 of the spec of P4.
 
 Besides the spec, read the "Dentro" line of its phase in the plan: it may name a part that no
 criterion shows. If your slice is where it belongs, it is yours.
@@ -133,10 +137,34 @@ through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runt
   carries a phone number: never write it anywhere here, not in a test, a commit or a report.
   The CV wraps its lines and ends each bold title with a full stop: to compare word for word, join the
   lines first; a title is shown as its spec quotes it.
+  Many lines are copied with a throwaway script in the temporary folder, and compared with the CV after.
+  A CV text with bold or code is kept as an HTML string with only `<strong>` and `<code>`, shown with
+  `set:html` (`positions` in `resume.ts`).
 - The colours are tokens of `global.css`; no hexadecimal in a component.
+- A text size is written in rem, never in px (`text-[0.6875rem]`), so that it grows with the text of the visitor.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
 - The code is in English; what a visitor reads is in English too until P7.
+
+## The published PDF
+
+The owner decided it (D1 and D31 of the spec of P4). The CV repository is cloned at `../CV`, branch `dev`.
+
+- The only things written there are two inputs of `cv/CV.typ`: `phone=false` leaves the phone out and
+  `pronostico-link=false` leaves out the link of Pronóstico Mundial 2026, whose address answers 404. Without
+  them `make` keeps giving the PDFs of the applications. One local commit with that file alone, in the
+  style of its `git log`; never a push, and nothing else of that repository is read or touched. If
+  `cv/CV.typ` has changes of someone else, stop and say so.
+- The file is generated into the temporary folder, never into `../CV/cv/`, with
+  `typst compile --input compact=true --input phone=false --input pronostico-link=false cv/CV.typ <temp>/<name>.pdf` run from `../CV`,
+  and copied to `public/cv/`. The PDFs that `../CV` already
+  tracks carry the phone: they are never copied into this repository, not even for a moment. To see the
+  check fail on a phone, use a copy of `dist/` in the temporary folder, or a PDF made there with an
+  invented number.
+- To prove that an input left the PDFs of the applications as they were, compile both before and after the
+  edit into the temporary folder with the same `SOURCE_DATE_EPOCH`, and compare them with `cmp`.
+- Look at its text and its links (`tel:`) before `git add`: the history is public.
+- CI runs on Ubuntu without `pdftotext`: a test that reads the PDF uses a development dependency.
 
 ## The workflow
 
@@ -158,11 +186,12 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
 `home.spec.ts` also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
-`navigation.spec.ts` pins the header path and the whole footer: a phase that adds navigation or footer
+`navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, and the whole footer: a phase that adds navigation or footer
 links updates it.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
-(`full-home.spec.ts`: the buttons of the home page down to their sections, and a project card out to its
-address).
+(`full-home.spec.ts`: the buttons of the home page down to their sections, a project card out to its
+address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the home page to `/cv`, one section, the header there and back, the
+download of the PDF, and the width of the page with the text at 200 %).
 A test that follows a link out of the site answers that address itself with `page.route`: no test needs
 the network, and none proves that an outside address responds.
 `getByRole` does not see the links of the phone menu while it is closed: a script that looks for one
@@ -174,7 +203,8 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
 ## Never
 
 - Push, create a repository, turn on Pages or change anything on GitHub: that is the owner's.
-- Write to the CV repository, or bring here anything of it other than the text of the CV.
+- Write to the CV repository, or bring here anything of it other than the text of the CV and the PDF
+  without the phone. The one exception is the section "The published PDF".
 - Copy files or content of poteto.fyi, or read its raw HTML: it is measured and captured with Playwright.
 
 ## Gotchas
@@ -188,6 +218,14 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
 - Astro drops the line break between a text and the `<span>` after it, so an "↗" sticks to its word: put
   both in `flex items-center gap-1`, as `ProjectCard.astro` does. Where the two must sit on one baseline,
   write the space, `{value}{' '}`, as `StatCard.astro` does.
+- `astro build` writes `/cv/index.html`, so `Astro.url.pathname` may be `/cv/` there and `/cv` in `dev`, and
+  GitHub Pages sends `/cv` to `/cv/`. What compares the current address is looked at in the built page.
+  `SiteHeader.astro` already drops that slash: a new page only needs its line in `navigationLinks`, written
+  without it.
+- To walk on another port: `npx astro preview --port <n> --ignore-lock`, stopped at the end.
+- `wrap-break-word` does nothing inside a `grid` with no declared columns, whose column grows to the longest
+  word: a list of cards declares `grid-cols-1`. Real text can hide it, so "long words break" is walked with
+  an invented long word.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
@@ -198,5 +236,5 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   2026-12-24, and its only fix downgrades Astro to 5: not applied.
 - `tests/integration/pages.test.ts` already looks for phones and other emails in every generated page:
   a later phase does not write another. It takes a full date in digits (`2026-12-24`) for a phone, also in a
-  `datetime` attribute: the phase that shows dates adjusts the pattern. It does not read a PDF, and it
-  misses a number whose separators are written `&nbsp;`.
+  `datetime` attribute: the phase that shows dates adjusts the pattern. Its C8 test reads every PDF of
+  `dist/` with `pdfjs-dist` and the same pattern. The pattern misses a number whose separators are written `&nbsp;`.
