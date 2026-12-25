@@ -66,3 +66,5 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D28 | Medidas del pie | Las de la referencia, con tres columnas desde 768 px como ella. Se aparta en tres cosas: enlaces de 24 px de alto para tocarlos mejor, el copyright en el tono apagado y sin margen extra encima | agent | C6, C7 |
 | D29 | El año del copyright | Texto fijo "2026", como lo escribe C6: hay que cambiarlo a mano cada año | agent | C6 |
 | D30 | Dónde se definen el nombre y el titular | Una sola vez, en `src/data/owner.ts`; los enlaces de "Elsewhere", en `elsewhereLinks` (`data-shape-first`) | agent | internal |
+| D31 | Diferencias con la referencia que se dejan | El interlineado del título y del cuerpo es el de Tailwind (D26 vale para el tamaño de letra); la navegación queda unos 19 px a la derecha del centro exacto, repartida como en la referencia; en Mac la referencia pinta Songti SC y aquí Georgia (D5) | agent | C1, C7 |
+| D32 | Colores de la Referencia sin uso todavía | `line-strong` y `accent-soft` quedan como tokens: el plan pide los colores de la Referencia en esta fase | agent | C7 |

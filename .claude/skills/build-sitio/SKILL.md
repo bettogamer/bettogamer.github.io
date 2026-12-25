@@ -150,6 +150,8 @@ It also pins the whole content of `main`: a slice that changes `main` updates it
 
 ## Gotchas
 
+- Comparing `scrollHeight` with `clientHeight` reports the h1 as cut from 640 px up: a false alarm, its
+  glyphs are taller than the line. Look at the capture.
 - On macOS: Node 24 comes from nvm and is not the default there, so each shell starts with
   `. ~/.nvm/nvm.sh && nvm use 24`; Chrome is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
 - Run by an agent on macOS or Linux, `npm run preview` goes to the background by itself and keeps the
