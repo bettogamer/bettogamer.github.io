@@ -1,6 +1,7 @@
 # Todos los proyectos en `/projects`, con filtro por tipo
 
 Spec: approved 2026-12-25 08:50 · criteria 0e8c8360c624
+Landed: 2026-12-25 · https://github.com/bettogamer/bettogamer.github.io/pull/6
 Phase: P5
 
 Hoy quien quiere ver qué ha construido Carlos Gomez encuentra tres tarjetas en la portada, y los
