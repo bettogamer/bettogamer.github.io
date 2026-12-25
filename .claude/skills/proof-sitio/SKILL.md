@@ -70,6 +70,8 @@ In the folder `proof.js start` gives. For each criterion and viewport: a screens
 after the action (`fullPage: true`), named `<criterion>-<viewport>.png`; and, for what an image does not
 show (addresses, computed colours, fonts, requests, HTTP codes), a text file with the values read. The
 pages are short: the images can be opened as they are.
+A criterion about the edge of the window (a focus outline, something under the header) needs a capture of
+the window, without `fullPage`: one of the whole page does not show where the window ends.
 
 ## Cleanup
 

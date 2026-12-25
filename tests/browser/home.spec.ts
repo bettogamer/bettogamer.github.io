@@ -101,3 +101,15 @@ test('P1 C1, C2, P3 C1, C2, C3, C4: a visitor reads who this is and finds the bu
   });
   expect(sidewaysScroll, 'pixels of sideways scroll').toBe(0);
 });
+
+test('N3: an arrow marks the contact cards that leave the site', async ({
+  page,
+}) => {
+  await page.goto('/');
+  // The arrow is hidden from screen readers, so the snapshot of `main` does not see it.
+  await expect(page.locator('#contact a')).toHaveText([
+    /^\s*Email\s*betto/,
+    /^\s*LinkedIn\s*↗\s*in\//,
+    /^\s*GitHub\s*↗\s*@/,
+  ]);
+});
