@@ -218,6 +218,9 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   `SiteHeader.astro` already drops that slash: a new page only needs its line in `navigationLinks`, written
   without it.
 - To walk on another port: `npx astro preview --port <n> --ignore-lock`, stopped at the end.
+- `wrap-break-word` does nothing inside a `grid` with no declared columns, whose column grows to the longest
+  word: a list of cards declares `grid-cols-1`. Real text can hide it, so "long words break" is walked with
+  an invented long word.
 - `typescript` without a version installs 7, which `@astrojs/check` rejects.
 - `astro check` without `@astrojs/check` asks a question and ends with code 0: not a pass.
 - `preview` answers on `localhost` only (IPv6), not on `127.0.0.1`. Wait until it answers before
