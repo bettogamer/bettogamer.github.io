@@ -1,7 +1,9 @@
 ---
 import ContactCard from '../components/ContactCard.astro';
+import HighlightCard from '../components/HighlightCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import StatCard from '../components/StatCard.astro';
+import { careerHighlights } from '../data/highlights';
 import { contactLinks } from '../data/links';
 import { owner } from '../data/owner';
 import { featuredProjects } from '../data/projects';
@@ -61,6 +63,16 @@ import PageLayout from '../layouts/PageLayout.astro';
           ))}
         </ul>
       </div>
+    </section>
+    <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Highlights</h2>
+      <ul class="mt-6 grid gap-3 sm:gap-4 lg:grid-cols-3">
+        {careerHighlights.map((highlight) => (
+          <li>
+            <HighlightCard {...highlight} />
+          </li>
+        ))}
+      </ul>
     </section>
     <section
       id="projects"

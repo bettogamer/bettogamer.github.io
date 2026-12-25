@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P1 C1, C2, P3 C1, C2, C4: a visitor reads who this is and finds the buttons, the figures, the projects and the contact cards', async ({
+test('P1 C1, C2, P3 C1, C2, C3, C4: a visitor reads who this is and finds the buttons, the figures, the highlights, the projects and the contact cards', async ({
   page,
 }) => {
   await page.goto('/');
@@ -33,6 +33,17 @@ test('P1 C1, C2, P3 C1, C2, C4: a visitor reads who this is and finds the button
           - paragraph: GitHub
           - paragraph: 5 public projects
           - paragraph: bstack · taintlint · weave · craft · QuantumDungeonTools
+      - heading "Highlights" [level=2]
+      - list:
+        - listitem:
+          - heading "Ships the same features on two platforms" [level=3]
+          - paragraph: Started Modes — the smart-home automation engine behind Home, Away, Vacation and Night — and took its first release out single-handedly on both iOS and Android, in apps used by tens of thousands of people and rated 4.8/5 on the App Store.
+        - listitem:
+          - heading "Built and shipped a white-label SDK" [level=3]
+          - paragraph: The Dosh Rewards SDK, embedded in partner apps under their own branding, with partner authentication, an independent release pipeline and a generated public-interface test that blocks breaking API changes.
+        - listitem:
+          - heading "Brings AI into the development process itself" [level=3]
+          - paragraph: Wrote the Claude Code agents, and built with my team lead the skills and automated CI review step, that my last iOS team used, while completing an MSc in AI-driven software product development (97.5/100 average) and publishing open-source developer tooling built the same way.
       - heading "Projects" [level=2]
       - list:
         - listitem:
