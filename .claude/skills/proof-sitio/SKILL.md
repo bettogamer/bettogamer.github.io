@@ -59,9 +59,11 @@ await page.goto('http://localhost:43210/');
 - Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:
   `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
 - The tab icon: Playwright captures the page, not the tab strip. Open a visible Chrome (`headless: false`)
-  and capture only its window with `screencapture -l <window id>` (macOS). For a light and a dark strip, set
-  `browser.theme.color_scheme` (1 light, 2 dark) in the `Preferences` of a throwaway profile;
-  `--force-dark-mode` does not give both. A headless Chrome may never ask for the favicon: look for its 404
+  and capture only its window with `screencapture -l <window id>` (macOS); the id comes from a small Swift
+  program over `CGWindowListCopyWindowInfo`, filtered by the process id of that Chrome. For a light and a dark
+  strip, set `browser.theme.color_scheme` and `browser.theme.color_scheme2` (1 light, 2 dark) in the
+  `Preferences` of a throwaway profile; `--force-dark-mode` does not give both. That window does not go under
+  500 px wide: use it so for `phone`, and say in the report that no phone browser was seen. A headless Chrome may never ask for the favicon: look for its 404
   in the console of the visible one.
 - A link to another site: click it and read the address the browser asks for (`page.route` can answer in
   place of the site, which is what to do with LinkedIn: it refuses automatic visits with a 999 and that
