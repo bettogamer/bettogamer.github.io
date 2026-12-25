@@ -30,6 +30,8 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   `tests/integration/pages.test.ts` hold every page to its title, description, canonical, image, structured
   data and place in the map, and look for contacts in the files at the root that are not HTML: a new page
   or root file is covered with nothing to add. A `404.html` would fail them: its phase decides the exception.
+  `public/robots.txt` is written by hand: its `Sitemap:` line repeats the domain of `astro.config.mjs` and changes
+  with it.
 - `scripts/`: tools run by hand, never by the build. `node scripts/draw-share-images.ts` draws every image to
   share: a new page adds its entry to `shareImages`, runs it on a Mac (it needs Georgia and Chrome) and
   looks at the PNG. The line with the city and the availability is written there and in `index.astro`: a change
