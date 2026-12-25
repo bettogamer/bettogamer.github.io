@@ -10,8 +10,10 @@ const { title } = Astro.props;
 ---
 
 <!doctype html>
-{/* The scroll padding is the 65 px of the sticky header plus room for a focus outline. */}
-<html lang="en" class="scroll-pt-18">
+{/* The scroll padding is the 65 px of the sticky header plus room for a focus outline.
+    Without scroll anchoring, the phone menu pushes the page down also when it is scrolled;
+    with it, the browser would scroll to compensate and the menu would cover the text. */}
+<html lang="en" class="scroll-pt-18 [overflow-anchor:none]">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

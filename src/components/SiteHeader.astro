@@ -1,5 +1,10 @@
 ---
 import { linkedInLink, navigationLinks } from '../data/links';
+
+const pageLinks = navigationLinks.map((link) => ({
+  ...link,
+  isCurrent: link.href === Astro.url.pathname,
+}));
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md">
@@ -19,23 +24,20 @@ import { linkedInLink, navigationLinks } from '../data/links';
       </span>
     </a>
     <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main">
-      {navigationLinks.map(({ label, href }) => {
-        const isCurrent = href === Astro.url.pathname;
-        return (
-          <a
-            href={href}
-            aria-current={isCurrent ? 'page' : undefined}
-            class:list={[
-              'rounded-lg px-2.5 py-1.5 text-[13px] font-medium outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
-              isCurrent
-                ? 'bg-ink text-paper'
-                : 'text-muted hover:bg-surface-2 hover:text-ink',
-            ]}
-          >
-            {label}
-          </a>
-        );
-      })}
+      {pageLinks.map(({ label, href, isCurrent }) => (
+        <a
+          href={href}
+          aria-current={isCurrent ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-2.5 py-1.5 text-[13px] font-medium outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
+            isCurrent
+              ? 'bg-ink text-paper'
+              : 'text-muted hover:bg-surface-2 hover:text-ink',
+          ]}
+        >
+          {label}
+        </a>
+      ))}
     </nav>
     <a
       href={linkedInLink.href}
@@ -44,5 +46,76 @@ import { linkedInLink, navigationLinks } from '../data/links';
       {linkedInLink.label}
       <span aria-hidden="true">↗</span>
     </a>
+    <button
+      id="menu-button"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="menu"
+      class="group inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 18 18"
+        class="size-4.5 fill-none stroke-current stroke-[1.5]"
+        stroke-linecap="round"
+      >
+        <path class="group-aria-expanded:hidden" d="M3 5h12M3 9h12M3 13h12" />
+        <path
+          class="hidden group-aria-expanded:block"
+          d="M4.5 4.5l9 9M13.5 4.5l-9 9"
+        />
+      </svg>
+    </button>
   </div>
+  <nav
+    id="menu"
+    hidden
+    aria-label="Main"
+    class="flex flex-col gap-1 border-t border-line px-4 py-3 sm:px-6 lg:hidden"
+  >
+    {pageLinks.map(({ label, href, isCurrent }) => (
+      <a
+        href={href}
+        aria-current={isCurrent ? 'page' : undefined}
+        class:list={[
+          'rounded-lg px-3 py-2 text-sm font-medium outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
+          isCurrent ? 'bg-ink text-paper' : 'hover:bg-surface-2',
+        ]}
+      >
+        {label}
+      </a>
+    ))}
+    <a
+      href={linkedInLink.href}
+      class="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium outline-ink hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      {linkedInLink.label}
+      <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
 </header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#menu-button')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+
+  function setMenuOpen(isOpen: boolean) {
+    menu.hidden = !isOpen;
+    button.ariaExpanded = String(isOpen);
+    button.ariaLabel = isOpen ? 'Close menu' : 'Open menu';
+  }
+
+  button.addEventListener('click', () => setMenuOpen(menu.hidden === true));
+
+  menu.addEventListener('click', ({ target }) => {
+    if (target instanceof Element && target.closest('a')) setMenuOpen(false);
+  });
+
+  document.addEventListener('keydown', ({ key }) => {
+    if (key !== 'Escape' || menu.hidden) return;
+    setMenuOpen(false);
+    // The button is always in view: the scroll padding must not move the page.
+    button.focus({ preventScroll: true });
+  });
+</script>
