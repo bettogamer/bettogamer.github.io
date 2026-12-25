@@ -68,3 +68,4 @@ las fases siguientes heredan esa cabecera y ese pie.
 | D30 | Dónde se definen el nombre y el titular | Una sola vez, en `src/data/owner.ts`; los enlaces de "Elsewhere", en `elsewhereLinks` (`data-shape-first`) | agent | internal |
 | D31 | Diferencias con la referencia que se dejan | El interlineado del título y del cuerpo es el de Tailwind (D26 vale para el tamaño de letra); la navegación queda unos 19 px a la derecha del centro exacto, repartida como en la referencia; en Mac la referencia pinta Songti SC y aquí Georgia (D5) | agent | C1, C7 |
 | D32 | Colores de la Referencia sin uso todavía | `line-strong` y `accent-soft` quedan como tokens: el plan pide los colores de la Referencia en esta fase | agent | C7 |
+| D33 | Cómo se ve el foco con el menú del teléfono abierto | El contenido suma a los 72 px de D18 el alto del menú, que `setMenuOpen` mide al abrirlo y cerrarlo; los enlaces de la cabecera no lo suman, para no mover la página (D23) | agent | C2, C3 |

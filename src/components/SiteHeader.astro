@@ -109,6 +109,11 @@ const pageLinks = navigationLinks.map((link) => ({
     menu.hidden = !isOpen;
     button.ariaExpanded = String(isOpen);
     button.ariaLabel = isOpen ? 'Close menu' : 'Open menu';
+    // PageLayout.astro keeps this much more room above what gets the focus.
+    document.documentElement.style.setProperty(
+      '--menu-height',
+      `${menu.offsetHeight}px`,
+    );
   }
 
   button.addEventListener('click', () => setMenuOpen(menu.hidden === true));

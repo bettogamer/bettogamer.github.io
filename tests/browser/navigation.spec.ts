@@ -72,3 +72,32 @@ test('P2 C1, C2, C3, C6: a visitor goes to Contact and back with the header, and
       - paragraph: © ${new Date().getFullYear()} Carlos Gomez
   `);
 });
+
+test('P2 C2: with the phone menu open, the keyboard never leaves the focus behind the header', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'phone', 'the menu only exists on the phone');
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/');
+  const header = page.getByRole('banner');
+  await header.getByRole('button', { name: 'Open menu' }).click();
+
+  // Down to the last link of the footer, then back up to the last card.
+  const lastLink = page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'GitHub' });
+  await lastLink.focus();
+  const card = page.getByRole('main').getByRole('link', { name: 'GitHub' });
+  const isFocused = () =>
+    card.evaluate((element) => element === document.activeElement);
+  for (let i = 0; i < 6 && !(await isFocused()); i++) {
+    await page.keyboard.press('Shift+Tab');
+  }
+  await expect(card).toBeFocused();
+
+  const headerBox = (await header.boundingBox())!;
+  const cardBox = (await card.boundingBox())!;
+  expect(cardBox.y, 'top of the focused card').toBeGreaterThanOrEqual(
+    headerBox.y + headerBox.height,
+  );
+});
