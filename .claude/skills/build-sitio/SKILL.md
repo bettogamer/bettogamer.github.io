@@ -220,6 +220,10 @@ address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the ho
 download of the PDF, and the width of the page with the text at 200 %; `projects.spec.ts`: from the home page to
 `/projects`, the filter with the mouse and the keyboard, and the reload; its counts and card names are literals, so a phase that
 adds a project updates it).
+`sharing.spec.ts` walks what a crawler reads: robots.txt, the map, the head of each page, its image and the icons,
+with the public addresses answered by the local preview. Its literals (`sharedPages` and the person data) are
+updated by a phase that adds a page or changes a title, a description, a profile or the job title.
+In a page that uses `page.route`, Playwright aborts a request for `/favicon.ico`: ask with `page.request.get`.
 A test that follows a link out of the site answers that address itself with `page.route`: no test needs
 the network, and none proves that an outside address responds.
 `getByRole` does not see the links of the phone menu while it is closed: a script that looks for one
