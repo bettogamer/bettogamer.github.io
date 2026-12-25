@@ -7,7 +7,9 @@ const pageLinks = navigationLinks.map((link) => ({
 }));
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md">
+{/* The scroll margins move the box that the browser brings into view below the scroll padding of
+    <html>: without them, giving the focus to a link of the header would move the page. */}
+<header class="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md **:-scroll-mt-18 **:scroll-mb-18">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
     <a
       href="/"
@@ -115,7 +117,6 @@ const pageLinks = navigationLinks.map((link) => ({
   document.addEventListener('keydown', ({ key }) => {
     if (key !== 'Escape' || menu.hidden) return;
     setMenuOpen(false);
-    // The button is always in view: the scroll padding must not move the page.
-    button.focus({ preventScroll: true });
+    button.focus();
   });
 </script>
