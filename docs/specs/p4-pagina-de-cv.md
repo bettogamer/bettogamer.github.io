@@ -61,3 +61,4 @@ la cabecera y desde la portada, y un botón descarga el PDF de dos páginas, sin
 | D18 | Direcciones de las secciones | `/cv#skills`, `/cv#experience`, `/cv#education` y `/cv#languages` | agent | C1 |
 | D19 | Desde qué ancho las fechas van a la derecha del puesto | Desde 768 px, y no los 640 del resto del sitio: así la línea más larga no aprieta el puesto. En el teléfono el orden es puesto, empresa, fechas | agent | C4 |
 | D20 | Cómo se guardan los puestos | `positions` en `resume.ts`, con las fechas y el lugar en un solo texto, los logros como HTML que solo usa `<strong>` y `<code>`, y las líneas "Stack" en una lista de cero, una o dos (`data-shape-first`) | agent | C4 |
+| D21 | Qué forma tienen los grupos de habilidades | Una tarjeta blanca por grupo, como el resto de la página (D4), en dos columnas desde 768 px, el ancho de D19; se leen por filas. La lista de cada grupo se guarda en un solo texto, como la escribe el CV | agent | C3 |
