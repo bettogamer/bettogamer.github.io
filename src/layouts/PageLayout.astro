@@ -1,13 +1,22 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { owner } from '../data/owner';
 import '../styles/global.css';
 
 interface Props {
   title: string;
+  /** What a search result and a shared card say under the title. */
+  description: string;
+  /** The image of the shared card, a file of `public/share/`. */
+  shareImage: `/share/${string}.png`;
 }
 
-const { title } = Astro.props;
+const { title, description, shareImage } = Astro.props;
+
+// GitHub Pages serves each page with a final slash; `astro dev` may leave it out.
+const publicUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const shareImageUrl = new URL(shareImage, Astro.site);
 ---
 
 <!doctype html>
@@ -26,6 +35,18 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={owner.name} />
+    <link rel="canonical" href={publicUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={owner.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={publicUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="bg-paper text-ink">
     <SiteHeader />
