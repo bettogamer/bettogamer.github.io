@@ -1,8 +1,15 @@
 ---
+import EducationCard from '../components/EducationCard.astro';
 import PositionCard from '../components/PositionCard.astro';
 import SkillGroupCard from '../components/SkillGroupCard.astro';
 import { owner } from '../data/owner';
-import { positions, resumeSectionLinks, skillGroups } from '../data/resume';
+import {
+  education,
+  positions,
+  resumeSectionLinks,
+  skillGroups,
+  spokenLanguages,
+} from '../data/resume';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
 
@@ -74,12 +81,26 @@ import PageLayout from '../layouts/PageLayout.astro';
       class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16"
     >
       <h2 class="font-serif text-2xl font-bold sm:text-3xl">Education</h2>
+      <ul class="mt-6 grid gap-3 sm:gap-4">
+        {education.map((study) => (
+          <li>
+            <EducationCard {...study} />
+          </li>
+        ))}
+      </ul>
     </section>
     <section
       id="languages"
       class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16"
     >
       <h2 class="font-serif text-2xl font-bold sm:text-3xl">Languages</h2>
+      <ul class="mt-6 space-y-2 rounded-2xl border border-line bg-surface p-4 text-sm leading-relaxed wrap-break-word text-muted sm:p-5">
+        {spokenLanguages.map(({ name, level }) => (
+          <li>
+            <strong class="text-ink">{name}</strong> — {level}
+          </li>
+        ))}
+      </ul>
     </section>
   </main>
 </PageLayout>

@@ -210,3 +210,52 @@ export const positions: Position[] = [
     ],
   },
 ];
+
+/** A degree or diploma of the owner, worded as in the CV. */
+export interface Education {
+  title: string;
+  institution: string;
+  dates: string;
+  coursework?: string;
+}
+
+/** Every degree and diploma, in the order of the CV. */
+export const education: Education[] = [
+  {
+    title:
+      'MSc, Software Product Development with Artificial Intelligence (in progress)',
+    institution:
+      'Universidad Mayor de San Simón, Graduate School — Cochabamba, Bolivia',
+    dates:
+      '2025 – 2027 (expected) · 6 of 15 modules completed, 97.5/100 average · currently in module 7',
+    coursework:
+      'Coursework to date: innovation and design of AI software products · user-centred design (UX/UI) · rapid prototyping · product architecture and functional specifications · programming fundamentals and modern AI frameworks · integrating AI into software products · quality testing and validation of AI models.',
+  },
+  {
+    title: "Bachelor's Degree (Licenciatura), Computer Science",
+    institution: 'Universidad Mayor de San Simón, Cochabamba, Bolivia',
+    dates: 'Coursework 2001 – 2005 · Thesis defended and degree conferred 2009',
+  },
+  {
+    title:
+      'Diploma in Teaching in Higher Education: Competency-Based Methodology',
+    institution: 'Universidad Católica Boliviana "San Pablo"',
+    dates: '2016',
+  },
+];
+
+/** A language the owner speaks, worded as in the CV. */
+export interface SpokenLanguage {
+  name: string;
+  level: string;
+}
+
+/** Every spoken language, in the order of the CV. */
+export const spokenLanguages: SpokenLanguage[] = [
+  { name: 'Spanish', level: 'Native' },
+  {
+    name: 'English',
+    level:
+      'Professional working proficiency (CEFR B2); six years working daily with US-based teams',
+  },
+];
