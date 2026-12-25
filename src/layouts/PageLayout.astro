@@ -15,10 +15,12 @@ const { title } = Astro.props;
     The open phone menu makes the header taller: `--menu-height`, which SiteHeader.astro sets, adds
     that height for the content only, so that the header's own links still do not move the page.
     Without scroll anchoring, the phone menu pushes the page down also when it is scrolled;
-    with it, the browser would scroll to compensate and the menu would cover the text. */}
+    with it, the browser would scroll to compensate and the menu would cover the text.
+    The bottom scroll margin of the links is the room for their focus outline: without it, a link
+    that gets the focus from below the window stops flush with its edge, with the outline outside. */}
 <html
   lang="en"
-  class="scroll-pt-18 [overflow-anchor:none] max-lg:[&_:is(main,footer)_*]:scroll-mt-(--menu-height)"
+  class="scroll-pt-18 [overflow-anchor:none] max-lg:[&_:is(main,footer)_*]:scroll-mt-(--menu-height) [&_:is(main,footer)_a]:scroll-mb-2"
 >
   <head>
     <meta charset="utf-8" />

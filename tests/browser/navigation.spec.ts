@@ -112,3 +112,34 @@ test('P2 C2: with the phone menu open, the keyboard never leaves the focus behin
     headerBox.y + headerBox.height,
   );
 });
+
+test('N1: Tab never leaves the focus outline of a link outside the window', async ({
+  page,
+}, { project }) => {
+  // The outline is 2 px wide, 2 px away from the link.
+  const outline = 4;
+  const { width, height } = project.use.viewport!;
+  // Which links the edge of the window cuts depends on its height.
+  for (const windowHeight of [height, 664, 400]) {
+    await page.setViewportSize({ width, height: windowHeight });
+    await page.goto('/');
+    const headerBox = (await page.getByRole('banner').boundingBox())!;
+    const links = await page.locator('main a, footer a').all();
+    expect(links.length, 'links of the content').toBeGreaterThan(0);
+
+    // A click on the title makes Tab continue from there, past the links of the header.
+    await page.getByRole('heading', { level: 1 }).click();
+    for (const link of links) {
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      const box = (await link.boundingBox())!;
+      const name = `${await link.getAttribute('href')} at ${windowHeight} px`;
+      expect
+        .soft(box.y - outline, `top of the outline of ${name}`)
+        .toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+      expect
+        .soft(box.y + box.height + outline, `bottom of the outline of ${name}`)
+        .toBeLessThanOrEqual(windowHeight);
+    }
+  }
+});
