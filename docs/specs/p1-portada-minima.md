@@ -1,6 +1,7 @@
 # La portada mínima, publicada en bettogamer.github.io
 
 Spec: approved 2026-12-24 19:18 · criteria 2d141c929e7c
+Landed: 2026-12-25 · https://github.com/bettogamer/bettogamer.github.io/pull/1
 Phase: P1
 
 Hoy quien quiere saber quién es Carlos Gomez depende de que le manden el CV o de encontrar su
