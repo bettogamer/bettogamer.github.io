@@ -59,3 +59,6 @@ datos de quién es la persona del sitio. Lo que se lee dentro de las páginas no
 | D16 | Cómo se asegura que una página futura no llegue sin tarjeta | Con una prueba que recorre todas las páginas generadas (C7), y no una lista de las tres de hoy | agent | C7 |
 | D17 | De dónde salen las imágenes | Son archivos del repositorio, dibujados una vez en este Mac, y no se dibujan al construir: la máquina de GitHub no tiene Georgia y sacaría otra letra. Si cambia un texto de D7 se dibuja de nuevo | agent | internal |
 | D18 | Qué cambia en la receta del recorrido | Deja de dar por conocido el 404 de `/favicon.ico` | agent | internal |
+| D19 | De dónde sale la dirección canónica de una página | De su propia ruta, con la barra final siempre puesta, y no de un dato escrito en cada página (`easy-to-trace`) | agent | C1 |
+| D20 | Cómo se obliga a una página nueva a traer su tarjeta | `PageLayout.astro` exige `description` y `shareImage`, y `shareImage` solo admite `/share/<nombre>.png`: sin ellos falla `npm run types` (`types-reject-impossible`) | agent | C1, C7 |
+| D21 | Dónde viven las imágenes y las descripciones | Una PNG por página en `public/share/`, con el nombre de la página (`home`, `cv`, `projects`); la descripción se escribe en su página, y las etiquetas en `PageLayout.astro` | agent | C1, C2 |

@@ -21,6 +21,9 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   The browser script of a component goes in its own `.astro` file.
 - `public/`: files served as they are, in the folder of their route (`public/cv/`). A page and
   such a folder can share a route.
+- `src/layouts/PageLayout.astro` writes the head of every page and requires `title`, `description` and
+  `shareImage`. The image to share is `public/share/<page>.png`, 1200 × 630 px, committed with its page;
+  the description is written in the page.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
   `owner.ts` (name, headline and summary) and `links.ts`; `resume.ts` holds the rest of the CV.
   A text that one page alone uses (the label and the buttons of the home page) is written
