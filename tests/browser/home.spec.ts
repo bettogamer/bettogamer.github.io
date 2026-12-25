@@ -23,9 +23,13 @@ test('C1, C2: a visitor reads who this is and finds the three contact links', as
             - /url: https://github.com/bettogamer
   `);
 
+  // A click on the title makes Tab continue from there, past the links of the header.
+  await page.getByRole('heading', { level: 1 }).click();
   for (const name of ['Email', 'LinkedIn', 'GitHub']) {
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('link', { name })).toBeFocused();
+    await expect(
+      page.getByRole('main').getByRole('link', { name }),
+    ).toBeFocused();
   }
 
   const sidewaysScroll = await page.evaluate(() => {

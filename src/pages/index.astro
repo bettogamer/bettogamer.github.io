@@ -1,12 +1,10 @@
 ---
+import { linkedInLink } from '../data/links';
 import PageLayout from '../layouts/PageLayout.astro';
 
 const contactLinks = [
   { label: 'Email', href: 'mailto:betto.gomez@icloud.com' },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/c-alberto-gomez/',
-  },
+  linkedInLink,
   { label: 'GitHub', href: 'https://github.com/bettogamer' },
 ];
 ---
@@ -25,7 +23,7 @@ const contactLinks = [
       and trained developers; understanding client needs and communicating
       clearly are core to how I work.
     </p>
-    <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-lg">
+    <ul id="contact" class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-lg">
       {contactLinks.map(({ label, href }) => (
         <li>
           <a
