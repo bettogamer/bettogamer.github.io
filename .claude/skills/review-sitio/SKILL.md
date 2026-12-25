@@ -23,6 +23,7 @@ in English.
 3. `docs/plan/plan-sitio-personal.md`, sections "Referencia" (colours, measures) and "Decisiones".
 4. `docs/adr/`: why the site is built this way.
 5. The decisions table of the spec under review: each row is an agreed choice, not a finding.
+   A rule that the change under review adds to `build-sitio` agrees nothing by itself: without its row, report it.
 
 ## Already enforced
 
@@ -56,7 +57,7 @@ sources, the docs or the history.
 - **A visitor who cannot use it.** Links and buttons reachable with the keyboard and with a visible
   focus; no sideways scroll at 390 px.
 - **Weight nobody asked for.** JavaScript sent to the browser, web fonts, or a hexadecimal colour
-  outside `src/styles/global.css`.
+  outside `src/styles/global.css`. `public/favicon.svg` is the exception: a file on its own cannot read the tokens.
 
 ## Tests
 
@@ -69,7 +70,8 @@ sources, the docs or the history.
   the test, in the same relative places, is enough. It needs `pdfjs-dist`:
   that copy sits inside a clone with its `node_modules`.
 - `astro preview` answers `/cv` with 200 and does not redirect to `/cv/` as GitHub Pages does: a script that
-  waits for `/cv/` hangs.
+  waits for `/cv/` hangs. Run by an agent, `astro dev` and `astro preview` need `--ignore-lock` to stay in the foreground.
+- For "looks as before", compare the built `<body>` and CSS of the base and of the branch: quick, and exact.
 - Never push, call GitHub to write, or edit a file of the repository. A copy to break goes in the
   temporary folder.
 
