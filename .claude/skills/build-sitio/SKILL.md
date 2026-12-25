@@ -21,6 +21,26 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   The browser script of a component goes in its own `.astro` file.
 - `public/`: files served as they are, in the folder of their route (`public/cv/`). A page and
   such a folder can share a route.
+- `src/layouts/PageLayout.astro` writes the head of every page and requires `title`, `description` and
+  `shareImage`. The image to share is `public/share/<page>.png`, 1200 × 630 px, committed with its page;
+  the description is written in the page.
+  It also prints the structured data, the same on every page, from `owner.ts` (`jobTitle` is the job title without
+  the platforms) and from `elsewhereLinks`: a profile added to the footer enters it too.
+- The sitemap comes from `@astrojs/sitemap`, which adds every generated page by itself. The `P6 C7` tests of
+  `tests/integration/pages.test.ts` hold every page to its title, description, canonical, image, structured
+  data and place in the map, and look for contacts in the files at the root that are not HTML: a new page
+  or root file is covered with nothing to add. A `404.html` would fail them: its phase decides the exception.
+  `public/robots.txt` is written by hand: its `Sitemap:` line repeats the domain of `astro.config.mjs` and changes
+  with it; the `P6 C7` tests fail if that line does not lead to a published map.
+- `scripts/`: tools run by hand, never by the build. Tailwind reads this folder too: CSS text in a script can add
+  an unused rule to the published CSS. `node scripts/draw-share-images.ts` draws every image to
+  share: a new page adds its entry to `shareImages`, runs it on a Mac (it needs Georgia and Chrome) and
+  looks at the PNG, at full size and as a phone shows it: an `<img>` 390 px wide in a Playwright page, with
+  `deviceScaleFactor` 1 and 3. The line with the city and the availability is written there and in `index.astro`: a change
+  to it edits both and draws again.
+  `node scripts/draw-icons.ts` makes `public/favicon.ico` and `public/apple-touch-icon.png` from
+  `public/favicon.svg`: edit only the SVG and run it again (it needs Chrome, not Georgia). Prettier has no
+  parser for `.svg`: `format:check` skips it, and naming one gives an error.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
   `owner.ts` (name, headline and summary) and `links.ts`; `resume.ts` holds the rest of the CV.
   A text that one page alone uses (the label and the buttons of the home page) is written
@@ -121,7 +141,8 @@ scroll positions use `page.mouse`.
 What a capture cannot show (hover, computed colours, the font really painted, requests, focus) is read
 through the DevTools protocol with the `WebSocket` of Node, no dependency: `Runtime.evaluate`,
 `Input.dispatchMouseEvent`, `CSS.getPlatformFontsForNode`, `Network.enable`,
-`Emulation.setDeviceMetricsOverride`.
+`Emulation.setDeviceMetricsOverride`. `CSS.getPlatformFontsForNode` may answer an empty list before
+the first paint: take a capture first.
 
 ## Where tests go
 
@@ -200,6 +221,10 @@ address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the ho
 download of the PDF, and the width of the page with the text at 200 %; `projects.spec.ts`: from the home page to
 `/projects`, the filter with the mouse and the keyboard, and the reload; its counts and card names are literals, so a phase that
 adds a project updates it).
+`sharing.spec.ts` walks what a crawler reads: robots.txt, the map, the head of each page, its image and the icons,
+with the public addresses answered by the local preview. Its literals (`sharedPages` and the person data) are
+updated by a phase that adds a page or changes a title, a description, a profile or the job title.
+In a page that uses `page.route`, Playwright aborts a request for `/favicon.ico`: ask with `page.request.get`.
 A test that follows a link out of the site answers that address itself with `page.route`: no test needs
 the network, and none proves that an outside address responds.
 `getByRole` does not see the links of the phone menu while it is closed: a script that looks for one

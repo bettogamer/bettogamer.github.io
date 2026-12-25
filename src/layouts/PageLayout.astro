@@ -1,13 +1,49 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { elsewhereLinks } from '../data/links';
+import { owner } from '../data/owner';
 import '../styles/global.css';
 
 interface Props {
   title: string;
+  /** What a search result and a shared card say under the title. */
+  description: string;
+  /** The image of the shared card, a file of `public/share/`. */
+  shareImage: `/share/${string}.png`;
 }
 
-const { title } = Astro.props;
+const { title, description, shareImage } = Astro.props;
+
+// GitHub Pages serves each page with a final slash; `astro dev` may leave it out.
+const publicUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const shareImageUrl = new URL(shareImage, Astro.site);
+
+// What a search engine reads about the site and its person, the same on every page.
+// No email here: this block would only hand it to whoever harvests addresses.
+const homeUrl = new URL('/', Astro.site).href;
+const personId = `${homeUrl}#person`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      name: owner.name,
+      url: homeUrl,
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: owner.name,
+      alternateName: owner.userName,
+      jobTitle: owner.jobTitle,
+      url: homeUrl,
+      sameAs: elsewhereLinks.map(({ href }) => href),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -26,6 +62,25 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content={description} />
+    <meta name="author" content={owner.name} />
+    <link rel="canonical" href={publicUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={owner.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={publicUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
   </head>
   <body class="bg-paper text-ink">
     <SiteHeader />
