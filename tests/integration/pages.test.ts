@@ -79,3 +79,147 @@ test('C2: the published PDF names Pronóstico Mundial 2026 without linking to it
     'it does not link to pronostico-mundial-2026.vercel.app',
   );
 });
+
+const publicSite = 'https://bettogamer.github.io/';
+const published = globSync('**/*', { cwd: dist }).map((name) =>
+  name.replaceAll('\\', '/'),
+);
+
+// What one page declares in its head. A test names the page in its message, so a new page that
+// comes without one of these says which it is.
+const declarations = pages.map(({ name, html }) => {
+  const head = html.slice(0, html.indexOf('</head>'));
+  const only = (what: string, pattern: RegExp): string => {
+    const values = [...head.matchAll(pattern)].map(([, value]) => value);
+    assert.equal(values.length, 1, `${name} declares one ${what}`);
+    return decodeEntities(values[0]).trim();
+  };
+  return {
+    name,
+    address:
+      publicSite +
+      name.replaceAll('\\', '/').replace(/(?<![^/])index\.html$/, ''),
+    title: () => only('title', /<title>([^<]*)<\/title>/g),
+    description: () =>
+      only('description', /<meta name="description" content="([^"]*)"/g),
+    canonical: () =>
+      only('canonical address', /<link rel="canonical" href="([^"]*)"/g),
+    shareImage: () =>
+      only('image to share', /<meta property="og:image" content="([^"]*)"/g),
+    structuredData: () =>
+      [
+        ...html.matchAll(
+          /<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs,
+        ),
+      ].map(([, json]) => json),
+  };
+});
+
+// The characters that Astro escapes, so that a length counts what a person reads.
+function decodeEntities(text: string): string {
+  const named: Record<string, string> = { lt: '<', gt: '>', quot: '"' };
+  return text
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&(lt|gt|quot);/g, (_, entity) => named[entity])
+    .replaceAll('&amp;', '&');
+}
+
+function repeated(values: string[]): string[] {
+  return values.filter((value, index) => values.indexOf(value) !== index);
+}
+
+function hasContact(text: string): boolean {
+  return phoneNumber.test(text) || text.match(emailAddress) !== null;
+}
+
+test('P6 C7: every page has a title and a description of its own, the description of 70 to 160 characters', () => {
+  assert.ok(pages.length > 0, 'the build generated pages');
+  for (const { name, title, description } of declarations) {
+    assert.notEqual(title(), '', `${name} has a title`);
+    const { length } = [...description()];
+    assert.ok(
+      length >= 70 && length <= 160,
+      `the description of ${name} has 70 to 160 characters, not ${length}`,
+    );
+  }
+  assert.deepEqual(repeated(declarations.map(({ title }) => title())), []);
+  assert.deepEqual(
+    repeated(declarations.map(({ description }) => description())),
+    [],
+  );
+});
+
+test('P6 C7: the canonical address of every page is its own, public and with the final slash', () => {
+  for (const { name, address, canonical } of declarations) {
+    assert.equal(canonical(), address, `the canonical address of ${name}`);
+    assert.ok(address.endsWith('/'), `${name} is served with a final slash`);
+  }
+});
+
+test('P6 C7: the image to share of every page is published and measures 1200 × 630 px', () => {
+  for (const { name, shareImage } of declarations) {
+    const image = shareImage();
+    assert.ok(image.startsWith(publicSite), `${name} shares a public address`);
+    const file = image.slice(publicSite.length);
+    assert.ok(published.includes(file), `${name} shares a file that exists`);
+    const bytes = readFileSync(dist + file);
+    assert.equal(bytes.toString('latin1', 1, 4), 'PNG', `${file} is a PNG`);
+    // A PNG starts with its width and its height, at bytes 16 and 20.
+    assert.deepEqual(
+      [bytes.readUInt32BE(16), bytes.readUInt32BE(20)],
+      [1200, 630],
+      `the size of ${file}`,
+    );
+  }
+});
+
+test('P6 C7: the structured data of every page can be read and has no email or phone', () => {
+  for (const { name, structuredData } of declarations) {
+    const blocks = structuredData();
+    assert.ok(blocks.length > 0, `${name} has structured data`);
+    for (const block of blocks) {
+      const data = JSON.parse(block);
+      assert.equal(data['@context'], 'https://schema.org', name);
+      // Written again from what was read, so that an escaped "@" does not hide.
+      assert.ok(!hasContact(JSON.stringify(data)), `${name} gives no contact`);
+    }
+  }
+});
+
+test('P6 C7: the sitemap lists every generated page and nothing else', () => {
+  const addresses = (file: string): string[] => {
+    assert.ok(published.includes(file), `the build published ${file}`);
+    const xml = readFileSync(dist + file, 'utf8');
+    return [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, address]) =>
+      decodeEntities(address),
+    );
+  };
+  const listed = addresses('sitemap-index.xml').flatMap((map) => {
+    assert.ok(map.startsWith(publicSite), `${map} is a public address`);
+    return addresses(map.slice(publicSite.length));
+  });
+  assert.deepEqual(
+    listed.sort(),
+    declarations.map(({ address }) => address).sort(),
+  );
+});
+
+test('P6 C7: neither robots.txt, the sitemap nor the icons contain an email or a phone', () => {
+  // They are the files at the root that are not a page: a new one is checked without naming it here.
+  const files = published.filter((name) => /^[^/]+\.(?!html$)\w+$/.test(name));
+  for (const file of [
+    'sitemap-index.xml',
+    'favicon.svg',
+    'favicon.ico',
+    'apple-touch-icon.png',
+  ]) {
+    assert.ok(files.includes(file), `the build published ${file}`);
+  }
+  // Only the names of the files: the log of the checks is public.
+  const withContact = files.filter((file) => {
+    const text = readFileSync(dist + file, 'utf8');
+    // The outline of a drawing is a run of numbers that looks like a phone.
+    return hasContact(text.replace(/\sd="[^"]*"/g, ''));
+  });
+  assert.deepEqual(withContact, []);
+});
