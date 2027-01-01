@@ -16,6 +16,9 @@ Node 24 or later. Install with `npm ci`.
 
 - `.claude/skills/build-sitio/SKILL.md`: how a change is built. Read it before touching code.
 - `.claude/skills/spec-sitio/SKILL.md`: how a change is defined, and the words of the domain.
-- `docs/plan/plan-sitio-personal.md`: the phases, the decisions and the measures of the look.
+- `docs/plan/plan-sitio-del-trabajo.md`: the plan in force, from P7 on: what the site is for, its
+  decisions and its phases.
+- `docs/plan/plan-sitio-personal.md`: the plan that built P1 to P6; it keeps the measures of the look
+  and the decisions D1 to D13.
 - `docs/specs/`: one spec per phase.
 - `docs/adr/`: why the site is built this way.

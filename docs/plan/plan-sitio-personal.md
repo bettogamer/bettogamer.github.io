@@ -47,13 +47,17 @@ Lo que se midió de poteto.fyi el 2026-12-24 y que este plan reproduce con códi
 - Modo oscuro y animaciones: la referencia no los tiene.
 - Analítica de visitas.
 - Formulario de contacto: solo un enlace de correo.
-- Traducción al español de las páginas del manual (P8 a P10).
+- Traducción al español de las páginas del manual.
 - Las secciones de poteto.fyi sin equivalente propio: entrevistas, glosario, fuentes, cifras.
 - Vistas previas por pull request: GitHub Pages no las da.
 - Publicar cualquier cosa del repositorio CV que no sea el contenido del currículum
   (postulaciones, perfiles, criterios).
 
 ## Fases
+
+Las fases de P7 en adelante están en `docs/plan/plan-sitio-del-trabajo.md`: el 2027-01-01 el dueño
+cambió el enfoque del sitio (D14 de ese plan reemplaza a D1 y D3) y las cuatro fases que quedaban
+planeadas aquí se volvieron a cortar allí.
 
 Signed: 2026-12-24
 
@@ -66,10 +70,6 @@ Signed: 2026-12-24
 | P4 | Página de CV | verified | `/cv` con resumen, habilidades, experiencia y educación, y un botón que descarga el PDF |
 | P5 | Página de proyectos | verified | `/projects` con una tarjeta por proyecto y un filtro por tipo que oculta las demás |
 | P6 | Compartir y buscadores | verified | Al pegar la URL en el inspector de publicaciones de LinkedIn sale la tarjeta con imagen; `/sitemap-index.xml` lista todas las páginas |
-| P7 | Español | planned | El selector EN/ES de la cabecera lleva a `/es/` y cada página del portafolio se lee en español |
-| P8 | Página de bstack | planned | `/bstack` explica qué es, lista sus skills y enseña cómo instalarlo |
-| P9 | Escritos | planned | `/writing` lista los artículos, el primero se abre con índice lateral y `/feed.xml` lo incluye |
-| P10 | Clínica en la portada | planned | En la portada se elige un problema de trabajar con agentes y aparece el skill de bstack que lo resuelve, con botón de copiar |
 
 <!-- bstack:verdicts -->
 | Fecha | Fase | Cliente | Veredicto | Commit |
@@ -140,41 +140,5 @@ Signed: 2026-12-24
   navegador muestra un icono propio.
 - Dentro: metadatos por página, imagen para compartir, datos estructurados de persona, sitemap,
   `robots.txt`, icono.
-- Fuera: RSS (llega con los escritos en P9), analítica.
+- Fuera: RSS (llega con los artículos), analítica.
 - Incierto: nada.
-
-## P7 - Español
-
-- Qué se ve: el selector EN/ES de la cabecera lleva de cada página a su versión en `/es/`; portada,
-  CV y proyectos se leen completos en español; el navegador recibe el idioma alterno de cada página.
-- Dentro: las traducciones de las tres páginas y de la plantilla común, el selector, los enlaces
-  alternos por idioma.
-- Fuera: traducir las páginas de P8 a P10, detectar el idioma del navegador.
-- Incierto: nada.
-
-## P8 - Página de bstack
-
-- Qué se ve: `/bstack` explica qué es bstack y para quién, lista cada skill con una línea de qué
-  hace y enseña el comando de instalación con botón de copiar; la navegación enlaza a la página.
-- Dentro: la página, los datos de los skills, el botón de copiar.
-- Fuera: documentación completa de cada skill (se enlaza al repositorio).
-- Incierto: si la lista de skills se genera desde el repositorio de bstack al construir o se
-  escribe a mano; se decide en la spec tras medir cuánto cambia.
-
-## P9 - Escritos
-
-- Qué se ve: `/writing` lista los artículos por fecha; el primero se abre en su propia página con
-  índice lateral; `/feed.xml` lo incluye; la navegación muestra el contador de artículos.
-- Dentro: la colección de artículos en Markdown, la página de listado, la página de artículo, el
-  feed.
-- Fuera: buscador, etiquetas, comentarios.
-- Incierto: el tema y el texto del primer artículo; los pone el dueño.
-
-## P10 - Clínica en la portada
-
-- Qué se ve: una sección de la portada con una lista de problemas al trabajar con agentes; al
-  elegir uno aparece el skill de bstack que lo resuelve, su explicación y un botón que copia el
-  texto para invocarlo.
-- Dentro: los datos de la clínica, la sección con sus pestañas, el aviso de copiado.
-- Fuera: la versión en español, enlaces profundos a cada problema.
-- Incierto: la lista de problemas y sus recetas; la redacta el dueño con el agente en la spec.
