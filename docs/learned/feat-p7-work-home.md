@@ -17,3 +17,15 @@
 - `counters.test.ts` counts every `<li>` in the `main` of `/writing` as a publication: another list there breaks the count.
 - `section-cards.spec.ts` goes from the home page to `/projects` and `/writing` by their cards. It pins "Projects 6", "Writing 0", the navigation list and the notice of `/writing` as literals: a phase that adds a project, a publication or a navigation entry updates it.
 - To see a browser test fail without touching the product: `git clone` into the temporary folder, `node_modules` linked and its own `SITE_PORT`.
+- Line 220 or so still speaks of the contact cards of the home page, which are gone.
+- `navigation.spec.ts` also holds the footer at 768 px, its narrowest window with three columns, with the text at 200 %.
+
+## review-sitio
+
+- Standards, item 3: the plan in force is `docs/plan/plan-sitio-del-trabajo.md`; its decisions come before those of `plan-sitio-personal.md`.
+- "Already enforced": `npm run check` also runs `tests/unit`.
+- A shallow clone does not build from P7 on: clone with the full history.
+- `counters.test.ts` links the real `node_modules` and writes in its `.astro/vite-sync`: run it in a clone with its own `node_modules`.
+- It does not say whether a browser test that proves no criterion needs the phase prefix in its name; several have none.
+- Reviewers run at the same time: each takes a different `SITE_PORT`, and checks that it is free.
+- With the text at 200 %, look also between 768 and 1024 px: the footer has three columns there and the criteria name only 390, 1024 and 1440 px.
