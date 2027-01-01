@@ -1,6 +1,7 @@
 # La portada es el índice del trabajo, y la navegación cuenta lo que hay en cada sección
 
 Spec: approved 2027-01-01 18:10 · criteria 023ea7791b0b
+Landed: 2027-01-01 · https://github.com/bettogamer/bettogamer.github.io/pull/8
 Phase: P7
 
 Hoy quien abre `https://bettogamer.github.io` lee una carta de presentación: la disponibilidad, el
