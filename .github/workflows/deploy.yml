@@ -16,7 +16,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # The whole history: the date of the last update, on the home page, comes from it.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       # Installs, runs the checks and keeps the site they built for `deploy`.
       - uses: withastro/action@v6
         with:

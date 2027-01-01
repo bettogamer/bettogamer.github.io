@@ -7,7 +7,7 @@ type Step = {
   uses?: string;
   run?: string;
   if?: string;
-  with?: Record<string, string>;
+  with?: Record<string, string | number>;
   'continue-on-error'?: boolean;
 };
 type Job = {
@@ -83,6 +83,22 @@ test('C6: publishing waits for the checks, and a failed check stops it', () => {
   const step = checks.steps.find(runsChecks);
   assert.equal(step?.if, undefined);
   assert.ok(!step?.['continue-on-error']);
+});
+
+test('P7 C4: the checks build the site on the full history of the repository', () => {
+  const [, checks] = findChecksJob();
+  const checkouts = checks.steps.filter(({ uses }) =>
+    uses?.startsWith('actions/checkout@'),
+  );
+  assert.equal(checkouts.length, 1, 'the job downloads the repository once');
+  const [checkout] = checkouts;
+  assert.ok(
+    checks.steps.indexOf(checkout) < checks.steps.findIndex(runsChecks),
+    'the repository is there before the checks run',
+  );
+  assert.equal(checkout.if, undefined);
+  // 0 is every commit; without it the action downloads only the last one.
+  assert.equal(checkout.with?.['fetch-depth'], 0);
 });
 
 test('C6: the checks are types, format and build, stopping at the first failure', () => {
