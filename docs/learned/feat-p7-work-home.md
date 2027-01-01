@@ -19,6 +19,9 @@
 - To see a browser test fail without touching the product: `git clone` into the temporary folder, `node_modules` linked and its own `SITE_PORT`.
 - Line 220 or so still speaks of the contact cards of the home page, which are gone.
 - `navigation.spec.ts` also holds the footer at 768 px, its narrowest window with three columns, with the text at 200 %.
+- `counters.test.ts` reads the text of the section cards, and skips `aria-hidden` spans: anything else added between the name and the number breaks C7.
+- `build.js red` and `green` take a criterion marked `walk` when a finding of the walk gets a test.
+- An arrow inside a `font-mono` line comes out smaller than the others: give it `font-sans` (`SectionCard.astro`).
 
 ## review-sitio
 
