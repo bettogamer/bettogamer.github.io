@@ -12,3 +12,5 @@
 - `StatCard.astro` is gone: the example of `{value}{' '}` is `SiteHeader.astro`.
 - `home.spec.ts` pins the pill, the two section cards and the projects, and its Tab order; `full-home.spec.ts` opens a project card and holds the section cards at 320 px with the text at 200 %; `cv.spec.ts` enters the CV from the header. There are no buttons, figures or contact cards on the home page any more.
 - `pages.test.ts` needs the email on at least one page: it is in the footer, from `contactLinks` of `links.ts`.
+- The "Site" column of the footer reads `navigationLinks`: reordering the header reorders the footer and its snapshot in `navigation.spec.ts`.
+- `html { font-size: 200% }` leaves the breakpoints where they are; the font size of the browser moves them too (the menu button shows at 1440 px).
