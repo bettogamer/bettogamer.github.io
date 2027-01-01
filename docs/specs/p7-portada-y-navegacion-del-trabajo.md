@@ -63,3 +63,6 @@ páginas. El currículum sigue en `/cv`, sin cambios.
 | D17 | Si hace falta un prototipo | No: la forma es la de la cabecera de la referencia, que la portada ya tenía, y el dueño eligió el texto entre tres borradores dibujados | agent | C1 |
 | D18 | Qué pasa con los criterios de P6 que nombran la portada | C10 reemplaza lo que C1 y C2 de P6 dicen de `/` (título, descripción e imagen) y las tres direcciones de su C4, que pasan a cuatro. C7 de P6 sigue valiendo tal cual, ahora sobre cuatro páginas | agent | C10 |
 | D19 | La receta `spec-sitio` decía que el español llega "from phase P7" | Se corrige a P15, que es lo que dice el plan (D22) | agent | internal |
+| D20 | Dónde se define una sección | Nombre, dirección, contador y detalle de cada sección se escriben una vez en `src/data/navigation.ts`, y la cabecera, el menú y las tarjetas lo leen (`domain-in-one-place`); `navigationLinks` pasa ahí desde `links.ts`. Las publicaciones salen de `src/data/publications.ts`, hoy vacío | agent | C7 |
+| D21 | El tamaño del contador en el menú del teléfono | 11 px, junto a los 14 px del nombre; en la cabecera, los 10 px de D12 | agent | C6, C7 |
+| D22 | El detalle de la tarjeta "Writing" | Texto fijo, "Nothing published yet": la fase que publique el primer post (P9) lo cambia | agent | C1, C7 |
