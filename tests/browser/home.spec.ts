@@ -8,7 +8,7 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
   // The snapshot checks the order, and `/url` where each link points.
   await expect(page.getByRole('main')).toMatchAriaSnapshot(`
     - main:
-      - paragraph: Cochabamba, Bolivia (UTC−4) · Available for remote roles in US time zones
+      - paragraph: /^Updated \\d{4}-\\d{2}-\\d{2}$/
       - heading "Carlos Gomez" [level=1]
       - paragraph: Senior Mobile Engineer · iOS & Android
       - paragraph: /^Senior mobile engineer with over 20 years .* core to how I work\\.$/

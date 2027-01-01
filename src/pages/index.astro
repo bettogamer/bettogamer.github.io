@@ -5,12 +5,16 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SectionCard from '../components/SectionCard.astro';
 import StatCard from '../components/StatCard.astro';
 import { careerHighlights } from '../data/highlights';
+import { readLastUpdate } from '../data/last-update';
 import { contactLinks } from '../data/links';
 import { sections } from '../data/navigation';
 import { owner } from '../data/owner';
 import { featuredProjects } from '../data/projects';
 import { careerStats } from '../data/stats';
 import PageLayout from '../layouts/PageLayout.astro';
+
+// `npm run` starts Astro at the root of the repository.
+const lastUpdate = readLastUpdate(process.cwd());
 ---
 
 <PageLayout
@@ -27,8 +31,7 @@ import PageLayout from '../layouts/PageLayout.astro';
               aria-hidden="true"
               class="size-2 shrink-0 rounded-full bg-accent"
             />
-            Cochabamba, Bolivia (UTC−4) · Available for remote roles in US time
-            zones
+            Updated {lastUpdate}
           </p>
           <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-5xl">
             {owner.name}
