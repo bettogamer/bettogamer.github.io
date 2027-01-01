@@ -185,6 +185,21 @@ test('the menu button stays inside a 320 px window when the text is twice as lar
   );
 });
 
+test('the footer stays inside a 768 px window when the text is twice as large', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'desktop', 'one window size is enough');
+  // The narrowest window where the footer has three columns.
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    'width of the page',
+  ).toBeLessThanOrEqual(768);
+});
+
 test('N9: every text of the header and the footer grows with the text size of the visitor', async ({
   page,
 }) => {
