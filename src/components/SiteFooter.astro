@@ -37,7 +37,8 @@ const linkClass =
           {contactLinks.map(({ label, href }) => (
             <li>
               <a href={href} class={linkClass}>
-                {label}
+                {/* The span keeps the two halves of the email in one flex item, so that they share a line when they fit. */}
+                <span set:html={label.replace('@', '@<wbr>')} />
                 {href.startsWith('https:') && <span aria-hidden="true">↗</span>}
               </a>
             </li>
