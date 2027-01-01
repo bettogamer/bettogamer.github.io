@@ -22,6 +22,8 @@
 - `counters.test.ts` reads the text of the section cards, and skips `aria-hidden` spans: anything else added between the name and the number breaks C7.
 - `build.js red` and `green` take a criterion marked `walk` when a finding of the walk gets a test.
 - An arrow inside a `font-mono` line comes out smaller than the others: give it `font-sans` (`SectionCard.astro`).
+- A `<wbr>`, or any element, inside an `inline-flex` link becomes a flex item of its own: wrap the text in one `<span>` (`SiteFooter.astro`).
+- `tests/integration/footer.test.ts` pins the email of the footer and where it may break.
 
 ## review-sitio
 
