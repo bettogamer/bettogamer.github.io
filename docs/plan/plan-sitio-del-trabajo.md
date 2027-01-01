@@ -45,6 +45,8 @@ una clínica y dos diagramas del método; no tiene currículum ni página "sobre
 
 ## Fases
 
+Signed: 2027-01-01
+
 <!-- bstack:phases -->
 | ID | Fase | Estado | Qué se ve |
 |----|------|--------|-----------|
