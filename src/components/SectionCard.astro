@@ -10,7 +10,16 @@ const { label, href, count, detail } = Astro.props;
   href={href}
   class="block h-full rounded-2xl border border-line bg-surface p-4 outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5"
 >
-  <p class="font-mono text-xs text-muted">{label}</p>
+  <p class="flex items-center gap-1 font-mono text-xs text-muted">
+    {label}
+    {/* As in "All projects", so that the card reads as a link without a mouse. */}
+    <span
+      aria-hidden="true"
+      class="font-sans text-sm leading-none font-medium text-ink"
+    >
+      →
+    </span>
+  </p>
   <p class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{count}</p>
   <p class="mt-1.5 text-xs wrap-break-word text-muted">{detail}</p>
 </a>

@@ -17,12 +17,13 @@ import { test } from 'node:test';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 
-/** The text of every link to `href`, as a person reads it. */
+/** The text of every link to `href`, as a screen reader says it: without its arrow. */
 function linkTexts(html: string, href: string): string[] {
   return [...html.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)]
     .filter(([, attributes]) => attributes.includes(`href="${href}"`))
     .map(([, , content]) =>
       content
+        .replace(/<span\b[^>]*aria-hidden="true"[^>]*>.*?<\/span>/gs, '')
         .replace(/<[^>]*>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim(),
