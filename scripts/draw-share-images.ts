@@ -33,6 +33,12 @@ const shareImages: ShareImage[] = [
     title: 'Web apps, developer tools and libraries',
     line: 'For Claude Code, World of Warcraft addons and the web',
   },
+  {
+    page: 'writing',
+    label: 'WRITING',
+    title: 'Posts and articles',
+    line: 'Short posts and longer articles, in one place',
+  },
 ];
 
 const pathOf = (path: string) =>

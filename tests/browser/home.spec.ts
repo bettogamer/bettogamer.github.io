@@ -35,6 +35,19 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
           - paragraph: GitHub
           - paragraph: 5 public projects
           - paragraph: bstack · taintlint · weave · craft · QuantumDungeonTools
+      - list:
+        - listitem:
+          - link /^Projects 6 /:
+            - /url: /projects
+            - paragraph: Projects
+            - paragraph: "6"
+            - paragraph: Developer tools, libraries and web apps
+        - listitem:
+          - link /^Writing 0 /:
+            - /url: /writing
+            - paragraph: Writing
+            - paragraph: "0"
+            - paragraph: Posts and articles. Nothing published yet
       - heading "Highlights" [level=2]
       - list:
         - listitem:
@@ -87,6 +100,8 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
     /^See projects/,
     /^View CV/,
     /^Get in touch/,
+    /^Projects 6/,
+    /^Writing 0/,
     /^All projects/,
     /^bstack/,
     /^taintlint/,

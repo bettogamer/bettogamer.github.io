@@ -10,14 +10,6 @@ export interface ContactLink extends SiteLink {
   detail: string;
 }
 
-/** The pages and sections that the navigation shows, in order. */
-export const navigationLinks: SiteLink[] = [
-  { label: 'Home', href: '/' },
-  { label: 'CV', href: '/cv' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Contact', href: '/#contact' },
-];
-
 export const linkedInLink: SiteLink = {
   label: 'LinkedIn',
   href: 'https://www.linkedin.com/in/c-alberto-gomez/',

@@ -1,0 +1,16 @@
+---
+import type { Section } from '../data/navigation';
+
+type Props = Section;
+
+const { label, href, count, detail } = Astro.props;
+---
+
+<a
+  href={href}
+  class="block h-full rounded-2xl border border-line bg-surface p-4 outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5"
+>
+  <p class="font-mono text-xs text-muted">{label}</p>
+  <p class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{count}</p>
+  <p class="mt-1.5 text-xs wrap-break-word text-muted">{detail}</p>
+</a>

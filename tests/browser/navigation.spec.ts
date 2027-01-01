@@ -20,8 +20,8 @@ test('P2 C1, C2, C3, C6, P3 C5, P5 C6: a visitor goes to the projects page, to C
   }
   await expect(navigation.getByRole('link')).toHaveText(
     isPhone
-      ? ['Home', 'CV', 'Projects', 'Contact', /^LinkedIn/]
-      : ['Home', 'CV', 'Projects', 'Contact'],
+      ? ['Home', 'CV', 'Projects 6', 'Writing 0', 'Contact', /^LinkedIn/]
+      : ['Home', 'CV', 'Projects 6', 'Writing 0', 'Contact'],
   );
   await expect(navigation.getByRole('link', { name: 'Home' })).toHaveAttribute(
     'aria-current',
@@ -44,8 +44,8 @@ test('P2 C1, C2, C3, C6, P3 C5, P5 C6: a visitor goes to the projects page, to C
   await expectMenuClosed();
   // The computer and the phone each have their own list of links, one of them hidden.
   await expect(header.locator('nav [aria-current="page"]')).toHaveText([
-    'Projects',
-    'Projects',
+    'Projects 6',
+    'Projects 6',
   ]);
 
   if (isPhone) await menuButton.click();
@@ -85,6 +85,9 @@ test('P2 C1, C2, C3, C6, P3 C5, P5 C6: a visitor goes to the projects page, to C
             - link "Projects":
               - /url: /projects
           - listitem:
+            - link "Writing":
+              - /url: /writing
+          - listitem:
             - link "Contact":
               - /url: /#contact
       - heading "Elsewhere" [level=2]
@@ -116,7 +119,7 @@ test('P2 C2: with the phone menu open, the keyboard never leaves the focus behin
   const card = page.getByRole('main').getByRole('link', { name: /^GitHub/ });
   const isFocused = () =>
     card.evaluate((element) => element === document.activeElement);
-  for (let i = 0; i < 6 && !(await isFocused()); i++) {
+  for (let i = 0; i < 7 && !(await isFocused()); i++) {
     await page.keyboard.press('Shift+Tab');
   }
   await expect(card).toBeFocused();

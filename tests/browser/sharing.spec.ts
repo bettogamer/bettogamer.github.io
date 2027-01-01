@@ -24,6 +24,13 @@ const sharedPages = [
       'Projects by Carlos Gomez: developer tools and libraries for Claude Code and World of Warcraft addons, and web apps built solo from requirements to production.',
     image: 'https://bettogamer.github.io/share/projects.png',
   },
+  {
+    address: 'https://bettogamer.github.io/writing/',
+    title: 'Writing · Carlos Gomez',
+    description:
+      'Writing by Carlos Gomez: short posts and longer articles, in one place. Nothing is published yet; the first one will appear here.',
+    image: 'https://bettogamer.github.io/share/writing.png',
+  },
 ];
 
 test('P6 C4, C1, C2, C5, C3, C6: a search engine goes from robots.txt to every page, and reads in each its card, its person and its icon', async ({
