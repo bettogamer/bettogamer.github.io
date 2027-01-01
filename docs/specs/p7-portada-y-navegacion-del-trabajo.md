@@ -66,3 +66,5 @@ páginas. El currículum sigue en `/cv`, sin cambios.
 | D20 | Dónde se define una sección | Nombre, dirección, contador y detalle de cada sección se escriben una vez en `src/data/navigation.ts`, y la cabecera, el menú y las tarjetas lo leen (`domain-in-one-place`); `navigationLinks` pasa ahí desde `links.ts`. Las publicaciones salen de `src/data/publications.ts`, hoy vacío | agent | C7 |
 | D21 | El tamaño del contador en el menú del teléfono | 11 px, junto a los 14 px del nombre; en la cabecera, los 10 px de D12 | agent | C6, C7 |
 | D22 | El detalle de la tarjeta "Writing" | Texto fijo, "Nothing published yet": la fase que publique el primer post (P9) lo cambia | agent | C1, C7 |
+| D23 | Qué es no poder leer el historial completo | Cualquier copia superficial, tenga los commits que tenga, una carpeta sin historial, o un historial sin commits en `src/` ni `public/`: la construcción se detiene y dice cómo arreglarlo. `npm run dev` también falla ahí al abrir `/` | agent | C3 |
+| D24 | Qué fecha da una construcción con cambios sin commit | La del último commit: los cambios sin guardar no cuentan | agent | C2, C3 |
