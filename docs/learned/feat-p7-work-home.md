@@ -9,3 +9,6 @@
 - `tests/unit/` exists: `node --test tests/unit/<name>.test.ts`.
 - The checkout of `deploy.yml` needs `fetch-depth: 0`: without it the build stops in CI.
 - On macOS the shell is zsh: quote an address of `gh api` that carries `?ref=`.
+- `StatCard.astro` is gone: the example of `{value}{' '}` is `SiteHeader.astro`.
+- `home.spec.ts` pins the pill, the two section cards and the projects, and its Tab order; `full-home.spec.ts` opens a project card and holds the section cards at 320 px with the text at 200 %; `cv.spec.ts` enters the CV from the header. There are no buttons, figures or contact cards on the home page any more.
+- `pages.test.ts` needs the email on at least one page: it is in the footer, from `contactLinks` of `links.ts`.
