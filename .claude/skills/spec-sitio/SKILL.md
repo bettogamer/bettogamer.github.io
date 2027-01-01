@@ -32,7 +32,7 @@ The owner decides everything a visitor sees and everything that goes public. The
 ## Words
 
 - **Portada**: the page at `/`. **La referencia**: poteto.fyi.
-- The site speaks English at the root; Spanish goes under `/es/`, from phase P7.
+- The site speaks English at the root; Spanish goes under `/es/`, from phase P15.
 
 ## Every change
 
