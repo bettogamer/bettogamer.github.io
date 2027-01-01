@@ -29,3 +29,8 @@
 - It does not say whether a browser test that proves no criterion needs the phase prefix in its name; several have none.
 - Reviewers run at the same time: each takes a different `SITE_PORT`, and checks that it is free.
 - With the text at 200 %, look also between 768 and 1024 px: the footer has three columns there and the criteria name only 390, 1024 and 1440 px.
+
+## proof-sitio
+
+- The 200 % recipe uses only Chrome's font preference, which moves the breakpoints: with it the menu button shows up to 1440 px. A criterion about the header links from 1024 px also needs `html { font-size: 200% }`.
+- It does not say how to prove the "Updated" date when the last commit of `src/` or `public/` is from the build day: build a full clone with that commit backdated and a later commit that touches only `docs/`.
