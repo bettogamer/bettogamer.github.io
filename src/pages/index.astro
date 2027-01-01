@@ -25,7 +25,9 @@ const lastUpdate = readLastUpdate(process.cwd());
               aria-hidden="true"
               class="size-2 shrink-0 rounded-full bg-accent"
             />
-            Updated {lastUpdate}
+            <span>
+              Updated <span class="whitespace-nowrap">{lastUpdate}</span>
+            </span>
           </p>
           <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-5xl">
             {owner.name}
