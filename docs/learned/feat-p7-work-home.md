@@ -37,3 +37,4 @@
 
 - The 200 % recipe uses only Chrome's font preference, which moves the breakpoints: with it the menu button shows up to 1440 px. A criterion about the header links from 1024 px also needs `html { font-size: 200% }`.
 - It does not say how to prove the "Updated" date when the last commit of `src/` or `public/` is from the build day: build a full clone with that commit backdated and a later commit that touches only `docs/`.
+- The published site answers `/projects` and `/cv` with a 301: to compare with it, ask with the trailing slash.
