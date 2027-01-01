@@ -16,9 +16,9 @@ interface ShareImage {
 const shareImages: ShareImage[] = [
   {
     page: 'home',
-    label: 'SENIOR MOBILE ENGINEER · IOS & ANDROID',
+    label: 'PROJECTS · WRITING',
     title: 'Carlos Gomez',
-    line: '20+ years in software · 16 years in iOS · Swift & Kotlin',
+    line: 'Developer tools, libraries and web apps · Posts and articles',
   },
   {
     page: 'cv',
@@ -32,6 +32,12 @@ const shareImages: ShareImage[] = [
     label: 'PROJECTS',
     title: 'Web apps, developer tools and libraries',
     line: 'For Claude Code, World of Warcraft addons and the web',
+  },
+  {
+    page: 'writing',
+    label: 'WRITING',
+    title: 'Posts and articles',
+    line: 'Short posts and longer articles, in one place',
   },
 ];
 

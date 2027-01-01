@@ -1,5 +1,6 @@
 ---
-import { linkedInLink, navigationLinks } from '../data/links';
+import { linkedInLink } from '../data/links';
+import { navigationLinks } from '../data/navigation';
 import { owner } from '../data/owner';
 
 // The built page has the address `/cv/`, and `dev` has `/cv`.
@@ -14,7 +15,8 @@ const pageLinks = navigationLinks.map((link) => ({
 {/* The scroll margins move the box that the browser brings into view below the scroll padding of
     <html>: without them, giving the focus to a link of the header would move the page. */}
 <header class="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md **:-scroll-mt-18 **:scroll-mb-18">
-  <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 py-0.5 sm:px-6">
+  {/* No gap from `lg` up: at 1024 px with the text at 200 % the row fits with only a few pixels to spare. */}
+  <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 py-0.5 sm:px-6 lg:gap-0">
     <a
       href="/"
       class="group flex min-w-0 items-center gap-2.5 rounded-lg outline-ink focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -32,18 +34,21 @@ const pageLinks = navigationLinks.map((link) => ({
       </span>
     </a>
     <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main">
-      {pageLinks.map(({ label, href, isCurrent }) => (
+      {pageLinks.map(({ label, href, count, isCurrent }) => (
         <a
           href={href}
           aria-current={isCurrent ? 'page' : undefined}
           class:list={[
-            'rounded-lg px-2.5 py-1.5 text-[0.8125rem] font-medium outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
+            'rounded-lg px-2.5 py-1.5 text-[0.8125rem] font-medium whitespace-nowrap outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
             isCurrent
               ? 'bg-ink text-paper'
               : 'text-muted hover:bg-surface-2 hover:text-ink',
           ]}
         >
-          {label}
+          {label}{' '}
+          {count !== undefined && (
+            <span class="font-mono text-[0.625rem]">{count}</span>
+          )}
         </a>
       ))}
     </nav>
@@ -82,7 +87,7 @@ const pageLinks = navigationLinks.map((link) => ({
     aria-label="Main"
     class="flex flex-col gap-1 border-t border-line px-4 py-3 sm:px-6 lg:hidden"
   >
-    {pageLinks.map(({ label, href, isCurrent }) => (
+    {pageLinks.map(({ label, href, count, isCurrent }) => (
       <a
         href={href}
         aria-current={isCurrent ? 'page' : undefined}
@@ -91,7 +96,10 @@ const pageLinks = navigationLinks.map((link) => ({
           isCurrent ? 'bg-ink text-paper' : 'hover:bg-surface-2',
         ]}
       >
-        {label}
+        {label}{' '}
+        {count !== undefined && (
+          <span class="font-mono text-[0.6875rem]">{count}</span>
+        )}
       </a>
     ))}
     <a

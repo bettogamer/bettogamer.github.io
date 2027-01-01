@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
-test('P4 C7, C1, C6, C2: a recruiter opens the CV from the home page and from the header, goes down to a section and downloads the PDF', async ({
+test('P4 C7, C1, C6, C2: a recruiter opens the CV from the header, goes down to a section and downloads the PDF', async ({
   page,
 }, { project }) => {
   // In a short window the page has to scroll, so a header that covers the title shows.
@@ -33,10 +33,10 @@ test('P4 C7, C1, C6, C2: a recruiter opens the CV from the home page and from th
     if (isPhone) await expect(navigation).toBeHidden();
   };
 
-  await main.getByRole('link', { name: 'View CV' }).click();
+  await chooseInHeader('CV');
   await expectCvPage();
 
-  await chooseInHeader('Projects');
+  await chooseInHeader('Projects 6');
   await expect(page).toHaveURL(/\/projects\/?$/);
   await chooseInHeader('CV');
   await expectCvPage();

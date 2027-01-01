@@ -12,8 +12,10 @@ line `Phase: P1` under `Spec:` ties a spec to the plan. The code is in this same
 
 ## Sources
 
-1. `docs/plan/plan-sitio-personal.md`: the signed plan. Read a phase with `phase.js open P<n>`; read
-   "Referencia" for colours and measures and "Decisiones" for what is settled.
+1. `docs/plan/plan-sitio-del-trabajo.md`: the plan in force, from P7 on. Read a phase with
+   `phase.js open P<n>`, and "Decisiones" for what is settled (D14 on). The plan before it,
+   `docs/plan/plan-sitio-personal.md`, built P1 to P6: read its "Referencia" for colours and measures
+   and its "Decisiones" for D1 to D13, of which D1 and D3 no longer hold.
 2. `docs/adr/`: why the site is built the way it is.
 3. The CV, for every fact and text about the owner: `cv/CV.md` of the private repository
    `bettogamer/CV`, branch `dev`:
@@ -30,7 +32,7 @@ The owner decides everything a visitor sees and everything that goes public. The
 ## Words
 
 - **Portada**: the page at `/`. **La referencia**: poteto.fyi.
-- The site speaks English at the root; Spanish goes under `/es/`, from phase P7.
+- The site speaks English at the root; Spanish goes under `/es/`, from phase P15.
 
 ## Every change
 

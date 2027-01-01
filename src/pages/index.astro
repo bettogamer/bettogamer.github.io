@@ -1,19 +1,19 @@
 ---
-import ContactCard from '../components/ContactCard.astro';
-import HighlightCard from '../components/HighlightCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import StatCard from '../components/StatCard.astro';
-import { careerHighlights } from '../data/highlights';
-import { contactLinks } from '../data/links';
+import SectionCard from '../components/SectionCard.astro';
+import { readLastUpdate } from '../data/last-update';
+import { sections } from '../data/navigation';
 import { owner } from '../data/owner';
 import { featuredProjects } from '../data/projects';
-import { careerStats } from '../data/stats';
 import PageLayout from '../layouts/PageLayout.astro';
+
+// `npm run` starts Astro at the root of the repository.
+const lastUpdate = readLastUpdate(process.cwd());
 ---
 
 <PageLayout
-  title="Carlos Gomez · Senior Mobile Engineer"
-  description="Senior mobile engineer with over 20 years in software, 16 of them building native iOS applications, now shipping on iOS and Android in Swift and Kotlin."
+  title="Carlos Gomez · Projects and writing"
+  description="Carlos Gomez builds developer tools for coding with AI agents and libraries for World of Warcraft addons. His projects and his writing live here."
   shareImage="/share/home.png"
 >
   <main>
@@ -25,57 +25,28 @@ import PageLayout from '../layouts/PageLayout.astro';
               aria-hidden="true"
               class="size-2 shrink-0 rounded-full bg-accent"
             />
-            Cochabamba, Bolivia (UTC−4) · Available for remote roles in US time
-            zones
+            <span>
+              Updated <span class="whitespace-nowrap">{lastUpdate}</span>
+            </span>
           </p>
           <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-5xl">
             {owner.name}
           </h1>
-          <p class="mt-4 text-xl">{owner.headline}</p>
+          <p class="mt-4 text-xl">{owner.tagline}</p>
           <p class="mt-5 leading-relaxed text-muted sm:text-lg">
-            {owner.summary}
+            This is where my work lives: the projects I have shipped and, from
+            the first one on, what I write about building them.
           </p>
-          <div class="mt-6 flex flex-col items-start gap-3 sm:flex-row">
-            <a
-              href="#projects"
-              class="flex items-center gap-1 rounded-xl border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-paper outline-ink hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              See projects
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              href="/cv"
-              class="rounded-xl border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              View CV
-            </a>
-            <a
-              href="#contact"
-              class="rounded-xl border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              Get in touch
-            </a>
-          </div>
         </div>
         {/* Two columns, or one when the text is so large that two would be under 6rem each. */}
-        <ul class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(max(6rem,40%),1fr))] gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
-          {careerStats.map((stat) => (
+        <ul class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(max(6rem,40%),1fr))] gap-3 sm:mt-12 sm:gap-4">
+          {sections.map((section) => (
             <li>
-              <StatCard {...stat} />
+              <SectionCard {...section} />
             </li>
           ))}
         </ul>
       </div>
-    </section>
-    <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Highlights</h2>
-      <ul class="mt-6 grid gap-3 sm:gap-4 lg:grid-cols-3">
-        {careerHighlights.map((highlight) => (
-          <li>
-            <HighlightCard {...highlight} />
-          </li>
-        ))}
-      </ul>
     </section>
     <section
       id="projects"
@@ -95,16 +66,6 @@ import PageLayout from '../layouts/PageLayout.astro';
         {featuredProjects.map((project) => (
           <li>
             <ProjectCard {...project} />
-          </li>
-        ))}
-      </ul>
-    </section>
-    <section id="contact" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Contact</h2>
-      <ul class="mt-6 grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
-        {contactLinks.map((link) => (
-          <li>
-            <ContactCard {...link} />
           </li>
         ))}
       </ul>
