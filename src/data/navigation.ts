@@ -33,7 +33,7 @@ export const sections: Section[] = [projectsSection, writingSection];
 /** The pages that the navigation shows, in order. */
 export const navigationLinks: NavigationLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'CV', href: '/cv' },
   projectsSection,
   writingSection,
+  { label: 'CV', href: '/cv' },
 ];
