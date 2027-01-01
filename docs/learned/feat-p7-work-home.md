@@ -14,3 +14,4 @@
 - `pages.test.ts` needs the email on at least one page: it is in the footer, from `contactLinks` of `links.ts`.
 - The "Site" column of the footer reads `navigationLinks`: reordering the header reorders the footer and its snapshot in `navigation.spec.ts`.
 - `html { font-size: 200% }` leaves the breakpoints where they are; the font size of the browser moves them too (the menu button shows at 1440 px).
+- `counters.test.ts` counts every `<li>` in the `main` of `/writing` as a publication: another list there breaks the count.
