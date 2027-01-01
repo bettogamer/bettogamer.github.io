@@ -1,0 +1,5 @@
+## build-sitio
+
+- `navigationLinks` and the sections with their counters live in `src/data/navigation.ts`, no longer in `links.ts`.
+- `tests/integration/counters.test.ts` builds a temporary copy of the site that links every folder but `src/`, `.git` included: what the build reads from git has to work there too.
+- A new navigation entry also breaks `cv.spec.ts` (exact link name) and the Shift+Tab count of `navigation.spec.ts`.
