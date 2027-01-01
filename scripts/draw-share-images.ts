@@ -16,9 +16,9 @@ interface ShareImage {
 const shareImages: ShareImage[] = [
   {
     page: 'home',
-    label: 'SENIOR MOBILE ENGINEER · IOS & ANDROID',
+    label: 'PROJECTS · WRITING',
     title: 'Carlos Gomez',
-    line: '20+ years in software · 16 years in iOS · Swift & Kotlin',
+    line: 'Developer tools, libraries and web apps · Posts and articles',
   },
   {
     page: 'cv',

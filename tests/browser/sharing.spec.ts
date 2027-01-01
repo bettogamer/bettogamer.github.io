@@ -5,9 +5,9 @@ const publicSite = 'https://bettogamer.github.io/';
 const sharedPages = [
   {
     address: 'https://bettogamer.github.io/',
-    title: 'Carlos Gomez · Senior Mobile Engineer',
+    title: 'Carlos Gomez · Projects and writing',
     description:
-      'Senior mobile engineer with over 20 years in software, 16 of them building native iOS applications, now shipping on iOS and Android in Swift and Kotlin.',
+      'Carlos Gomez builds developer tools for coding with AI agents and libraries for World of Warcraft addons. His projects and his writing live here.',
     image: 'https://bettogamer.github.io/share/home.png',
   },
   {
