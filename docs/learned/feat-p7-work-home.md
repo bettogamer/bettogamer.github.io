@@ -7,3 +7,5 @@
 - The line with the city and the availability is written only in `scripts/draw-share-images.ts` now, no longer in `index.astro`.
 - The phone pattern of `pages.test.ts` skips full dates written `YYYY-MM-DD`.
 - `tests/unit/` exists: `node --test tests/unit/<name>.test.ts`.
+- The checkout of `deploy.yml` needs `fetch-depth: 0`: without it the build stops in CI.
+- On macOS the shell is zsh: quote an address of `gh api` that carries `?ref=`.
