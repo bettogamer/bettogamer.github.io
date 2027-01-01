@@ -60,7 +60,7 @@ test('P2 C1, C2, C3, C6, P3 C5, P5 C6: a visitor goes to the projects page and b
   await expect(footer).toMatchAriaSnapshot(`
     - contentinfo:
       - paragraph: Carlos Gomez
-      - paragraph: Senior Mobile Engineer · iOS & Android
+      - paragraph: I build developer tools for coding with AI agents, and libraries for World of Warcraft addons.
       - navigation "Site":
         - heading "Site" [level=2]
         - list:
@@ -76,7 +76,7 @@ test('P2 C1, C2, C3, C6, P3 C5, P5 C6: a visitor goes to the projects page and b
           - listitem:
             - link "CV":
               - /url: /cv
-      - heading "Elsewhere" [level=2]
+      - heading "Contact" [level=2]
       - list:
         - listitem:
           - link "betto.gomez@icloud.com":
