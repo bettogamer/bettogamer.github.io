@@ -15,3 +15,5 @@
 - The "Site" column of the footer reads `navigationLinks`: reordering the header reorders the footer and its snapshot in `navigation.spec.ts`.
 - `html { font-size: 200% }` leaves the breakpoints where they are; the font size of the browser moves them too (the menu button shows at 1440 px).
 - `counters.test.ts` counts every `<li>` in the `main` of `/writing` as a publication: another list there breaks the count.
+- `section-cards.spec.ts` goes from the home page to `/projects` and `/writing` by their cards. It pins "Projects 6", "Writing 0", the navigation list and the notice of `/writing` as literals: a phase that adds a project, a publication or a navigation entry updates it.
+- To see a browser test fail without touching the product: `git clone` into the temporary folder, `node_modules` linked and its own `SITE_PORT`.
