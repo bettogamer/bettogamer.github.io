@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds the buttons, the figures, the highlights, the projects and the contact cards', async ({
+test('P7 C1: a visitor reads what the owner builds and finds the two section cards and the projects', async ({
   page,
 }) => {
   await page.goto('/');
@@ -10,31 +10,8 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
     - main:
       - paragraph: /^Updated \\d{4}-\\d{2}-\\d{2}$/
       - heading "Carlos Gomez" [level=1]
-      - paragraph: Senior Mobile Engineer · iOS & Android
-      - paragraph: /^Senior mobile engineer with over 20 years .* core to how I work\\.$/
-      - link "See projects":
-        - /url: "#projects"
-      - link "View CV":
-        - /url: /cv
-      - link "Get in touch":
-        - /url: "#contact"
-      - list:
-        - listitem:
-          - paragraph: Software
-          - paragraph: 20+ years
-          - paragraph: Since 2005, from Java to native mobile
-        - listitem:
-          - paragraph: iOS
-          - paragraph: 16 years
-          - paragraph: From Objective-C in 2010 to SwiftUI
-        - listitem:
-          - paragraph: App Store
-          - paragraph: 4.8/5 rating
-          - paragraph: The smart-home apps where Modes shipped
-        - listitem:
-          - paragraph: GitHub
-          - paragraph: 5 public projects
-          - paragraph: bstack · taintlint · weave · craft · QuantumDungeonTools
+      - paragraph: I build developer tools for coding with AI agents, and libraries for World of Warcraft addons.
+      - paragraph: "This is where my work lives: the projects I have shipped and, from the first one on, what I write about building them."
       - list:
         - listitem:
           - link /^Projects 6 /:
@@ -48,17 +25,6 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
             - paragraph: Writing
             - paragraph: "0"
             - paragraph: Posts and articles. Nothing published yet
-      - heading "Highlights" [level=2]
-      - list:
-        - listitem:
-          - heading "Ships the same features on two platforms" [level=3]
-          - paragraph: Started Modes — the smart-home automation engine behind Home, Away, Vacation and Night — and took its first release out single-handedly on both iOS and Android, in apps used by tens of thousands of people and rated 4.8/5 on the App Store.
-        - listitem:
-          - heading "Built and shipped a white-label SDK" [level=3]
-          - paragraph: The Dosh Rewards SDK, embedded in partner apps under their own branding, with partner authentication, an independent release pipeline and a generated public-interface test that blocks breaking API changes.
-        - listitem:
-          - heading "Brings AI into the development process itself" [level=3]
-          - paragraph: Wrote the Claude Code agents, and built with my team lead the skills and automated CI review step, that my last iOS team used, while completing an MSc in AI-driven software product development (97.5/100 average) and publishing open-source developer tooling built the same way.
       - heading "Projects" [level=2]
       - link "All projects":
         - /url: /projects
@@ -81,34 +47,17 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
             - heading "weave" [level=3]
             - paragraph: Fine-grained signal reactivity in pure Lua 5.1, in the style of SolidJS and Fusion, with 192 headless tests and a documented stable API.
             - paragraph: Lua
-      - heading "Contact" [level=2]
-      - list:
-        - listitem:
-          - link "Email betto.gomez@icloud.com":
-            - /url: mailto:betto.gomez@icloud.com
-        - listitem:
-          - link "LinkedIn in/c-alberto-gomez":
-            - /url: https://www.linkedin.com/in/c-alberto-gomez/
-        - listitem:
-          - link "GitHub @bettogamer":
-            - /url: https://github.com/bettogamer
   `);
 
   // A click on the title makes Tab continue from there, past the links of the header.
   await page.getByRole('heading', { level: 1 }).click();
   for (const name of [
-    /^See projects/,
-    /^View CV/,
-    /^Get in touch/,
     /^Projects 6/,
     /^Writing 0/,
     /^All projects/,
     /^bstack/,
     /^taintlint/,
     /^weave/,
-    /^Email/,
-    /^LinkedIn/,
-    /^GitHub/,
   ]) {
     await page.keyboard.press('Tab');
     await expect(
@@ -121,16 +70,4 @@ test('P1 C1, C2, P3 C1, C2, C3, C4, P4 C7: a visitor reads who this is and finds
     return scrollWidth - clientWidth;
   });
   expect(sidewaysScroll, 'pixels of sideways scroll').toBe(0);
-});
-
-test('N3: an arrow marks the contact cards that leave the site', async ({
-  page,
-}) => {
-  await page.goto('/');
-  // The arrow is hidden from screen readers, so the snapshot of `main` does not see it.
-  await expect(page.locator('#contact a')).toHaveText([
-    /^\s*Email\s*betto/,
-    /^\s*LinkedIn\s*↗\s*in\//,
-    /^\s*GitHub\s*↗\s*@/,
-  ]);
 });

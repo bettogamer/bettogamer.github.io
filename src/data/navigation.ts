@@ -30,11 +30,10 @@ const writingSection: Section = {
 /** The section cards of the home page, in order. */
 export const sections: Section[] = [projectsSection, writingSection];
 
-/** The pages and sections that the navigation shows, in order. */
+/** The pages that the navigation shows, in order. */
 export const navigationLinks: NavigationLink[] = [
   { label: 'Home', href: '/' },
   { label: 'CV', href: '/cv' },
   projectsSection,
   writingSection,
-  { label: 'Contact', href: '/#contact' },
 ];

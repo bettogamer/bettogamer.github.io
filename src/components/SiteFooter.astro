@@ -1,5 +1,5 @@
 ---
-import { elsewhereLinks } from '../data/links';
+import { contactLinks } from '../data/links';
 import { navigationLinks } from '../data/navigation';
 import { owner } from '../data/owner';
 
@@ -34,11 +34,11 @@ const linkClass =
       <div>
         <h2 class="text-sm font-semibold">Elsewhere</h2>
         <ul class="mt-1 text-xs text-muted">
-          {elsewhereLinks.map(({ label, href }) => (
+          {contactLinks.map(({ label, href }) => (
             <li>
               <a href={href} class={linkClass}>
                 {label}
-                <span aria-hidden="true">↗</span>
+                {href.startsWith('https:') && <span aria-hidden="true">↗</span>}
               </a>
             </li>
           ))}
