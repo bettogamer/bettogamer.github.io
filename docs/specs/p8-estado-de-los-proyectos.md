@@ -57,3 +57,5 @@ que trabaja a diario. Con este cambio la lista es la que él eligió, cada tarje
 | D15 | Si hace falta un prototipo | No: el dueño eligió la disposición de los filtros y de la portada sobre esquemas dibujados, y las piezas ya existen en el sitio | agent | internal |
 | D16 | De dónde salen los estados y sus etiquetas en el código | De una sola estructura, `projectStatuses`, junto a `projectTypes`, y no de textos en la tarjeta (`domain-in-one-place`) | agent | C1 |
 | D17 | Qué muestra la portada hasta construir C6 | Los proyectos con enlace, derivados de la lista única y no de otra hecha a mano (`easy-to-trace`); C6 lo reemplaza | agent | internal |
+| D18 | Dónde va el rótulo de cada fila de filtros | A la izquierda de sus botones desde 640 px y encima en el teléfono, con la letra gris pequeña de la línea de la cuenta | agent | C3 |
+| D19 | De dónde salen los botones de estado y qué filtro está elegido | Los botones, de `projectStatuses` y `projects` (`domain-in-one-place`); lo elegido se lee de los botones pulsados, sin guardarlo aparte (`easy-to-trace`) | agent | C3 |
