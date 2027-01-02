@@ -27,6 +27,7 @@
 ## proof-sitio
 
 - The walk of a criterion that names the sample build needs `SAMPLE_POSTS=1`, in the build and in the preview.
+- Both builds can be served at once, because they read different folders: `SAMPLE_POSTS=1 npx astro preview --port 43210 --ignore-lock` (`dist-sample/`) and `npx astro preview --port 43211 --ignore-lock` (`dist/`). With `--ignore-lock` the preview stays in the foreground: stop it by its process id.
 
 ## review-sitio
 
