@@ -18,7 +18,14 @@
 - A Playwright script in the temporary folder does not find the package: link `node_modules` into that folder first.
 - `home.spec.ts` does not pin the whole `main`: its snapshot only requires what it lists, in order, so a block added to the page gives no failure.
 - `writing.spec.ts` walks from "All writing" to `/writing`: the filter with the mouse and the keyboard, the links of the cards and the reload. Its literals change with `tests/sample-posts/` and when P13 adds articles.
+- `section-cards.spec.ts` no longer pins the notice of `/writing`: it expects two cards. `added-post.test.ts` reads the notice.
+- "The published PDF" still describes the input `pronostico-link`, which `../CV/cv/CV.typ` no longer has.
 
 ## proof-sitio
 
 - The walk of a criterion that names the sample build needs `SAMPLE_POSTS=1`, in the build and in the preview.
+
+## review-sitio
+
+- The sample build (`SAMPLE_POSTS=1 npm run build`, in `dist-sample/`) is the one the browser tests run on; `dist/` is the published one.
+- The names of companies the owner applied to are private: they never go in a document, a handoff or a commit of this repository.
