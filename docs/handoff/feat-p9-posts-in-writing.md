@@ -18,6 +18,6 @@ Next session: build-from-spec, on opus
 
 ## Before touching
 - `../CV/cv/CV.typ` ya no tiene la entrada `pronostico-link`: el enlace no sale en ningún PDF. El comando de la receta sigue valiendo y da el mismo PDF del sitio, comparado con `cmp`; la sección "The published PDF" aún la nombra.
-- `tests/integration/counters.test.ts` chocará con `fix/projects-order-by-status`: aquí la copia temporal pasó a `tests/integration/site-copy.ts`, y allí hay una prueba nueva (F1) que usa la función vieja. `ProjectDetailCard.astro` y `PageLayout.astro` los tocará `fix/small-screen-notes`.
+- `tests/integration/counters.test.ts` cambia también en `fix/projects-order-by-status`: git une las dos ramas sin conflicto (`git merge-tree`, 2027-01-01), pero nadie corrió las pruebas de la unión. `ProjectDetailCard.astro` y `PageLayout.astro` los tocará `fix/small-screen-notes`.
 - Las dos copias están en `../Site-worktrees/`, con `npm ci` hecho; cada una tiene su nota en `docs/handoff/`.
 - Lo de "Before touching" de `docs/handoff/main.md` sigue vigente; `main` local lleva 3 commits sin subir.
