@@ -63,7 +63,7 @@ Signed: 2027-01-01
 <!-- bstack:verdicts -->
 | Fecha | Fase | Cliente | Veredicto | Commit |
 |-------|------|---------|-----------|--------|
-| 2027-01-01 | P7 | sitio publicado, bettogamer.github.io (dispositivo no dicho) | pass | 7496311 |
+| 2027-01-01 | P7 | sitio publicado, bettogamer.github.io (dispositivo no dicho) | pass | c52761a |
 
 ## P7 - Portada y navegación del trabajo
 

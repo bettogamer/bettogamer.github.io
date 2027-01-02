@@ -15,7 +15,7 @@ Next session: open-pr
 - Los textos de Barebone y Briefly siguen saliendo de leer sus planes: nadie abrió las dos en marcha.
 
 ## Before touching
-- `main` local lleva 2 commits de documentación sin subir (00fa857 y 9072a3c): entran en el pull request de esta rama.
+- `main` local lleva 2 commits de documentación sin subir (1fa6885 y b8e31df): entran en el pull request de esta rama.
 - `docs/learned/feat-p8-project-status.md` espera a pasar a las recetas cuando esto se fusione; `build-sitio` todavía cita `ProjectCard.astro`, que ya no existe.
 - En el plan P8 sigue como `planned`: su estado se cambia con `phase.js`, no a mano.
 - Las trampas del entorno (Node 24 con nvm, el hook `no-push`, cada push a `main` publica) están en `docs/handoff/main.md`.
