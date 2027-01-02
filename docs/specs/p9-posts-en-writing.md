@@ -77,3 +77,4 @@ muestra que no se publican, y el sitio público sigue como está hasta el primer
 | D29 | Quién escribe "No articles yet." | Solo el programa de la página, y solo al elegir "Articles": un tipo sin publicaciones que no sea ese no puede darse hasta P13 | agent | C3, C9 |
 | D30 | Con qué construcción corre la prueba de navegador | Con la de muestra, entera: sus textos fijos ("Writing 2") no cambian al añadir un post. El sitio sin posts lo miran la prueba de C10, en su HTML, y el recorrido de C8 | agent | C8, C10 |
 | D31 | Qué números deja pasar la prueba que busca teléfonos en las páginas | 16 cifras seguidas o más: la dirección de un post de LinkedIn lleva 19 y un teléfono, 15 como mucho. Un post con un correo o con 7 a 15 cifras en su texto sigue deteniendo la publicación, a propósito | agent | C10 |
+| D32 | Cómo se escribe la descripción de `/writing` | La frase común, una vez; solo su final depende de que haya publicaciones | agent | C9 |
