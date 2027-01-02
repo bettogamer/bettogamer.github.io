@@ -16,6 +16,8 @@
 - `npm run check` never builds the sample: an integration test about the sample posts builds its own copy with `withSiteCopy` and `SAMPLE_POSTS=1`, and reads `dist-sample/` there (`writing.test.ts`).
 - The literals of `sharing.spec.ts` are those of the sample build: its description of `/writing` is the one with posts. The one without posts is only in `writing.test.ts`.
 - A Playwright script in the temporary folder does not find the package: link `node_modules` into that folder first.
+- `home.spec.ts` does not pin the whole `main`: its snapshot only requires what it lists, in order, so a block added to the page gives no failure.
+- `writing.spec.ts` walks from "All writing" to `/writing`: the filter with the mouse and the keyboard, the links of the cards and the reload. Its literals change with `tests/sample-posts/` and when P13 adds articles.
 
 ## proof-sitio
 
