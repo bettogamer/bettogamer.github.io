@@ -50,7 +50,7 @@ Signed: 2027-01-01
 <!-- bstack:phases -->
 | ID | Fase | Estado | Qué se ve |
 |----|------|--------|-----------|
-| P7 | Portada y navegación del trabajo | built | La portada es el índice del trabajo, con una tarjeta por sección y la fecha de actualización; la navegación lee Home · Projects 6 · Writing 0 · CV y `/writing` abre con su aviso |
+| P7 | Portada y navegación del trabajo | verified | La portada es el índice del trabajo, con una tarjeta por sección y la fecha de actualización; la navegación lee Home · Projects 6 · Writing 0 · CV y `/writing` abre con su aviso |
 | P8 | Estado de los proyectos | planned | Cada proyecto dice si está en curso o finalizado; `/projects` filtra por estado y por tipo, y la portada muestra lo que está en curso |
 | P9 | Posts en Writing | planned | `/writing` lista los posts en fichas con enlace al original, el contador de la navegación sube y la portada muestra el último |
 | P10 | Página de bstack | planned | `/bstack` explica qué es, lista sus skills y enseña cómo instalarlo |
@@ -63,6 +63,7 @@ Signed: 2027-01-01
 <!-- bstack:verdicts -->
 | Fecha | Fase | Cliente | Veredicto | Commit |
 |-------|------|---------|-----------|--------|
+| 2027-01-01 | P7 | sitio publicado, bettogamer.github.io (dispositivo no dicho) | pass | 7496311 |
 
 ## P7 - Portada y navegación del trabajo
 
