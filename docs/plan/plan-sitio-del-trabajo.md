@@ -26,7 +26,7 @@ una clínica y dos diagramas del método; no tiene currículum ni página "sobre
 | D17 | Cómo se ordenan las publicaciones | owner | Una sola sección Writing con filtro por tipo (post, artículo), 2027-01-01 |
 | D18 | Cómo vive una publicación en el sitio | owner | El post corto, en una ficha con su texto, fecha y enlace al original; el artículo largo, entero en su propia página, 2027-01-01 |
 | D19 | Idioma de las publicaciones | owner | Inglés, 2027-01-01 |
-| D20 | Cómo se ve lo que hace y lo que hará | owner | Un estado por proyecto (publicado, en curso, siguiente), filtro en `/projects` y un bloque en la portada, 2027-01-01 |
+| D20 | Cómo se ve lo que hace y lo que hará | owner | Un estado por proyecto (en curso o finalizado), filtro en `/projects` y un bloque en la portada, 2027-01-01. Decía publicado, en curso y siguiente: se corrigió al definir P8, y "siguiente" se agrega cuando un proyecto lo lleve |
 | D21 | Dónde vive lo que genera los posts | owner | En un proyecto nuevo y privado; este sitio solo recibe lo ya publicado, 2027-01-01 |
 | D22 | Cuándo llega el español | owner | Después de la reestructura, 2027-01-01 |
 | D23 | Qué más se toma de poteto.fyi | owner | La fecha de "actualizado al", el método en un diagrama y el vocabulario, 2027-01-01 |
@@ -51,7 +51,7 @@ Signed: 2027-01-01
 | ID | Fase | Estado | Qué se ve |
 |----|------|--------|-----------|
 | P7 | Portada y navegación del trabajo | built | La portada es el índice del trabajo, con una tarjeta por sección y la fecha de actualización; la navegación lee Home · Projects 6 · Writing 0 · CV y `/writing` abre con su aviso |
-| P8 | Estado de los proyectos | planned | Cada proyecto dice si está publicado, en curso o es el siguiente; `/projects` filtra por estado y la portada muestra lo que está en curso |
+| P8 | Estado de los proyectos | planned | Cada proyecto dice si está en curso o finalizado; `/projects` filtra por estado y por tipo, y la portada muestra lo que está en curso |
 | P9 | Posts en Writing | planned | `/writing` lista los posts en fichas con enlace al original, el contador de la navegación sube y la portada muestra el último |
 | P10 | Página de bstack | planned | `/bstack` explica qué es, lista sus skills y enseña cómo instalarlo |
 | P11 | El método en un diagrama | planned | En la portada, un diagrama de cómo va un cambio de la spec a la entrega; al elegir un paso se lee qué pasa en él |
@@ -82,14 +82,14 @@ Signed: 2027-01-01
 
 ## P8 - Estado de los proyectos
 
-- Qué se ve: cada tarjeta de `/projects` dice si el proyecto está publicado, en curso o es el
-  siguiente; un filtro por estado deja a la vista solo los de ese estado; la portada muestra un
-  bloque con los que están en curso.
-- Dentro: el estado en los datos de los proyectos, su etiqueta en la tarjeta, el filtro, el bloque
-  de la portada.
+- Qué se ve: cada tarjeta de `/projects` dice si el proyecto está en curso o finalizado; un filtro
+  por estado, que se combina con el de tipo, deja a la vista solo los de ese estado; la portada
+  muestra los que están en curso en lugar de los destacados.
+- Dentro: la lista de proyectos que eligió el dueño, con Barebone y Briefly y sin craft ni Pronóstico
+  Mundial 2026; el estado en los datos de los proyectos, su etiqueta en la tarjeta, el filtro, el
+  bloque de la portada.
 - Fuera: una página por proyecto, una página `/now`, fechas o historial de cada proyecto.
-- Incierto: qué proyectos están en curso o son los siguientes, y si entra alguno que aún no está
-  en el sitio (lo dice el dueño en la spec); cómo conviven el filtro por tipo y el de estado.
+- Incierto: nada; lo resolvió la spec, `docs/specs/p8-estado-de-los-proyectos.md`.
 
 ## P9 - Posts en Writing
 
