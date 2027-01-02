@@ -1,19 +1,10 @@
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
-import {
-  copyFileSync,
-  cpSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { withSiteCopy } from './site-copy.ts';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -95,17 +86,7 @@ function readEditedSite<Result>(
   edit: (data: string) => string,
   read: (dist: string) => Result,
 ): Result {
-  // A copy of the site outside the repository, which shares everything but the sources.
-  const copy = mkdtempSync(join(tmpdir(), 'site-counters-'));
-  try {
-    for (const entry of readdirSync(repository, { withFileTypes: true })) {
-      const from = join(repository, entry.name);
-      const to = join(copy, entry.name);
-      if (['dist', 'dist-sample', '.astro'].includes(entry.name)) continue;
-      if (entry.name === 'src') cpSync(from, to, { recursive: true });
-      else if (entry.isDirectory()) symlinkSync(from, to, 'junction');
-      else copyFileSync(from, to);
-    }
+  return withSiteCopy((copy) => {
     const data = join(copy, 'src/data/projects.ts');
     const before = readFileSync(data, 'utf8');
     const after = edit(before);
@@ -113,9 +94,7 @@ function readEditedSite<Result>(
     writeFileSync(data, after);
     execSync('npm run build', { cwd: copy, stdio: 'pipe' });
     return read(join(copy, 'dist'));
-  } finally {
-    rmSync(copy, { recursive: true, force: true });
-  }
+  });
 }
 
 test('P7 C7: a project added to the data changes every counter, and no other text is edited', () => {

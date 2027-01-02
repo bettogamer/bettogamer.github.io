@@ -12,6 +12,14 @@ export type Post = CollectionEntry<'posts'>['data'] & {
   text: string;
 };
 
+/** The text of a post file. It throws, which stops the build, when there is none: the schema only sees the fields. */
+function readText({ body = '', filePath }: CollectionEntry<'posts'>): string {
+  if (body.trim() === '') {
+    throw new Error(`The post ${filePath} has no text under its fields.`);
+  }
+  return body;
+}
+
 const postEntries = await getCollection('posts');
 
 /** Every post, in the order of the writing page: the latest first, and those of one day by the name of their file. */
@@ -20,4 +28,4 @@ export const publications: Post[] = postEntries
     (a, b) =>
       b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id),
   )
-  .map(({ data, body = '' }) => ({ type: 'post', ...data, text: body }));
+  .map((entry) => ({ type: 'post', ...entry.data, text: readText(entry) }));
