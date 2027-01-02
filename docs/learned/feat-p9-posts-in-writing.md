@@ -9,6 +9,7 @@
 - A failed build writes its error with the path of the file under "Location:".
 - Each section of a page carries `py-14 sm:py-16` (`cv.astro`, and "Latest post" in `index.astro`).
 - Tests that pin the site with no posts as literals, and that the first real post would break: `tests/integration/counters.test.ts` ("0 publications", seen by `npm run check`), `home.spec.ts` (text of the Writing card) and `section-cards.spec.ts` (notice of `/writing`). C10 asks that adding a post needs nothing else touched.
+- `src/components/PublicationFilter.astro` hides the `<li>` of `/writing` by their `data-publication-type`: a card without it (an article, in P13) is ignored by the filter.
 
 ## proof-sitio
 
