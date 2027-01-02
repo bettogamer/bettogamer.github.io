@@ -8,7 +8,10 @@
 - The temporary copy of the site that a test builds is now `withSiteCopy` in `tests/integration/site-copy.ts`, and no longer part of `counters.test.ts`. Only `src/` can be written in the copy: the other folders are links to the real ones. A build there takes about 1 s.
 - A failed build writes its error with the path of the file under "Location:".
 - Each section of a page carries `py-14 sm:py-16` (`cv.astro`, and "Latest post" in `index.astro`).
-- Tests that pin the site with no posts as literals, and that the first real post would break: `tests/integration/counters.test.ts` ("0 publications", seen by `npm run check`), `home.spec.ts` (text of the Writing card) and `section-cards.spec.ts` (notice of `/writing`). C10 asks that adding a post needs nothing else touched.
+- Adding a post touches no test: `counters.test.ts` counts the files of `src/content/posts/`, and the browser tests run on the sample build (`SAMPLE_POSTS` in `playwright.config.ts`, which builds `dist-sample/`, not `dist/`), so their literals say "Writing 2". The site with no posts is read by `added-post.test.ts`.
+- A post whose text carries an email, or 7 to 15 digits together or split by separators, fails the `C5` tests of `pages.test.ts`: it is the privacy guard, not a defect.
+- A test that runs `node --test` inside another removes `NODE_TEST_CONTEXT` from the environment, or the inner run reports nothing.
+- In a copy made by `withSiteCopy`, `.git` leads to the real repository: remove it and run `git init` before any commit there.
 - `src/components/PublicationFilter.astro` hides the `<li>` of `/writing` by their `data-publication-type`: a card without it (an article, in P13) is ignored by the filter.
 
 ## proof-sitio
