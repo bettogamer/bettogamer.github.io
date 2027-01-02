@@ -55,3 +55,5 @@ que trabaja a diario. Con este cambio la lista es la que él eligió, cada tarje
 | D13 | Qué cuentan los botones al combinar | Siempre el total de su estado o su tipo, como hoy; lo que queda a la vista lo dice la línea "Showing" | agent | C3 |
 | D14 | Cuándo cambia un estado | A mano en los datos, cuando el dueño lo diga; nada lo calcula. El de SimonCloud no cambia solo al acabar la maestría | agent | C10 |
 | D15 | Si hace falta un prototipo | No: el dueño eligió la disposición de los filtros y de la portada sobre esquemas dibujados, y las piezas ya existen en el sitio | agent | internal |
+| D16 | De dónde salen los estados y sus etiquetas en el código | De una sola estructura, `projectStatuses`, junto a `projectTypes`, y no de textos en la tarjeta (`domain-in-one-place`) | agent | C1 |
+| D17 | Qué muestra la portada hasta construir C6 | Los proyectos con enlace, derivados de la lista única y no de otra hecha a mano (`easy-to-trace`); C6 lo reemplaza | agent | internal |
