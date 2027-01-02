@@ -50,7 +50,7 @@ Signed: 2027-01-01
 <!-- bstack:phases -->
 | ID | Fase | Estado | Qué se ve |
 |----|------|--------|-----------|
-| P7 | Portada y navegación del trabajo | planned | La portada es el índice del trabajo, con una tarjeta por sección y la fecha de actualización; la navegación lee Home · Projects 6 · Writing 0 · CV y `/writing` abre con su aviso |
+| P7 | Portada y navegación del trabajo | built | La portada es el índice del trabajo, con una tarjeta por sección y la fecha de actualización; la navegación lee Home · Projects 6 · Writing 0 · CV y `/writing` abre con su aviso |
 | P8 | Estado de los proyectos | planned | Cada proyecto dice si está publicado, en curso o es el siguiente; `/projects` filtra por estado y la portada muestra lo que está en curso |
 | P9 | Posts en Writing | planned | `/writing` lista los posts en fichas con enlace al original, el contador de la navegación sube y la portada muestra el último |
 | P10 | Página de bstack | planned | `/bstack` explica qué es, lista sus skills y enseña cómo instalarlo |
