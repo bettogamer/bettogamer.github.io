@@ -1,6 +1,7 @@
 # Cada proyecto dice si está en curso o terminado, y la portada enseña lo que está en curso
 
 Spec: approved 2027-01-01 21:01 · criteria 3b8b92c2718e
+Landed: 2027-01-02 · https://github.com/bettogamer/bettogamer.github.io/pull/9
 Phase: P8
 
 Hoy `/projects` muestra seis tarjetas que se leen todas igual: no se sabe en qué trabaja Betto ahora
