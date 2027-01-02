@@ -20,8 +20,8 @@ test('P2 C1, C2, C3, C6, P3 C5, P5 C6: a visitor goes to the projects page and b
   }
   await expect(navigation.getByRole('link')).toHaveText(
     isPhone
-      ? ['Home', 'Projects 6', 'Writing 0', 'CV', /^LinkedIn/]
-      : ['Home', 'Projects 6', 'Writing 0', 'CV'],
+      ? ['Home', 'Projects 6', 'Writing 2', 'CV', /^LinkedIn/]
+      : ['Home', 'Projects 6', 'Writing 2', 'CV'],
   );
   await expect(navigation.getByRole('link', { name: 'Home' })).toHaveAttribute(
     'aria-current',
@@ -105,18 +105,18 @@ test('P2 C2: with the phone menu open, the keyboard never leaves the focus behin
     .getByRole('contentinfo')
     .getByRole('link', { name: 'GitHub' });
   await lastLink.focus();
-  const projectLink = page
+  const contentLink = page
     .getByRole('main')
-    .getByRole('link', { name: 'bstack on GitHub' });
+    .getByRole('link', { name: 'https://example.com/sample-post' });
   const isFocused = () =>
-    projectLink.evaluate((element) => element === document.activeElement);
+    contentLink.evaluate((element) => element === document.activeElement);
   for (let i = 0; i < 7 && !(await isFocused()); i++) {
     await page.keyboard.press('Shift+Tab');
   }
-  await expect(projectLink).toBeFocused();
+  await expect(contentLink).toBeFocused();
 
   const headerBox = (await header.boundingBox())!;
-  const linkBox = (await projectLink.boundingBox())!;
+  const linkBox = (await contentLink.boundingBox())!;
   expect(linkBox.y, 'top of the focused link').toBeGreaterThanOrEqual(
     headerBox.y + headerBox.height,
   );

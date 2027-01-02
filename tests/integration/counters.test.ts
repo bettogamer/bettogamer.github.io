@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { withSiteCopy } from './site-copy.ts';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
+
+// One file per post: counted here, so that adding one does not mean updating a test.
+const postCount = globSync('src/content/posts/*.md', {
+  cwd: repository,
+}).length;
 
 /** The text of every link to `href`, as a screen reader says it: without its arrow. */
 function linkTexts(html: string, href: string): string[] {
@@ -74,10 +79,10 @@ function expectedCounters(projects: number, publications: number) {
   };
 }
 
-test('P7 C7: the header, the phone menu and the cards of the home page count the 6 projects and the 0 publications that are listed', () => {
+test('P7 C7: the header, the phone menu and the cards of the home page count the 6 projects and the publications that are listed', () => {
   assert.deepEqual(
     readCounters(join(repository, 'dist')),
-    expectedCounters(6, 0),
+    expectedCounters(6, postCount),
   );
 });
 
@@ -114,7 +119,7 @@ test('P7 C7: a project added to the data changes every counter, and no other tex
       ),
     readCounters,
   );
-  assert.deepEqual(counters, expectedCounters(7, 0));
+  assert.deepEqual(counters, expectedCounters(7, postCount));
 });
 
 /** What the status of the projects decides: the filter of `/projects` and the cards of the home page. */

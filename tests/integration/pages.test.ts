@@ -12,8 +12,9 @@ const pages = globSync('**/*.html', { cwd: dist }).map((name) => ({
 
 // Seven digits or more, together or split by the usual separators, or a tel: link.
 // A range of years, such as 2010 – 2026, is not a phone number, nor is a full date, such as 2026-12-25.
+// Nor are 16 digits together, one more than the longest phone: the address of a LinkedIn post carries 19.
 const phoneNumber =
-  /(?<!\w)(?!(?:19|20)\d\d\s*[-–]\s*(?:19|20)\d\d(?!\w))(?!(?:19|20)\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?!\w))\d(?:[\s().\-–/]*\d){6,}(?!\w)|\btel:/i;
+  /(?<!\w)(?!(?:19|20)\d\d\s*[-–]\s*(?:19|20)\d\d(?!\w))(?!(?:19|20)\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?!\w))(?!\d{16})\d(?:[\s().\-–/]*\d){6,}(?!\w)|\btel:/i;
 const emailAddress = /[\w.+-]+(?:@|%40|&#64;|&#x40;)[\w-]+(?:\.[\w-]+)+/gi;
 
 test('C5: no generated page contains a phone number', () => {

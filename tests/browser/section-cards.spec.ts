@@ -16,8 +16,8 @@ test('P7 C5, C6, C7, C9: a visitor enters Projects with the mouse and Writing wi
       await header.getByRole('button', { name: 'Open menu' }).click();
     await expect(navigation.getByRole('link')).toHaveText(
       isPhone
-        ? ['Home', 'Projects 6', 'Writing 0', 'CV', /^LinkedIn/]
-        : ['Home', 'Projects 6', 'Writing 0', 'CV'],
+        ? ['Home', 'Projects 6', 'Writing 2', 'CV', /^LinkedIn/]
+        : ['Home', 'Projects 6', 'Writing 2', 'CV'],
     );
     await expect(
       navigation.locator('[aria-current="page"]:visible'),
@@ -37,15 +37,15 @@ test('P7 C5, C6, C7, C9: a visitor enters Projects with the mouse and Writing wi
   await main.getByRole('heading', { level: 1 }).click();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
-  const writingCard = main.getByRole('link', { name: /^Writing 0/ });
+  const writingCard = main.getByRole('link', { name: /^Writing 2/ });
   await expect(writingCard).toBeFocused();
   await expect(writingCard).toHaveCSS('outline-style', 'solid');
   await expect(writingCard).toHaveCSS('outline-width', '2px');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/writing\/?$/);
-  await expectOpenPage('Writing', 'Writing 0');
-  await expect(main.getByRole('paragraph')).toHaveText([
-    'Short posts and longer articles, in one place.',
-    'Nothing published yet. The first post will appear here.',
-  ]);
+  await expectOpenPage('Writing', 'Writing 2');
+  await expect(
+    main.getByText('Short posts and longer articles, in one place.'),
+  ).toBeVisible();
+  await expect(main.getByRole('listitem')).toHaveCount(2);
 });

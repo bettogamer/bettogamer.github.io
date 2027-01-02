@@ -20,11 +20,11 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
             - paragraph: "6"
             - paragraph: Developer tools, libraries and web apps
         - listitem:
-          - link /^Writing 0 /:
+          - link /^Writing 2 /:
             - /url: /writing
             - paragraph: Writing
-            - paragraph: "0"
-            - paragraph: Posts and articles. Nothing published yet
+            - paragraph: "2"
+            - paragraph: Short posts and longer articles
       - heading "In progress" [level=2]
       - link "All projects":
         - /url: /projects
@@ -62,7 +62,7 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
   await page.getByRole('heading', { level: 1 }).click();
   for (const name of [
     /^Projects 6/,
-    /^Writing 0/,
+    /^Writing 2/,
     /^All projects/,
     /^bstack on GitHub/,
   ]) {

@@ -24,8 +24,9 @@ export function withSiteCopy<Result>(use: (copy: string) => Result): Result {
       const to = join(copy, entry.name);
       if (['dist', 'dist-sample', '.astro'].includes(entry.name)) continue;
       if (entry.name === 'src') cpSync(from, to, { recursive: true });
-      else if (entry.isDirectory()) symlinkSync(from, to, 'junction');
-      else copyFileSync(from, to);
+      else if (entry.isFile()) copyFileSync(from, to);
+      // A folder, or the link to one that stands for it in a copy of a copy.
+      else symlinkSync(from, to, 'junction');
     }
     return use(copy);
   } finally {
