@@ -36,14 +36,16 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
   an unused rule to the published CSS. `node scripts/draw-share-images.ts` draws every image to
   share: a new page adds its entry to `shareImages`, runs it on a Mac (it needs Georgia and Chrome) and
   looks at the PNG, at full size and as a phone shows it: an `<img>` 390 px wide in a Playwright page, with
-  `deviceScaleFactor` 1 and 3. The line with the city and the availability is written there and in `index.astro`: a change
-  to it edits both and draws again.
+  `deviceScaleFactor` 1 and 3. The line with the city and the availability is written only there: a change
+  to it draws every image again.
   `node scripts/draw-icons.ts` makes `public/favicon.ico` and `public/apple-touch-icon.png` from
   `public/favicon.svg`: edit only the SVG and run it again (it needs Chrome, not Georgia). Prettier has no
   parser for `.svg`: `format:check` skips it, and naming one gives an error.
 - `src/content/` or `src/data/`: the texts a visitor reads that more than one place uses:
-  `owner.ts` (name, headline and summary) and `links.ts`; `resume.ts` holds the rest of the CV.
-  A text that one page alone uses (the label and the buttons of the home page) is written
+  `owner.ts` (name, headline, tagline and summary) and `links.ts`; `resume.ts` holds the rest of the CV.
+  `navigation.ts` holds the navigation and the sections with their counters, which come from `projects.ts` and
+  `publications.ts`; the header, the phone menu, the section cards and the "Site" column of the footer read it.
+  A text that one page alone uses (the paragraph of the home page) is written
   in that page. A list the page loops over goes in `src/data/` even when one page uses it.
 - `astro.config.mjs`: `site: 'https://bettogamer.github.io'` and no `base`. `i18n` lists only the
   languages that exist, English at the root with no prefix.
@@ -114,8 +116,8 @@ On macOS every shell starts with `. ~/.nvm/nvm.sh && nvm use 24`: with the defau
 A criterion proven by a walk that the earlier slices of the build already made true (the order of the
 page, nothing cut) gets no commit: walk it, change nothing, and say so in the report with what was seen.
 `build.js covered` asks for a test command and does not apply to it.
-To compare with the phase before: `git archive main` into the temporary folder, link `node_modules` there,
-build it, serve both `dist/` folders (`python3 -m http.server`, each on a port of its own, stopped at the
+To compare with the phase before: a full `git clone` (or `git worktree`) of `main` in the temporary folder, link
+`node_modules` there, build it (from P7 on, a `git archive` or a shallow copy does not build: see "Gotchas"), serve both `dist/` folders (`python3 -m http.server`, each on a port of its own, stopped at the
 end) and compare `getComputedStyle` of the same elements, leaving out the `--*` variables, which Tailwind
 adds as new utilities are used.
 
@@ -150,6 +152,12 @@ the first paint: take a capture first.
   and other configuration that an outside service reads), `tests/browser/`. File `<name>.test.ts`;
   browser `<name>.spec.ts`.
 - An integration test reads the generated HTML as text, with regular expressions: no HTML parser is installed.
+- `tests/integration/counters.test.ts` builds a temporary copy of the site that links every folder but `src/`,
+  `.git` included: what the build reads has to work there too. It counts every `<li>` in the `main` of `/writing`
+  as a publication, and reads the text of the section cards without their `aria-hidden` spans: another list
+  there, or more text between the name and the number, breaks it.
+- `tests/integration/footer.test.ts` pins the email of the footer and where it may break. `pages.test.ts` needs
+  that email on at least one page; it comes from `contactLinks` of `links.ts`.
 - The IDs of the criteria repeat in every phase: a test name starts with its phase (`P5 C8: ...`).
 - A contract test reads the YAML with a parser (`yaml`, a development dependency), not with regular
   expressions, and asserts the rule (which event, which branch, which job waits for which), not
@@ -170,7 +178,7 @@ the first paint: take a capture first.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
 - Every link and button works with the keyboard and shows its focus.
 - A text link turns `hover:text-accent` under the mouse, as in `SiteFooter.astro`; no text is orange at rest.
-- The code is in English; what a visitor reads is in English too until P7.
+- The code is in English; what a visitor reads is in English too until P15.
 
 ## The published PDF
 
@@ -201,6 +209,7 @@ are `npm run check`, the same as here. What Astro's guide for GitHub Pages used 
 (`https://docs.astro.build/en/guides/deploy/github/`) before changing it. `withastro/action` installs
 and builds by itself: its `build-cmd` is `npm run check`, so what is published is the build that
 passed. The repository needs Settings > Pages > Source on "GitHub Actions", once, by the owner.
+The checkout needs `fetch-depth: 0`: the build reads the date of the last update from the whole history.
 
 ## The browser test
 
@@ -211,13 +220,17 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
-`home.spec.ts` also pins the whole content of `main`: a slice that changes `main` updates its snapshot.
-`navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, and the whole footer: a phase that adds navigation or footer
-links updates it.
-`cv.spec.ts` also pins where "Projects" of the header goes, and `home.spec.ts` the whole home page and its Tab order.
+`home.spec.ts` also pins the whole content of `main` (the pill, the two section cards, the projects) and its Tab
+order: a slice that changes `main` updates its snapshot.
+`navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, the whole footer, and
+the footer at 768 px, its narrowest window with three columns, with the text at 200 %. A phase that adds or
+reorders navigation links updates its footer snapshot and its Shift+Tab count, and the exact link names of
+`cv.spec.ts`, which also pins where "Projects" of the header goes.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
-(`full-home.spec.ts`: the buttons of the home page down to their sections, a project card out to its
-address, and the contact cards with the text at 200 %; `cv.spec.ts`: from the home page to `/cv`, one section, the header there and back, the
+(`full-home.spec.ts`: a project card out to its address, and the section cards at 320 px with the text at 200 %;
+`section-cards.spec.ts`: from the home page to `/projects` and `/writing` by their cards, with the counters, the
+navigation list and the notice of `/writing` as literals, which a phase that adds a project, a publication or a
+navigation entry updates; `cv.spec.ts`: from the header to `/cv`, one section, the header there and back, the
 download of the PDF, and the width of the page with the text at 200 %; `projects.spec.ts`: from the home page to
 `/projects`, the filter with the mouse and the keyboard, and the reload; its counts and card names are literals, so a phase that
 adds a project updates it).
@@ -231,7 +244,10 @@ the network, and none proves that an outside address responds.
 before opening the menu passes `includeHidden: true`.
 `getByRole` with a string as the name matches any name that contains it ("GitHub" also finds a card whose
 text says "GitHub Action"): give the name of a card as a pattern anchored at its start, `/^GitHub/`.
-A browser test closes the build, so `build.js red` and `green` do not apply to it.
+A browser test closes the build, so `build.js red` and `green` do not apply to it. They do take a criterion
+marked `walk` when a finding of the walk gets a test.
+To see a browser test fail without touching the product: a `git clone` in the temporary folder, `node_modules`
+linked and its own `SITE_PORT`.
 
 ## Never
 
@@ -242,6 +258,14 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
 
 ## Gotchas
 
+- The build reads the full git history (`src/data/last-update.ts`): in a shallow copy, or a folder without
+  history, it stops and says why.
+- `html { font-size: 200% }` leaves the breakpoints where they are; the font size of the browser moves them too
+  (the menu button shows at 1440 px).
+- On macOS the shell is zsh: quote an address of `gh api` that carries `?ref=`.
+- An arrow inside a `font-mono` line comes out smaller than the others: give it `font-sans` (`SectionCard.astro`).
+- A `<wbr>`, or any element, inside an `inline-flex` link becomes a flex item of its own: wrap the text in one
+  `<span>` (`SiteFooter.astro`).
 - Comparing `scrollHeight` with `clientHeight` reports the h1 as cut from 640 px up: a false alarm, its
   glyphs are taller than the line. Look at the capture.
 - On macOS: Node 24 comes from nvm and is not the default there, so each shell starts with
@@ -250,7 +274,7 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
   port: stop it with `npm run preview -- stop`. `npm run preview -- --ignore-lock` stays in the foreground.
 - Astro drops the line break between a text and the `<span>` after it, so an "↗" sticks to its word: put
   both in `flex items-center gap-1`, as `ProjectCard.astro` does. Where the two must sit on one baseline,
-  write the space, `{value}{' '}`, as `StatCard.astro` does.
+  write the space, `{value}{' '}`, as `SiteHeader.astro` does.
 - `astro build` writes `/cv/index.html`, so `Astro.url.pathname` may be `/cv/` there and `/cv` in `dev`, and
   GitHub Pages sends `/cv` to `/cv/`. What compares the current address is looked at in the built page.
   `SiteHeader.astro` already drops that slash: a new page only needs its line in `navigationLinks`, written
@@ -271,6 +295,5 @@ A browser test closes the build, so `build.js red` and `green` do not apply to i
 - `npm audit` names 5 vulnerabilities in the chain of `svgo`, which Astro brings. Known since
   2026-12-24, and its only fix downgrades Astro to 5: not applied.
 - `tests/integration/pages.test.ts` already looks for phones and other emails in every generated page:
-  a later phase does not write another. It takes a full date in digits (`2026-12-24`) for a phone, also in a
-  `datetime` attribute: the phase that shows dates adjusts the pattern. Its C8 test reads every PDF of
+  a later phase does not write another. Its phone pattern skips full dates written `YYYY-MM-DD`. Its C8 test reads every PDF of
   `dist/` with `pdfjs-dist` and the same pattern. The pattern misses a number whose separators are written `&nbsp;`.

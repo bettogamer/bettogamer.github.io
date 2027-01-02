@@ -55,7 +55,8 @@ await page.goto('http://localhost:43210/');
   (`scrollWidth` equal to `clientWidth`); no error in the console, on the first load
   either; the list of requests.
 - Text at 200 %, at 320 and 390 px: a persistent profile of Chrome with the preference
-  `webkit.webprefs.default_font_size: 32`.
+  `webkit.webprefs.default_font_size: 32`. It moves the breakpoints too: the menu button shows up to 1440 px. A
+  criterion about the header links from 1024 px is also walked with `html { font-size: 200% }`, which does not.
 - Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:
   `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
 - The tab icon: Playwright captures the page, not the tab strip. Open a visible Chrome (`headless: false`)
@@ -71,6 +72,8 @@ await page.goto('http://localhost:43210/');
   address asked for, and say in the report that their pages were not seen). A `mailto:` opens a program of the machine: do not open it: with
   `page.addInitScript`, a click listener that keeps the `href` and calls `preventDefault` gives the
   address, and say in the report that no mail program was seen opening.
+- The "Updated" date, when the last commit of `src/` or `public/` is from the day of the build, proves nothing by
+  itself: build a full clone with that commit backdated and a later commit that touches only `docs/`.
 - Texts about the owner are compared with the CV, word for word:
   `gh api repos/bettogamer/CV/contents/cv/CV.md -H "Accept: application/vnd.github.raw"`. That file has a
   phone number: never write it in the report or in the evidence.
@@ -84,7 +87,9 @@ await page.goto('http://localhost:43210/');
 ## Evidence
 
 In the folder `proof.js start` gives. For each criterion and viewport: a screenshot of the whole page
-after the action (`fullPage: true`), named `<criterion>-<viewport>.png`; and, for what an image does not
+after the action (`fullPage: true`), named `<criterion>-<viewport>.png` (a criterion that
+does not depend on the window, as the share images and the map, is named by what it shows:
+`C10-share-home.png`, `C10-meta.txt`); and, for what an image does not
 show (addresses, computed colours, fonts, requests, HTTP codes), a text file with the values read. The
 pages are short: the images can be opened as they are, except `/cv` with the text at 200 %. A capture
 taller than 16384 px repeats the top of the page from there on: take it in pieces, one window high.
@@ -111,7 +116,8 @@ the window, without `fullPage`: one of the whole page does not show where the wi
 - After a click on a link that leaves the site, wait with `page.waitForURL` before reading the address:
   on the first response it is still `localhost`.
 - What a criterion says "stays as in" an earlier phase is compared with the published site
-  (`https://bettogamer.github.io`), which holds that phase until the merge. Compare computed values
+  (`https://bettogamer.github.io`), which holds that phase until the merge. Ask it with the trailing slash (`/cv/`):
+  without it, it answers 301. Compare computed values
   (text, size, colour, font), not captures of one element: the grid and the lines beside it get into the
   crop. Compare them property by property, by name: joined into one string, every state reads as different.
   After the merge the published site is the change itself: build the commit before it instead, as

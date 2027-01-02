@@ -20,7 +20,8 @@ in English.
    `docs: handoff of ...` that bstack writes are in English.
 2. `.claude/skills/spec-sitio/SKILL.md`, section "Every change": sizes, keyboard, no web fonts, no dark
    mode, no animations, nothing private in the repository.
-3. `docs/plan/plan-sitio-personal.md`, sections "Referencia" (colours, measures) and "Decisiones".
+3. `docs/plan/plan-sitio-del-trabajo.md`, the plan in force: its "Decisiones" come before those of
+   `docs/plan/plan-sitio-personal.md`, which keeps "Referencia" (colours, measures).
 4. `docs/adr/`: why the site is built this way.
 5. The decisions table of the spec under review: each row is an agreed choice, not a finding.
    A rule that the change under review adds to `build-sitio` agrees nothing by itself: without its row, report it.
@@ -28,7 +29,7 @@ in English.
 ## Already enforced
 
 `npm run check` (under a minute): types (`astro check`, strict), format (Prettier, with the Tailwind
-class order), build, and the tests of `tests/integration` and `tests/contract`. There is no linter.
+class order), build, and the tests of `tests/unit`, `tests/integration` and `tests/contract`. There is no linter.
 `npm run check:full` adds the browser test.
 
 `tests/integration/pages.test.ts` fails when a generated page has a phone number or an email other than
@@ -55,7 +56,8 @@ sources, the docs or the history.
   bold title with a full stop: join the lines and strip the markdown before comparing. A short label or a shortened description that the decisions
   table of the spec agrees is not a finding.
 - **A visitor who cannot use it.** Links and buttons reachable with the keyboard and with a visible
-  focus; no sideways scroll at 390 px.
+  focus; no sideways scroll at 390 px. With the text at 200 %, look also between 768 and 1024 px, where the
+  footer has three columns: the criteria may name only 390, 1024 and 1440 px.
 - **Weight nobody asked for.** JavaScript sent to the browser, web fonts, or a hexadecimal colour
   outside `src/styles/global.css`. `public/favicon.svg` is the exception: a file on its own cannot read the tokens.
 
@@ -64,9 +66,11 @@ sources, the docs or the history.
 - `tests/unit`, `tests/integration`, `tests/contract`: `node --test <file>`; one case with
   `--test-name-pattern "<name>"` before the file. Integration reads `dist/`, so `npm run build` first.
 - `tests/browser`: `npx playwright test <file>`, seconds; it builds and starts its own server on
-  `SITE_PORT` (43210), which has to be free. Reviewers run at the same time: set another `SITE_PORT`.
+  `SITE_PORT` (43210), which has to be free. Reviewers run at the same time: each takes a different `SITE_PORT` and
+  checks that it is free.
 - Two builds at once write the same `dist/`. To run or break things without touching it, clone the
-  repository in the temporary folder and run `npm ci` there. For `pages.test.ts` a copy of `dist/` and of
+  repository in the temporary folder, with its full history (a shallow clone does not build from P7 on), and run
+  `npm ci` there; do not link `node_modules`: `counters.test.ts` writes in `.astro/vite-sync` of the real one. For `pages.test.ts` a copy of `dist/` and of
   the test, in the same relative places, is enough. It needs `pdfjs-dist`:
   that copy sits inside a clone with its `node_modules`.
 - `astro preview` answers `/cv` with 200 and does not redirect to `/cv/` as GitHub Pages does: a script that
