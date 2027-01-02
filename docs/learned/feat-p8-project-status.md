@@ -5,3 +5,6 @@
 - `ProjectCard.astro` no longer exists: the "↗" in `flex items-center gap-1` that "Gotchas" cites is in `ProjectDetailCard.astro`.
 - `full-home.spec.ts` follows the link of a project card, not the whole card.
 - The `P2 C2` test of `navigation.spec.ts` names the last link of the `main` of the home page: changing the cards there breaks it, and only the browser test shows it, not `npm run check`.
+- To walk with the text size of the browser itself, launch Chrome with `--blink-settings=defaultFontSize=32`.
+- `npx playwright test home.spec` also runs `full-home.spec.ts`: the name is a pattern. Give the full path.
+- A full-page capture taken after scrolling shows the fixed header in the middle of the page: it is the capture, not a defect.
