@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
-import { readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { withSiteCopy } from './site-copy.ts';
@@ -80,4 +80,51 @@ test('P9 C9: with no publications the description says that nothing is published
   const expected =
     'Writing by Carlos Gomez: short posts and longer articles, in one place. Nothing is published yet; the first one will appear here.';
   assert.deepEqual(descriptionsOf(buildWriting('none')), [expected, expected]);
+});
+
+test('P9 C2: an address in the text keeps its own parentheses and ends before the punctuation or the dash after it', () => {
+  const html = withSiteCopy((copy) => {
+    const posts = join(copy, 'src/content/posts');
+    rmSync(posts, { recursive: true, force: true });
+    mkdirSync(posts, { recursive: true });
+    writeFileSync(
+      join(posts, '2026-12-28-addresses.md'),
+      `---
+date: '2026-12-28'
+network: LinkedIn
+url: https://www.linkedin.com/posts/addresses
+---
+
+Its own: https://en.wikipedia.org/wiki/Astro_(framework) and https://en.wikipedia.org/wiki/Mercury_(planet).
+Around it (https://example.com/around), and both (https://en.wikipedia.org/wiki/Venus_(planet)).
+Inside https://example.com/a_(b)/c?d=e. Glued https://example.com/long—and https://example.com/short–and.
+`,
+    );
+    execSync('npm run build', {
+      cwd: copy,
+      stdio: 'pipe',
+      env: { ...process.env, SAMPLE_POSTS: '' },
+    });
+    return readFileSync(join(copy, 'dist/writing/index.html'), 'utf8');
+  });
+  const [, text = ''] =
+    html.match(/<p class="whitespace-pre-wrap">(.*?)<\/p>/s) ?? [];
+  const links = [...text.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs)];
+  const expected = [
+    'https://en.wikipedia.org/wiki/Astro_(framework)',
+    'https://en.wikipedia.org/wiki/Mercury_(planet)',
+    'https://example.com/around',
+    'https://en.wikipedia.org/wiki/Venus_(planet)',
+    'https://example.com/a_(b)/c?d=e',
+    'https://example.com/long',
+    'https://example.com/short',
+  ];
+  assert.deepEqual(
+    links.map(([, address]) => address),
+    expected,
+  );
+  assert.deepEqual(
+    links.map(([, , shown]) => oneLine(shown)),
+    expected,
+  );
 });

@@ -9,9 +9,14 @@ const { label } = publicationTypes[type];
 // Further blank lines stay in the paragraph after them, which keeps its white space.
 const paragraphs = text.split(/(?<=[^\n])\n\n/);
 
-/** The text in pieces, every second one an address, without the punctuation that follows it. */
+/**
+ * The text in pieces, every second one an address. An address ends before a dash and before the
+ * punctuation that follows it, but keeps a parenthesis that it opens and closes itself.
+ */
 const splitAddresses = (paragraph: string) =>
-  paragraph.split(/(https?:\/\/\S*[^\s.,;:!?()[\]{}'"»”’…])/);
+  paragraph.split(
+    /(https?:\/\/(?:[.,;:!?()[\]{}'"»”’…]*?(?:\([^\s()—–]*\)|[^\s—–.,;:!?()[\]{}'"»”’…]))+)/,
+  );
 ---
 
 <div class="rounded-2xl border border-line bg-surface p-4 wrap-break-word sm:p-5">
