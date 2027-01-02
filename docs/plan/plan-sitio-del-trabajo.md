@@ -52,7 +52,7 @@ Signed: 2027-01-01
 |----|------|--------|-----------|
 | P7 | Portada y navegación del trabajo | verified | La portada es el índice del trabajo, con una tarjeta por sección y la fecha de actualización; la navegación lee Home · Projects 6 · Writing 0 · CV y `/writing` abre con su aviso |
 | P8 | Estado de los proyectos | verified | Cada proyecto dice si está en curso o finalizado; `/projects` filtra por estado y por tipo, y la portada muestra lo que está en curso |
-| P9 | Posts en Writing | built | `/writing` lista los posts en fichas con enlace al original, el contador de la navegación sube y la portada muestra el último |
+| P9 | Posts en Writing | verified | `/writing` lista los posts en fichas con enlace al original, el contador de la navegación sube y la portada muestra el último |
 | P10 | Página de bstack | planned | `/bstack` explica qué es, lista sus skills y enseña cómo instalarlo |
 | P11 | El método en un diagrama | planned | En la portada, un diagrama de cómo va un cambio de la spec a la entrega; al elegir un paso se lee qué pasa en él |
 | P12 | Vocabulario del método | planned | `/glossary` lista los términos del método, cada uno con qué significa y cómo se usa |
@@ -65,6 +65,7 @@ Signed: 2027-01-01
 |-------|------|---------|-----------|--------|
 | 2027-01-01 | P7 | sitio publicado, bettogamer.github.io (dispositivo no dicho) | pass | c52761a |
 | 2027-01-01 | P8 | sitio publicado, bettogamer.github.io (dispositivo no dicho) | pass | 970ea6d |
+| 2027-01-02 | P9 | Chrome de este Mac: construcción de muestra en local y sitio público | pass | 73b0733 |
 
 ## P7 - Portada y navegación del trabajo
 
