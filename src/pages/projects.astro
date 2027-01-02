@@ -30,7 +30,10 @@ import PageLayout from '../layouts/PageLayout.astro';
       <ProjectFilter />
       <ul class="mt-4 grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
         {projects.map((project) => (
-          <li data-project-type={project.type}>
+          <li
+            data-project-status={project.status}
+            data-project-type={project.type}
+          >
             <ProjectDetailCard {...project} />
           </li>
         ))}

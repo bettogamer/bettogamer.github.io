@@ -9,7 +9,7 @@ export const projectTypes = {
 
 export type ProjectType = keyof typeof projectTypes;
 
-/** Every status of a project, with its label. The owner says when a project changes its status. */
+/** Every status of a project, in the order of the filter, with the label of its cards and of its button. The owner says when a project changes its status. */
 export const projectStatuses = {
   inProgress: { label: 'In progress' },
   finished: { label: 'Finished' },

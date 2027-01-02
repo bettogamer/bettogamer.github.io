@@ -1,27 +1,54 @@
 ---
-import { projects, projectTypes } from '../data/projects';
+import { projects, projectStatuses, projectTypes } from '../data/projects';
 
-const filters = [
-  { value: 'all', label: 'All', count: projects.length },
-  ...Object.entries(projectTypes).map(([type, { filterLabel }]) => ({
-    value: type,
-    label: filterLabel,
-    count: projects.filter((project) => project.type === type).length,
-  })),
+const rows = [
+  {
+    property: 'status',
+    label: 'Status',
+    filters: Object.entries(projectStatuses).map(([status, { label }]) => ({
+      value: status,
+      label,
+      count: projects.filter((project) => project.status === status).length,
+    })),
+  },
+  {
+    property: 'type',
+    label: 'Type',
+    filters: Object.entries(projectTypes).map(([type, { filterLabel }]) => ({
+      value: type,
+      label: filterLabel,
+      count: projects.filter((project) => project.type === type).length,
+    })),
+  },
 ];
 ---
 
-{/* The script below hides the elements of the page whose `data-project-type` is not the chosen one. */}
-<div role="group" aria-label="Filter by type" class="flex flex-wrap gap-2">
-  {filters.map(({ value, label, count }) => (
-    <button
-      type="button"
-      data-project-filter={value}
-      aria-pressed={value === 'all'}
-      class="cursor-pointer rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+{/* The script below hides the elements of the page whose `data-project-status` or `data-project-type` is not the chosen one of its row. */}
+<div class="flex flex-col gap-4 sm:gap-3">
+  {rows.map(({ property, label, filters }) => (
+    <div
+      role="group"
+      aria-label={`Filter by ${property}`}
+      data-project-filter-row={property}
+      class="flex flex-col gap-2 sm:flex-row sm:items-baseline"
     >
-      {`${label} (${count})`}
-    </button>
+      <p class="shrink-0 font-mono text-xs text-muted sm:w-14">{label}</p>
+      <div class="flex flex-wrap gap-2">
+        {[
+          { value: 'all', label: 'All', count: projects.length },
+          ...filters,
+        ].map(({ value, label, count }) => (
+          <button
+            type="button"
+            data-project-filter={value}
+            aria-pressed={value === 'all'}
+            class="cursor-pointer rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+          >
+            {`${label} (${count})`}
+          </button>
+        ))}
+      </div>
+    </div>
   ))}
 </div>
 <p id="project-count" role="status" class="mt-4 font-mono text-xs text-muted">
@@ -29,29 +56,47 @@ const filters = [
 </p>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
-    '[data-project-filter]',
-  );
+  const statusButtons = rowButtons('status');
+  const typeButtons = rowButtons('type');
   const cards = document.querySelectorAll<HTMLElement>('[data-project-type]');
   const countLine = document.querySelector<HTMLElement>('#project-count')!;
 
-  function chooseFilter(chosen: HTMLButtonElement) {
-    const filter = chosen.dataset.projectFilter;
-    for (const button of buttons) {
+  function rowButtons(property: 'status' | 'type') {
+    return [
+      ...document.querySelectorAll<HTMLButtonElement>(
+        `[data-project-filter-row="${property}"] [data-project-filter]`,
+      ),
+    ];
+  }
+
+  /** Whether the chosen button of a row lets this value through. */
+  function rowAccepts(row: HTMLButtonElement[], value: string | undefined) {
+    const chosen = row.find((button) => button.ariaPressed === 'true');
+    const filter = chosen?.dataset.projectFilter;
+    return filter === 'all' || filter === value;
+  }
+
+  function chooseFilter(row: HTMLButtonElement[], chosen: HTMLButtonElement) {
+    for (const button of row) {
       button.ariaPressed = String(button === chosen);
     }
     for (const card of cards) {
-      card.hidden = filter !== 'all' && card.dataset.projectType !== filter;
+      card.hidden = !(
+        rowAccepts(statusButtons, card.dataset.projectStatus) &&
+        rowAccepts(typeButtons, card.dataset.projectType)
+      );
     }
     const visibleCount = [...cards].filter((card) => !card.hidden).length;
     const text = `Showing ${visibleCount} of ${cards.length}`;
-    // Two types may have the same count, and a screen reader may stay silent when the text does not
+    // Two choices may have the same count, and a screen reader may stay silent when the text does not
     // change: the space at the end, which nobody sees, makes it another text.
     countLine.textContent =
       countLine.textContent === text ? `${text}\u00a0` : text;
   }
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => chooseFilter(button));
+  for (const row of [statusButtons, typeButtons]) {
+    for (const button of row) {
+      button.addEventListener('click', () => chooseFilter(row, button));
+    }
   }
 </script>
