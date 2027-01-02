@@ -105,10 +105,11 @@ test('P7 C7: a project added to the data changes every counter, and no other tex
     const data = join(copy, 'src/data/projects.ts');
     const before = readFileSync(data, 'utf8');
     const after = before.replace(
-      '  ...featuredProjects,\n',
+      'export const projects: Project[] = [\n',
       `$&  {
     name: 'Invented',
     type: 'library',
+    status: 'finished',
     description: 'A project that only this test has.',
     technologies: 'Lua',
     note: 'Invented',

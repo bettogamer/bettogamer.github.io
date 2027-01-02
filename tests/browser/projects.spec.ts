@@ -25,11 +25,11 @@ test('P5 C6, C4, C5: a recruiter opens the projects page from the home page and 
   const expectAll = () =>
     expectFiltered('All (6)', 'Showing 6 of 6', [
       'bstack',
+      'Barebone',
+      'Briefly',
+      'SimonCloud',
       'taintlint',
       'weave',
-      'craft',
-      'Pronóstico Mundial 2026',
-      'SimonCloud',
     ]);
 
   await main.getByRole('link', { name: 'All projects' }).click();
@@ -46,7 +46,7 @@ test('P5 C6, C4, C5: a recruiter opens the projects page from the home page and 
 
   await button('Web apps (2)').click();
   await expectFiltered('Web apps (2)', 'Showing 2 of 6', [
-    'Pronóstico Mundial 2026',
+    'Briefly',
     'SimonCloud',
   ]);
   await button('All (6)').click();
@@ -64,7 +64,10 @@ test('P5 C6, C4, C5: a recruiter opens the projects page from the home page and 
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await expect(button('Libraries (2)')).toBeFocused();
-  await expectFiltered('Libraries (2)', 'Showing 2 of 6', ['weave', 'craft']);
+  await expectFiltered('Libraries (2)', 'Showing 2 of 6', [
+    'Barebone',
+    'weave',
+  ]);
 
   // The next stop skips the links of the hidden cards.
   await page.keyboard.press('Tab');

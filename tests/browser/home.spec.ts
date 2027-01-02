@@ -39,7 +39,7 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
           - link /^taintlint /:
             - /url: https://github.com/bettogamer/taintlint
             - heading "taintlint" [level=3]
-            - paragraph: Static analysis for World of Warcraft addon Lua, published on npm and as a reusable GitHub Action. Catches a class of runtime errors that otherwise only surface mid-combat.
+            - paragraph: Static analysis for World of Warcraft addon Lua, published on npm and as a reusable GitHub Action. Catches a class of runtime errors that otherwise only surface mid-combat. Updated for each new World of Warcraft version.
             - paragraph: TypeScript · Node · Lua
         - listitem:
           - link /^weave /:

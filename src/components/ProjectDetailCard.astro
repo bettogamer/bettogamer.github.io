@@ -1,9 +1,10 @@
 ---
-import { projectTypes, type Project } from '../data/projects';
+import { projectStatuses, projectTypes, type Project } from '../data/projects';
 
 type Props = Project;
 
-const { name, type, description, technologies, links, note } = Astro.props;
+const { name, type, status, description, technologies, links, note } =
+  Astro.props;
 ---
 
 <div class="flex h-full flex-col rounded-2xl border border-line bg-surface p-4 wrap-break-word sm:p-5">
@@ -11,6 +12,9 @@ const { name, type, description, technologies, links, note } = Astro.props;
     <h2 class="min-w-0 font-bold">{name}</h2>
     <p class="rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">
       {projectTypes[type].label}
+    </p>
+    <p class="rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">
+      {projectStatuses[status].label}
     </p>
   </div>
   <p class="mt-2 text-sm leading-relaxed text-muted">{description}</p>
