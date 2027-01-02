@@ -34,6 +34,10 @@ Usable when `curl -s -o /dev/null -w "%{http_code}" http://localhost:43210/` ans
 - After the launch, `curl -s http://localhost:43210/` must be the same as `dist/index.html`. If not, an
   old build is served: stop yours, build and launch again.
 - A second instance can run beside this one with another `SITE_PORT`, but both read the same `dist/`.
+- A criterion that names the sample build (the one with posts) needs `SAMPLE_POSTS=1` in the build and in the preview,
+  and lives in `dist-sample/`. Both builds can be served at once: `SAMPLE_POSTS=1 npx astro preview --port 43210
+  --ignore-lock` and `npx astro preview --port 43211 --ignore-lock`. So started they stay in the foreground: stop each
+  by its process id.
 
 ## Drive
 

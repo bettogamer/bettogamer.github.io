@@ -41,7 +41,7 @@ sources, the docs or the history.
 - **Something private made public.** The repository and its whole history will be public. Look at
   every added line and every commit message of the change (`git log -p <base>..HEAD`) for phone
   numbers, addresses, emails other than `betto.gomez@icloud.com`, tokens, and names of other
-  accounts, employers or clients of the owner that the CV does not publish (`docs/handoff/` is where they
+  accounts, employers or clients of the owner that the CV does not publish, and companies they applied to (`docs/handoff/` is where they
   slip in); and at
   `git log --format=%ae <base>..HEAD`, which must only give `@users.noreply.github.com`. False alarms:
   hashes and versions in `package-lock.json`, invented values inside a test. If you find a number,
@@ -66,7 +66,7 @@ sources, the docs or the history.
 - `tests/unit`, `tests/integration`, `tests/contract`: `node --test <file>`; one case with
   `--test-name-pattern "<name>"` before the file. Integration reads `dist/`, so `npm run build` first.
 - `tests/browser`: `npx playwright test <file>`, seconds; it builds and starts its own server on
-  `SITE_PORT` (43210), which has to be free. Reviewers run at the same time: each takes a different `SITE_PORT`, the
+  `SITE_PORT` (43210), which has to be free. That build is the sample one, in `dist-sample/`; `dist/` is the published one. Reviewers run at the same time: each takes a different `SITE_PORT`, the
   one its launch names or, when it names none, a high one at random, and checks that it is free.
 - Two builds at once write the same `dist/`. To run or break things without touching it, clone the
   repository in the temporary folder, with its full history (a shallow clone does not build from P7 on), and run

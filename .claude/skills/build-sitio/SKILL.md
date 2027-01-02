@@ -53,12 +53,29 @@ section "Referencia"; why Astro, in `docs/adr/0001-*.md`.
 
 These are created by the first slice that needs them.
 
+## The posts
+
+- To add one: a `.md` file in `src/content/posts/` (the folder is born with the first one), with `date` in quotes
+  (`'2026-12-28'`: without them YAML turns 2027-02-30 into March 2), `network` and `url`, which starts with
+  `https://`, and under them the text as it went out. It is plain text, not Markdown, and cannot be empty. Nothing
+  else is touched, no test either. A file that does not end in `.md` is ignored with no error.
+- The folder is in `.prettierignore`: Prettier would rewrite the texts.
+- The loader (`post-files`, in `content.config.ts`) drops what Astro renders: `render(entry)` gives nothing for a
+  post, and `deferRender: true` does not replace that. Articles in real Markdown (P13) need a collection of their
+  own with plain `glob`.
+- With no posts the build prints two harmless warnings, `[post-files]`: no folder, and an empty collection. A broken
+  post stops it, with the path of the file under "Location:".
+- The sample build: `SAMPLE_POSTS=1 npm run build` writes `dist-sample/` from `tests/sample-posts/`. `dist/` never has
+  them, and `npm run check` does not build the sample.
+- `PublicationFilter.astro` hides the `<li>` of `/writing` by `data-publication-type`: a card without it is ignored.
+
 The plan gives the colours and the radius of a card, not the measures of every part of the reference. One
 that is missing (a label, a button) is measured on poteto.fyi with Playwright, as "Never" says, and the
 measures go in the report.
 
 The head of an inner page is in `cv.astro`, with its measures in D17 of the spec of P4.
 A listing page puts its filter below that head, on the plain background (`projects.astro`).
+Each section of a page carries `py-14 sm:py-16`.
 
 Besides the spec, read the "Dentro" line of its phase in the plan: it may name a part that no
 criterion shows. If your slice is where it belongs, it is yours.
@@ -135,7 +152,7 @@ Chrome does not make a window narrower than about 500 px: a 390 px capture taken
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
 Simpler than what follows, and with a true 390 px: a script in the temporary folder that imports the
-`@playwright/test` installed here, with `channel: 'chrome'`. For the text size of the browser itself, launch it
+`@playwright/test` installed here (link `node_modules` into that folder, or it is not found), with `channel: 'chrome'`. For the text size of the browser itself, launch it
 with `--blink-settings=defaultFontSize=32`.
 To check an anchor, the focus or the fixed header, use a short window (300 to 450 px high): when the
 page fits the window nothing scrolls and a defect does not show.
@@ -154,8 +171,14 @@ the first paint: take a capture first.
   and other configuration that an outside service reads), `tests/browser/`. File `<name>.test.ts`;
   browser `<name>.spec.ts`.
 - An integration test reads the generated HTML as text, with regular expressions: no HTML parser is installed.
-- `tests/integration/counters.test.ts` builds a temporary copy of the site that links every folder but `src/`,
-  `.git` included: what the build reads has to work there too. It counts every `<li>` in the `main` of `/writing`
+- `withSiteCopy` (`tests/integration/site-copy.ts`) gives a test a temporary copy of the site that links every folder but
+  `src/`, `.git` included: what the build reads has to work there too, and only `src/` can be written. A build there
+  takes about a second. Before a commit in the copy, remove its `.git` and run `git init`: it leads to the real
+  repository. A test that uses it needs no `npm run build` first (`writing.test.ts`, whose `buildWritingWithPost`
+  builds a site with the one post it is given).
+- A test that runs `node --test` inside another removes `NODE_TEST_CONTEXT` from the environment, or the inner run
+  reports nothing.
+- `tests/integration/counters.test.ts` counts every `<li>` in the `main` of `/writing`
   as a publication, and reads the text of the section cards without their `aria-hidden` spans: another list
   there, or more text between the name and the number, breaks it. It also inserts a project in its copy of
   `src/data/projects.ts` after the literal line `export const projects: Project[] = [`: reshaping that file, or
@@ -191,13 +214,12 @@ the first paint: take a capture first.
 
 The owner decided it (D1 and D31 of the spec of P4). The CV repository is cloned at `../CV`, branch `dev`.
 
-- The only things written there are two inputs of `cv/CV.typ`: `phone=false` leaves the phone out and
-  `pronostico-link=false` leaves out the link of Pronóstico Mundial 2026, whose address answers 404. Without
-  them `make` keeps giving the PDFs of the applications. One local commit with that file alone, in the
+- The only thing written there is an input of `cv/CV.typ`: `phone=false` leaves the phone out. Without
+  it `make` keeps giving the PDFs of the applications. One local commit with that file alone, in the
   style of its `git log`; never a push, and nothing else of that repository is read or touched. If
   `cv/CV.typ` has changes of someone else, stop and say so.
 - The file is generated into the temporary folder, never into `../CV/cv/`, with
-  `typst compile --input compact=true --input phone=false --input pronostico-link=false cv/CV.typ <temp>/<name>.pdf` run from `../CV`,
+  `typst compile --input compact=true --input phone=false cv/CV.typ <temp>/<name>.pdf` run from `../CV`,
   and copied to `public/cv/`. The PDFs that `../CV` already
   tracks carry the phone: they are never copied into this repository, not even for a moment. To see the
   check fail on a phone, use a copy of `dist/` in the temporary folder, or a PDF made there with an
@@ -226,10 +248,11 @@ One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` a
 `npx playwright test tests/browser/<feature>.spec.ts`, with the full path: the name is a pattern, and `home.spec`
 also runs `full-home.spec.ts`. The script is `test:browser`.
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
-port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
+port free. It builds and serves the sample build (`SAMPLE_POSTS`), so the literals say "Writing 2" and adding a post does
+not change them; the site with no posts is read by `added-post.test.ts`. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
-`home.spec.ts` also pins the whole content of `main` (the pill, the two section cards, the projects in progress) and its Tab
-order: a slice that changes `main` updates its snapshot.
+`home.spec.ts` also pins the content of `main` and its Tab order. Its snapshot only requires what it lists, in order: a
+block added to the page gives no failure, so the slice that adds it updates the snapshot.
 `navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, the whole footer, and
 the footer at 768 px, its narrowest window with three columns, with the text at 200 %. Its `P2 C2` test names the
 last link of the `main` of the home page: changing the cards there breaks it, and `npm run check` does not show it. A phase that adds or
@@ -238,14 +261,17 @@ reorders navigation links updates its footer snapshot and its Shift+Tab count, a
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
 (`full-home.spec.ts`: the link of a project card out to its address, and the section cards at 320 px with the text at 200 %;
 `section-cards.spec.ts`: from the home page to `/projects` and `/writing` by their cards, with the counters, the
-navigation list and the notice of `/writing` as literals, which a phase that adds a project, a publication or a
+navigation list and the two sample cards of `/writing` as literals, which a phase that adds a project, a publication or a
 navigation entry updates; `cv.spec.ts`: from the header to `/cv`, one section, the header there and back, the
 download of the PDF, and the width of the page with the text at 200 %; `projects.spec.ts`: from the home page to
 `/projects`, the two filters combined with the mouse and the keyboard, the notice when nothing matches, and the
-reload; its counts and card names are literals, so a phase that adds a project or changes its status updates it).
+reload; its counts and card names are literals, so a phase that adds a project or changes its status updates it;
+`writing.spec.ts`: from "All writing" to `/writing`, the filter with the mouse and the keyboard, the links of the cards
+and the reload; its literals change with `tests/sample-posts/` and with the articles of P13).
 `sharing.spec.ts` walks what a crawler reads: robots.txt, the map, the head of each page, its image and the icons,
 with the public addresses answered by the local preview. Its literals (`sharedPages` and the person data) are
-updated by a phase that adds a page or changes a title, a description, a profile or the job title.
+updated by a phase that adds a page or changes a title, a description, a profile or the job title. Its description of
+`/writing` is the one with posts; the one without them is only in `writing.test.ts`.
 In a page that uses `page.route`, Playwright aborts a request for `/favicon.ico`: ask with `page.request.get`.
 A test that follows a link out of the site answers that address itself with `page.route`: no test needs
 the network, and none proves that an outside address responds.
@@ -306,3 +332,5 @@ linked and its own `SITE_PORT`.
 - `tests/integration/pages.test.ts` already looks for phones and other emails in every generated page:
   a later phase does not write another. Its phone pattern skips full dates written `YYYY-MM-DD`. Its C8 test reads every PDF of
   `dist/` with `pdfjs-dist` and the same pattern. The pattern misses a number whose separators are written `&nbsp;`.
+  A post whose text has an email, or 7 to 15 digits together or split by separators, fails its `C5` tests: it is the
+  privacy guard, not a defect.
