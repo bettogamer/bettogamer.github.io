@@ -17,6 +17,7 @@ const expectedCards = [
     name: 'bstack',
     texts: [
       'Developer tool',
+      'In progress',
       'A development process for Claude Code, packaged as a plugin. A rule you keep repeating stops being prose and becomes a check that enforces itself.',
       'JavaScript · Node · Claude Code',
       'GitHub ↗',
@@ -24,10 +25,44 @@ const expectedCards = [
     addresses: ['https://github.com/bettogamer/bstack'],
   },
   {
+    name: 'Barebone',
+    texts: [
+      'Library',
+      'In progress',
+      'Headless UI library for World of Warcraft addons: behavior and looks live apart, so each addon brings its own styles and can switch them live.',
+      'Lua',
+      'Private repository',
+    ],
+    addresses: [],
+  },
+  {
+    name: 'Briefly',
+    texts: [
+      'Web app',
+      'In progress',
+      'Client portal where each client follows their projects and sends requests as text, dictation or files; each request turns into a piece of work they can see.',
+      'Next.js · TypeScript · Supabase · Drizzle · Vercel',
+      'Private repository',
+    ],
+    addresses: [],
+  },
+  {
+    name: 'SimonCloud',
+    texts: [
+      'Web app',
+      'In progress',
+      'Academic storage platform for Universidad Mayor de San Simón with an on-premise RAG assistant over MCP. 31 ADRs, 12 custom agents, and CI that enforces traceability, ≥90% coverage and hexagonal-architecture fitness rules.',
+      'NestJS · React · PostgreSQL · RabbitMQ · MinIO · Ollama · MCP',
+      'Private repository',
+    ],
+    addresses: [],
+  },
+  {
     name: 'taintlint',
     texts: [
       'Developer tool',
-      'Static analysis for World of Warcraft addon Lua, published on npm and as a reusable GitHub Action. Catches a class of runtime errors that otherwise only surface mid-combat.',
+      'Finished',
+      'Static analysis for World of Warcraft addon Lua, published on npm and as a reusable GitHub Action. Catches a class of runtime errors that otherwise only surface mid-combat. Updated for each new World of Warcraft version.',
       'TypeScript · Node · Lua',
       'GitHub ↗',
       'npm ↗',
@@ -41,45 +76,12 @@ const expectedCards = [
     name: 'weave',
     texts: [
       'Library',
+      'Finished',
       'Fine-grained signal reactivity in pure Lua 5.1, in the style of SolidJS and Fusion, with 192 headless tests and a documented stable API.',
       'Lua',
       'GitHub ↗',
     ],
     addresses: ['https://github.com/bettogamer/weave'],
-  },
-  {
-    name: 'craft',
-    texts: [
-      'Library',
-      'UI component library for World of Warcraft addons: 29 components on semantic design tokens with live theme switching and no external dependencies.',
-      'Lua',
-      'GitHub ↗',
-      'CurseForge ↗',
-    ],
-    addresses: [
-      'https://github.com/bettogamer/craft',
-      'https://www.curseforge.com/wow/addons/craft-browser',
-    ],
-  },
-  {
-    name: 'Pronóstico Mundial 2026',
-    texts: [
-      'Web app',
-      'World Cup prediction tournament app, used live by 108 participants: live scores, push notifications, automatic scoring. BRD → PRD → FSD with Gherkin criteria, and custom Claude Code skills that implement and review each use case against the spec.',
-      'Next.js · TypeScript · Supabase · Drizzle · Vercel',
-      'No longer online',
-    ],
-    addresses: [],
-  },
-  {
-    name: 'SimonCloud',
-    texts: [
-      'Web app',
-      'Academic storage platform for Universidad Mayor de San Simón with an on-premise RAG assistant over MCP. 31 ADRs, 12 custom agents, and CI that enforces traceability, ≥90% coverage and hexagonal-architecture fitness rules.',
-      'NestJS · React · PostgreSQL · RabbitMQ · MinIO · Ollama · MCP',
-      'Private repository',
-    ],
-    addresses: [],
   },
 ];
 
@@ -116,4 +118,18 @@ test('P5 C8: the published page hides nothing of its content', () => {
       ),
     );
   assert.deepEqual(hidden, []);
+});
+
+test('P8 C9: the published page does not show the notice of no matches', () => {
+  assert.doesNotMatch(main, /No projects match/);
+});
+
+test('P8 C9: search engines and shared links get the description of the page', () => {
+  const descriptions = [...html.matchAll(/<meta\b[^>]*>/g)]
+    .map(([tag]) => tag)
+    .filter((tag) => /\s(?:name|property)="(?:og:)?description"/.test(tag))
+    .map((tag) => tag.match(/\scontent="([^"]*)"/)?.[1]);
+  const expected =
+    'Projects by Carlos Gomez: developer tools and libraries for Claude Code and World of Warcraft addons, and web apps built solo with agent-assisted workflows.';
+  assert.deepEqual(descriptions, [expected, expected]);
 });

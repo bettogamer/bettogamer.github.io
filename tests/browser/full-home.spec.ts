@@ -7,10 +7,9 @@ test('P3 C4: a visitor opens a project from its card', async ({ page }) => {
   );
   await page.goto('/');
 
-  // The whole card is the link, so a click on its description opens the project.
   await page
     .getByRole('main')
-    .getByText('A development process for Claude Code')
+    .getByRole('link', { name: 'bstack on GitHub' })
     .click();
   await expect(page).toHaveURL('https://github.com/bettogamer/bstack');
 });

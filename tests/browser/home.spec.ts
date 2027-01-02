@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P7 C1: a visitor reads what the owner builds and finds the two section cards and the projects', async ({
+test('P7 C1: a visitor reads what the owner builds and finds the two section cards and the projects in progress', async ({
   page,
 }) => {
   await page.goto('/');
@@ -11,7 +11,7 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
       - paragraph: /^Updated \\d{4}-\\d{2}-\\d{2}$/
       - heading "Carlos Gomez" [level=1]
       - paragraph: I build developer tools for coding with AI agents, and libraries for World of Warcraft addons.
-      - paragraph: "This is where my work lives: the projects I have shipped and, from the first one on, what I write about building them."
+      - paragraph: "This is where my work lives: the projects I am building, the ones I have finished and, from the first one on, what I write about them."
       - list:
         - listitem:
           - link /^Projects 6 /:
@@ -25,28 +25,37 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
             - paragraph: Writing
             - paragraph: "0"
             - paragraph: Posts and articles. Nothing published yet
-      - heading "Projects" [level=2]
+      - heading "In progress" [level=2]
       - link "All projects":
         - /url: /projects
       - list:
         - listitem:
-          - link /^bstack /:
-            - /url: https://github.com/bettogamer/bstack
-            - heading "bstack" [level=3]
-            - paragraph: A development process for Claude Code, packaged as a plugin. A rule you keep repeating stops being prose and becomes a check that enforces itself.
-            - paragraph: JavaScript · Node · Claude Code
+          - heading "bstack" [level=3]
+          - paragraph: Developer tool
+          - paragraph: A development process for Claude Code, packaged as a plugin. A rule you keep repeating stops being prose and becomes a check that enforces itself.
+          - paragraph: JavaScript · Node · Claude Code
+          - list:
+            - listitem:
+              - link "bstack on GitHub":
+                - /url: https://github.com/bettogamer/bstack
         - listitem:
-          - link /^taintlint /:
-            - /url: https://github.com/bettogamer/taintlint
-            - heading "taintlint" [level=3]
-            - paragraph: Static analysis for World of Warcraft addon Lua, published on npm and as a reusable GitHub Action. Catches a class of runtime errors that otherwise only surface mid-combat.
-            - paragraph: TypeScript · Node · Lua
+          - heading "Barebone" [level=3]
+          - paragraph: Library
+          - paragraph: "Headless UI library for World of Warcraft addons: behavior and looks live apart, so each addon brings its own styles and can switch them live."
+          - paragraph: Lua
+          - paragraph: Private repository
         - listitem:
-          - link /^weave /:
-            - /url: https://github.com/bettogamer/weave
-            - heading "weave" [level=3]
-            - paragraph: Fine-grained signal reactivity in pure Lua 5.1, in the style of SolidJS and Fusion, with 192 headless tests and a documented stable API.
-            - paragraph: Lua
+          - heading "Briefly" [level=3]
+          - paragraph: Web app
+          - paragraph: Client portal where each client follows their projects and sends requests as text, dictation or files; each request turns into a piece of work they can see.
+          - paragraph: Next.js · TypeScript · Supabase · Drizzle · Vercel
+          - paragraph: Private repository
+        - listitem:
+          - heading "SimonCloud" [level=3]
+          - paragraph: Web app
+          - paragraph: Academic storage platform for Universidad Mayor de San Simón with an on-premise RAG assistant over MCP. 31 ADRs, 12 custom agents, and CI that enforces traceability, ≥90% coverage and hexagonal-architecture fitness rules.
+          - paragraph: NestJS · React · PostgreSQL · RabbitMQ · MinIO · Ollama · MCP
+          - paragraph: Private repository
   `);
 
   // A click on the title makes Tab continue from there, past the links of the header.
@@ -55,9 +64,7 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
     /^Projects 6/,
     /^Writing 0/,
     /^All projects/,
-    /^bstack/,
-    /^taintlint/,
-    /^weave/,
+    /^bstack on GitHub/,
   ]) {
     await page.keyboard.press('Tab');
     await expect(

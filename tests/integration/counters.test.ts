@@ -90,7 +90,11 @@ test('P7 C7: the header, the phone menu and the cards of the home page count the
   );
 });
 
-test('P7 C7: a project added to the data changes every counter, and no other text is edited', () => {
+/** Builds a copy of the site whose project data went through `edit`, and returns what `read` finds in its `dist`. */
+function readEditedSite<Result>(
+  edit: (data: string) => string,
+  read: (dist: string) => Result,
+): Result {
   // A copy of the site outside the repository, which shares everything but the sources.
   const copy = mkdtempSync(join(tmpdir(), 'site-counters-'));
   try {
@@ -104,22 +108,88 @@ test('P7 C7: a project added to the data changes every counter, and no other tex
     }
     const data = join(copy, 'src/data/projects.ts');
     const before = readFileSync(data, 'utf8');
-    const after = before.replace(
-      '  ...featuredProjects,\n',
-      `$&  {
+    const after = edit(before);
+    assert.notEqual(after, before, 'the data of the projects was edited');
+    writeFileSync(data, after);
+    execSync('npm run build', { cwd: copy, stdio: 'pipe' });
+    return read(join(copy, 'dist'));
+  } finally {
+    rmSync(copy, { recursive: true, force: true });
+  }
+}
+
+test('P7 C7: a project added to the data changes every counter, and no other text is edited', () => {
+  const counters = readEditedSite(
+    (data) =>
+      data.replace(
+        'export const projects: Project[] = [\n',
+        `$&  {
     name: 'Invented',
     type: 'library',
+    status: 'finished',
     description: 'A project that only this test has.',
     technologies: 'Lua',
     note: 'Invented',
   },
 `,
+      ),
+    readCounters,
+  );
+  assert.deepEqual(counters, expectedCounters(7, 0));
+});
+
+/** What the status of the projects decides: the filter of `/projects` and the cards of the home page. */
+function readStatuses(dist: string) {
+  const read = (page: string) => readFileSync(join(dist, page), 'utf8');
+  const textsOf = (html: string, pattern: RegExp) =>
+    [...html.matchAll(pattern)].map(([, content]) =>
+      content.replace(/<[^>]*>/g, '').trim(),
     );
-    assert.notEqual(after, before, 'the project was added to the data');
-    writeFileSync(data, after);
-    execSync('npm run build', { cwd: copy, stdio: 'pipe' });
-    assert.deepEqual(readCounters(join(copy, 'dist')), expectedCounters(7, 0));
-  } finally {
-    rmSync(copy, { recursive: true, force: true });
-  }
+  const projects = read('projects/index.html');
+  return {
+    filterButtons: textsOf(
+      projects,
+      /<button\b[^>]*>([^<]*\(\d+\))\s*<\/button>/g,
+    ),
+    countLine: textsOf(projects, /<p\b[^>]*role="status"[^>]*>(.*?)<\/p>/gs),
+    homeCards: textsOf(read('index.html'), /<h3\b[^>]*>(.*?)<\/h3>/gs),
+  };
+}
+
+test('P8 C10: a project that goes from "In progress" to "Finished" in the data changes the counts of /projects and leaves the home page', () => {
+  const typeButtons = [
+    'All (6)',
+    'Web apps (2)',
+    'Developer tools (2)',
+    'Libraries (2)',
+  ];
+  assert.deepEqual(readStatuses(join(repository, 'dist')), {
+    filterButtons: [
+      'All (6)',
+      'In progress (4)',
+      'Finished (2)',
+      ...typeButtons,
+    ],
+    countLine: ['Showing 6 of 6'],
+    homeCards: ['bstack', 'Barebone', 'Briefly', 'SimonCloud'],
+  });
+
+  const edited = readEditedSite(
+    (data) =>
+      data.replace(
+        /(name: 'Briefly',\s+type: 'webApp',\s+status: )'inProgress'/,
+        "$1'finished'",
+      ),
+    readStatuses,
+  );
+  assert.deepEqual(edited, {
+    filterButtons: [
+      'All (6)',
+      'In progress (3)',
+      'Finished (3)',
+      ...typeButtons,
+    ],
+    countLine: ['Showing 6 of 6'],
+    homeCards: ['bstack', 'Barebone', 'SimonCloud'],
+  });
 });

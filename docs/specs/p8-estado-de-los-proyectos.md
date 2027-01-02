@@ -55,3 +55,12 @@ que trabaja a diario. Con este cambio la lista es la que él eligió, cada tarje
 | D13 | Qué cuentan los botones al combinar | Siempre el total de su estado o su tipo, como hoy; lo que queda a la vista lo dice la línea "Showing" | agent | C3 |
 | D14 | Cuándo cambia un estado | A mano en los datos, cuando el dueño lo diga; nada lo calcula. El de SimonCloud no cambia solo al acabar la maestría | agent | C10 |
 | D15 | Si hace falta un prototipo | No: el dueño eligió la disposición de los filtros y de la portada sobre esquemas dibujados, y las piezas ya existen en el sitio | agent | internal |
+| D16 | De dónde salen los estados y sus etiquetas en el código | De una sola estructura, `projectStatuses`, junto a `projectTypes`, y no de textos en la tarjeta (`domain-in-one-place`) | agent | C1 |
+| D17 | Qué muestra la portada hasta construir C6 | Los proyectos con enlace, derivados de la lista única y no de otra hecha a mano (`easy-to-trace`); C6 lo reemplaza | agent | internal |
+| D18 | Dónde va el rótulo de cada fila de filtros | A la izquierda de sus botones desde 640 px y encima en el teléfono, con la letra gris pequeña de la línea de la cuenta | agent | C3 |
+| D19 | De dónde salen los botones de estado y qué filtro está elegido | Los botones, de `projectStatuses` y `projects` (`domain-in-one-place`); lo elegido se lee de los botones pulsados, sin guardarlo aparte (`easy-to-trace`) | agent | C3 |
+| D20 | Cómo es el aviso de que nada cumple los dos filtros | Un párrafo vacío tras la línea de la cuenta, con el estilo del aviso de `/writing`; el script escribe su texto según lo que queda a la vista (`easy-to-trace`) y queda fuera de lo que se anuncia, que sigue siendo solo la cuenta | agent | C4, C5, C9 |
+| D21 | Cómo sabe la tarjeta que está en la portada | Con una sola propiedad, `underStatusTitle`, que quita el estado y baja el nombre a h3, en vez de dos que podrían contradecirse (`types-reject-impossible`) | agent | C6 |
+| D22 | De dónde salen el título y las tarjetas de la portada | Del estado "In progress" de los datos (`domain-in-one-place`, `easy-to-trace`); la tarjeta anterior, `ProjectCard`, se borró | agent | C6, C10 |
+| D23 | Desde qué ancho van de dos en dos las tarjetas de la portada | Desde 1024 px, donde antes empezaban las tres columnas | agent | C6 |
+| D24 | Qué pasa con la dirección `/#projects` | Desaparece con la sección que la llevaba; nada del sitio la enlazaba, y un enlace de fuera abre la portada desde arriba | agent | C6 |
