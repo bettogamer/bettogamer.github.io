@@ -1,6 +1,7 @@
 # Los posts de Betto se leen en `/writing`, con su enlace al original, y el último sale en la portada
 
 Spec: approved 2027-01-01 22:52 · criteria 6e353112eef1
+Landed: 2027-01-02 · https://github.com/bettogamer/bettogamer.github.io/pull/10
 Phase: P9
 
 Hoy `/writing` solo dice "Nothing published yet" y el sitio no tiene dónde poner un post: el día que
