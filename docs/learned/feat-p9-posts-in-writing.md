@@ -20,6 +20,7 @@
 - `writing.spec.ts` walks from "All writing" to `/writing`: the filter with the mouse and the keyboard, the links of the cards and the reload. Its literals change with `tests/sample-posts/` and when P13 adds articles.
 - `section-cards.spec.ts` no longer pins the notice of `/writing`: it expects two cards. `added-post.test.ts` reads the notice.
 - "The published PDF" still describes the input `pronostico-link`, which `../CV/cv/CV.typ` no longer has.
+- The tests of `writing.test.ts` build their own copies of the site: one of them runs with `node --test --test-name-pattern "<name>" tests/integration/writing.test.ts`, with no `npm run build` first.
 
 ## proof-sitio
 
