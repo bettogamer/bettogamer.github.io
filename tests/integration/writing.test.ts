@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
+import { execSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -16,6 +16,34 @@ function buildWriting(posts: 'sample' | 'none'): string {
     });
     const dist = posts === 'sample' ? 'dist-sample' : 'dist';
     return readFileSync(join(copy, dist, 'writing/index.html'), 'utf8');
+  });
+}
+
+/** Builds a copy of the site whose only post has that text, and returns the HTML of `/writing`. */
+function buildWritingWithPost(text: string): string {
+  return withSiteCopy((copy) => {
+    const posts = join(copy, 'src/content/posts');
+    rmSync(posts, { recursive: true, force: true });
+    mkdirSync(posts, { recursive: true });
+    writeFileSync(
+      join(posts, '2026-12-28-only.md'),
+      `---
+date: '2026-12-28'
+network: LinkedIn
+url: https://www.linkedin.com/posts/only
+---
+
+${text}
+`,
+    );
+    const { status, stdout, stderr } = spawnSync('npm run build', {
+      cwd: copy,
+      encoding: 'utf8',
+      shell: true,
+      env: { ...process.env, SAMPLE_POSTS: '' },
+    });
+    assert.equal(status, 0, `the build ends well:\n${stdout}${stderr}`);
+    return readFileSync(join(copy, 'dist/writing/index.html'), 'utf8');
   });
 }
 
@@ -83,30 +111,11 @@ test('P9 C9: with no publications the description says that nothing is published
 });
 
 test('P9 C2: an address in the text keeps its own parentheses and ends before the punctuation or the dash after it', () => {
-  const html = withSiteCopy((copy) => {
-    const posts = join(copy, 'src/content/posts');
-    rmSync(posts, { recursive: true, force: true });
-    mkdirSync(posts, { recursive: true });
-    writeFileSync(
-      join(posts, '2026-12-28-addresses.md'),
-      `---
-date: '2026-12-28'
-network: LinkedIn
-url: https://www.linkedin.com/posts/addresses
----
-
-Its own: https://en.wikipedia.org/wiki/Astro_(framework) and https://en.wikipedia.org/wiki/Mercury_(planet).
+  const html = buildWritingWithPost(
+    `Its own: https://en.wikipedia.org/wiki/Astro_(framework) and https://en.wikipedia.org/wiki/Mercury_(planet).
 Around it (https://example.com/around), and both (https://en.wikipedia.org/wiki/Venus_(planet)).
-Inside https://example.com/a_(b)/c?d=e. Glued https://example.com/long—and https://example.com/short–and.
-`,
-    );
-    execSync('npm run build', {
-      cwd: copy,
-      stdio: 'pipe',
-      env: { ...process.env, SAMPLE_POSTS: '' },
-    });
-    return readFileSync(join(copy, 'dist/writing/index.html'), 'utf8');
-  });
+Inside https://example.com/a_(b)/c?d=e. Glued https://example.com/long—and https://example.com/short–and.`,
+  );
   const [, text = ''] =
     html.match(/<p class="whitespace-pre-wrap">(.*?)<\/p>/s) ?? [];
   const links = [...text.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs)];
@@ -126,5 +135,17 @@ Inside https://example.com/a_(b)/c?d=e. Glued https://example.com/long—and htt
   assert.deepEqual(
     links.map(([, , shown]) => oneLine(shown)),
     expected,
+  );
+});
+
+test('P9 C1: a text with Markdown in it is published as it was written, and its images are not looked for', () => {
+  const html = buildWritingWithPost(
+    'An image in Markdown is ![alt](./missing.png), and **this** is bold.',
+  );
+  const [, text = ''] =
+    html.match(/<p class="whitespace-pre-wrap">(.*?)<\/p>/s) ?? [];
+  assert.equal(
+    oneLine(text),
+    'An image in Markdown is ![alt](./missing.png), and **this** is bold.',
   );
 });
