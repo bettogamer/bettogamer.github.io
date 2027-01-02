@@ -1,4 +1,5 @@
 ---
+import PostCard from '../components/PostCard.astro';
 import { publications } from '../data/publications';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
@@ -27,15 +28,10 @@ import PageLayout from '../layouts/PageLayout.astro';
           Nothing published yet. The first post will appear here.
         </p>
       ) : (
-        <ul>
-          {publications.map(({ label, href }) => (
+        <ul class="grid grid-cols-1 gap-3 sm:gap-4">
+          {publications.map((post) => (
             <li>
-              <a
-                href={href}
-                class="rounded-sm outline-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
-              >
-                {label}
-              </a>
+              <PostCard {...post} />
             </li>
           ))}
         </ul>

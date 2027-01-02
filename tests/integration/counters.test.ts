@@ -101,7 +101,7 @@ function readEditedSite<Result>(
     for (const entry of readdirSync(repository, { withFileTypes: true })) {
       const from = join(repository, entry.name);
       const to = join(copy, entry.name);
-      if (['dist', '.astro'].includes(entry.name)) continue;
+      if (['dist', 'dist-sample', '.astro'].includes(entry.name)) continue;
       if (entry.name === 'src') cpSync(from, to, { recursive: true });
       else if (entry.isDirectory()) symlinkSync(from, to, 'junction');
       else copyFileSync(from, to);
