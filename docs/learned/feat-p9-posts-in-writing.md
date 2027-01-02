@@ -4,6 +4,9 @@
 - The build with the sample posts: `SAMPLE_POSTS=1 npm run build` writes `dist-sample/` from `tests/sample-posts/`; serve it with `SAMPLE_POSTS=1 npx astro preview --port <n> --ignore-lock`. `dist/` never has them.
 - The files of posts are in `.prettierignore`: Prettier would rewrite their text.
 - With no posts the build prints two harmless warnings: the folder is missing and the collection is empty.
+- In a post file `url` starts with `https://` and the text cannot be empty; a file that does not end in `.md` is ignored with no error.
+- The temporary copy of the site that a test builds is now `withSiteCopy` in `tests/integration/site-copy.ts`, and no longer part of `counters.test.ts`. Only `src/` can be written in the copy: the other folders are links to the real ones. A build there takes about 1 s.
+- A failed build writes its error with the path of the file under "Location:".
 
 ## proof-sitio
 
