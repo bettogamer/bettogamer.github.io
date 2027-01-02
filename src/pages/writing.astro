@@ -3,11 +3,16 @@ import PostCard from '../components/PostCard.astro';
 import PublicationFilter from '../components/PublicationFilter.astro';
 import { publications } from '../data/publications';
 import PageLayout from '../layouts/PageLayout.astro';
+
+const descriptionEnd =
+  publications.length === 0
+    ? 'Nothing is published yet; the first one will appear here.'
+    : 'Each post keeps its text, its date and a link to where it first went out.';
 ---
 
 <PageLayout
   title="Writing · Carlos Gomez"
-  description="Writing by Carlos Gomez: short posts and longer articles, in one place. Nothing is published yet; the first one will appear here."
+  description={`Writing by Carlos Gomez: short posts and longer articles, in one place. ${descriptionEnd}`}
   shareImage="/share/writing.png"
 >
   <main>
