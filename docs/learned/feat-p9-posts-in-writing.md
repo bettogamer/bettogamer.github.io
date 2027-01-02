@@ -15,6 +15,7 @@
 - `src/components/PublicationFilter.astro` hides the `<li>` of `/writing` by their `data-publication-type`: a card without it (an article, in P13) is ignored by the filter.
 - `npm run check` never builds the sample: an integration test about the sample posts builds its own copy with `withSiteCopy` and `SAMPLE_POSTS=1`, and reads `dist-sample/` there (`writing.test.ts`).
 - The literals of `sharing.spec.ts` are those of the sample build: its description of `/writing` is the one with posts. The one without posts is only in `writing.test.ts`.
+- A Playwright script in the temporary folder does not find the package: link `node_modules` into that folder first.
 
 ## proof-sitio
 
