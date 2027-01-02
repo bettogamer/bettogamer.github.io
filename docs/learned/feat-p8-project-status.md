@@ -15,3 +15,9 @@
 
 - "Already enforced" gives `npm run check` without a warning: it runs in a clone, as "Gotchas" says further down.
 - `toHaveText` of Playwright normalises no-break spaces: a browser test that uses it does not see whether the count line changes when the figure stays the same.
+
+## proof-sitio
+
+- For the text at 200 %, `--blink-settings=defaultFontSize=32` works too, without the persistent profile.
+- That a live region is announced again is checked with a `MutationObserver` on `main [role=status]`: the text changes even when the figure does not.
+- "Shrunk" captures: ImageMagick is not installed on the Mac; they are tiled in a page of Chrome.
