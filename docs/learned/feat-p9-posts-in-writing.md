@@ -7,6 +7,7 @@
 - In a post file `url` starts with `https://` and the text cannot be empty; a file that does not end in `.md` is ignored with no error.
 - The temporary copy of the site that a test builds is now `withSiteCopy` in `tests/integration/site-copy.ts`, and no longer part of `counters.test.ts`. Only `src/` can be written in the copy: the other folders are links to the real ones. A build there takes about 1 s.
 - A failed build writes its error with the path of the file under "Location:".
+- Each section of a page carries `py-14 sm:py-16` (`cv.astro`, and "Latest post" in `index.astro`).
 
 ## proof-sitio
 
