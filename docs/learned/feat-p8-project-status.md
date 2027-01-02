@@ -9,3 +9,9 @@
 - `npx playwright test home.spec` also runs `full-home.spec.ts`: the name is a pattern. Give the full path.
 - A full-page capture taken after scrolling shows the fixed header in the middle of the page: it is the capture, not a defect.
 - `projects.spec.ts` covers the two filters combined and the notice when nothing matches, with the mouse and the keyboard: a phase that changes the status of a project updates its literals too, not only one that adds a project.
+- `home.spec.ts` pins the projects in progress, not every project.
+
+## review-sitio
+
+- "Already enforced" gives `npm run check` without a warning: it runs in a clone, as "Gotchas" says further down.
+- `toHaveText` of Playwright normalises no-break spaces: a browser test that uses it does not see whether the count line changes when the figure stays the same.
