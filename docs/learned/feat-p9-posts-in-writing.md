@@ -21,6 +21,8 @@
 - `section-cards.spec.ts` no longer pins the notice of `/writing`: it expects two cards. `added-post.test.ts` reads the notice.
 - "The published PDF" still describes the input `pronostico-link`, which `../CV/cv/CV.typ` no longer has.
 - The tests of `writing.test.ts` build their own copies of the site: one of them runs with `node --test --test-name-pattern "<name>" tests/integration/writing.test.ts`, with no `npm run build` first.
+- The loader of the posts (`post-files`, in `content.config.ts`) drops what Astro renders: `render(entry)` gives no content for a post, and `deferRender: true` does not replace that. Articles written in real Markdown (P13) need a collection of their own with plain `glob`. The two warnings of a build with no posts now start with `[post-files]`.
+- `buildWritingWithPost`, in `writing.test.ts`, builds a copy of the site whose only post is the text it is given.
 
 ## proof-sitio
 
