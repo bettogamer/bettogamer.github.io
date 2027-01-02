@@ -21,7 +21,7 @@ const sharedPages = [
     address: 'https://bettogamer.github.io/projects/',
     title: 'Projects · Carlos Gomez',
     description:
-      'Projects by Carlos Gomez: developer tools and libraries for Claude Code and World of Warcraft addons, and web apps built solo from requirements to production.',
+      'Projects by Carlos Gomez: developer tools and libraries for Claude Code and World of Warcraft addons, and web apps built solo with agent-assisted workflows.',
     image: 'https://bettogamer.github.io/share/projects.png',
   },
   {

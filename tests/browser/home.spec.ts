@@ -11,7 +11,7 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
       - paragraph: /^Updated \\d{4}-\\d{2}-\\d{2}$/
       - heading "Carlos Gomez" [level=1]
       - paragraph: I build developer tools for coding with AI agents, and libraries for World of Warcraft addons.
-      - paragraph: "This is where my work lives: the projects I have shipped and, from the first one on, what I write about building them."
+      - paragraph: "This is where my work lives: the projects I am building, the ones I have finished and, from the first one on, what I write about them."
       - list:
         - listitem:
           - link /^Projects 6 /:

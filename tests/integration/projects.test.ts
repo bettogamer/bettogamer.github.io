@@ -119,3 +119,17 @@ test('P5 C8: the published page hides nothing of its content', () => {
     );
   assert.deepEqual(hidden, []);
 });
+
+test('P8 C9: the published page does not show the notice of no matches', () => {
+  assert.doesNotMatch(main, /No projects match/);
+});
+
+test('P8 C9: search engines and shared links get the description of the page', () => {
+  const descriptions = [...html.matchAll(/<meta\b[^>]*>/g)]
+    .map(([tag]) => tag)
+    .filter((tag) => /\s(?:name|property)="(?:og:)?description"/.test(tag))
+    .map((tag) => tag.match(/\scontent="([^"]*)"/)?.[1]);
+  const expected =
+    'Projects by Carlos Gomez: developer tools and libraries for Claude Code and World of Warcraft addons, and web apps built solo with agent-assisted workflows.';
+  assert.deepEqual(descriptions, [expected, expected]);
+});
