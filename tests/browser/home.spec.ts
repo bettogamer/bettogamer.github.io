@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('P7 C1: a visitor reads what the owner builds and finds the two section cards and the projects in progress', async ({
+test('P7 C1, P9 C6: a visitor reads what the owner builds and finds the two section cards, the projects in progress and the latest post', async ({
   page,
 }) => {
   await page.goto('/');
@@ -20,11 +20,11 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
             - paragraph: "6"
             - paragraph: Developer tools, libraries and web apps
         - listitem:
-          - link /^Writing 0 /:
+          - link /^Writing 2 /:
             - /url: /writing
             - paragraph: Writing
-            - paragraph: "0"
-            - paragraph: Posts and articles. Nothing published yet
+            - paragraph: "2"
+            - paragraph: Short posts and longer articles
       - heading "In progress" [level=2]
       - link "All projects":
         - /url: /projects
@@ -56,15 +56,31 @@ test('P7 C1: a visitor reads what the owner builds and finds the two section car
           - paragraph: Academic storage platform for Universidad Mayor de San Simón with an on-premise RAG assistant over MCP. 31 ADRs, 12 custom agents, and CI that enforces traceability, ≥90% coverage and hexagonal-architecture fitness rules.
           - paragraph: NestJS · React · PostgreSQL · RabbitMQ · MinIO · Ollama · MCP
           - paragraph: Private repository
+      - heading "Latest post" [level=2]
+      - link "All writing":
+        - /url: /writing
+      - paragraph: Post
+      - paragraph: 2026-12-28
+      - link "Post of 2026-12-28 on LinkedIn":
+        - /url: https://www.linkedin.com/posts/sample-short-post
+      - paragraph: This is a sample post. It only exists to try the site before the first real one, and it is never published.
+      - paragraph:
+        - text: The sample text names an address,
+        - link "https://example.com/sample-post":
+          - /url: https://example.com/sample-post
+        - text: ", and ends with a hashtag. #SamplePost"
   `);
 
   // A click on the title makes Tab continue from there, past the links of the header.
   await page.getByRole('heading', { level: 1 }).click();
   for (const name of [
     /^Projects 6/,
-    /^Writing 0/,
+    /^Writing 2/,
     /^All projects/,
     /^bstack on GitHub/,
+    /^All writing/,
+    /^Post of 2026-12-28 on LinkedIn/,
+    /^https:\/\/example\.com\/sample-post/,
   ]) {
     await page.keyboard.press('Tab');
     await expect(

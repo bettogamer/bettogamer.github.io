@@ -1,21 +1,17 @@
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
-import {
-  copyFileSync,
-  cpSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { withSiteCopy } from './site-copy.ts';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
+
+// One file per post: counted here, so that adding one does not mean updating a test.
+const postCount = globSync('src/content/posts/*.md', {
+  cwd: repository,
+}).length;
 
 /** The text of every link to `href`, as a screen reader says it: without its arrow. */
 function linkTexts(html: string, href: string): string[] {
@@ -83,10 +79,10 @@ function expectedCounters(projects: number, publications: number) {
   };
 }
 
-test('P7 C7: the header, the phone menu and the cards of the home page count the 6 projects and the 0 publications that are listed', () => {
+test('P7 C7: the header, the phone menu and the cards of the home page count the 6 projects and the publications that are listed', () => {
   assert.deepEqual(
     readCounters(join(repository, 'dist')),
-    expectedCounters(6, 0),
+    expectedCounters(6, postCount),
   );
 });
 
@@ -95,17 +91,7 @@ function readEditedSite<Result>(
   edit: (data: string) => string,
   read: (dist: string) => Result,
 ): Result {
-  // A copy of the site outside the repository, which shares everything but the sources.
-  const copy = mkdtempSync(join(tmpdir(), 'site-counters-'));
-  try {
-    for (const entry of readdirSync(repository, { withFileTypes: true })) {
-      const from = join(repository, entry.name);
-      const to = join(copy, entry.name);
-      if (['dist', '.astro'].includes(entry.name)) continue;
-      if (entry.name === 'src') cpSync(from, to, { recursive: true });
-      else if (entry.isDirectory()) symlinkSync(from, to, 'junction');
-      else copyFileSync(from, to);
-    }
+  return withSiteCopy((copy) => {
     const data = join(copy, 'src/data/projects.ts');
     const before = readFileSync(data, 'utf8');
     const after = edit(before);
@@ -113,9 +99,7 @@ function readEditedSite<Result>(
     writeFileSync(data, after);
     execSync('npm run build', { cwd: copy, stdio: 'pipe' });
     return read(join(copy, 'dist'));
-  } finally {
-    rmSync(copy, { recursive: true, force: true });
-  }
+  });
 }
 
 test('P7 C7: a project added to the data changes every counter, and no other text is edited', () => {
@@ -135,7 +119,7 @@ test('P7 C7: a project added to the data changes every counter, and no other tex
       ),
     readCounters,
   );
-  assert.deepEqual(counters, expectedCounters(7, 0));
+  assert.deepEqual(counters, expectedCounters(7, postCount));
 });
 
 /** What the status of the projects decides: the filter of `/projects` and the cards of the home page. */

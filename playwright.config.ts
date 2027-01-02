@@ -14,6 +14,8 @@ export default defineConfig({
     // Run by an agent, Astro sends `preview` to the background and Playwright takes it for dead;
     // `--ignore-lock` keeps it in the foreground.
     command: 'npm run build && npm run preview -- --ignore-lock',
+    // The sample posts do not change, so a post added to the site does not change what the tests read.
+    env: { SAMPLE_POSTS: '1' },
     url,
     // A server already on the port may hold another build: fail instead of testing it.
     reuseExistingServer: false,

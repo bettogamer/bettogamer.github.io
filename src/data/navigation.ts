@@ -24,7 +24,10 @@ const writingSection: Section = {
   label: 'Writing',
   href: '/writing',
   count: publications.length,
-  detail: 'Posts and articles. Nothing published yet',
+  detail:
+    publications.length === 0
+      ? 'Posts and articles. Nothing published yet'
+      : 'Short posts and longer articles',
 };
 
 /** The section cards of the home page, in order. */

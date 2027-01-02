@@ -28,7 +28,7 @@ const sharedPages = [
     address: 'https://bettogamer.github.io/writing/',
     title: 'Writing · Carlos Gomez',
     description:
-      'Writing by Carlos Gomez: short posts and longer articles, in one place. Nothing is published yet; the first one will appear here.',
+      'Writing by Carlos Gomez: short posts and longer articles, in one place. Each post keeps its text, its date and a link to where it first went out.',
     image: 'https://bettogamer.github.io/share/writing.png',
   },
 ];

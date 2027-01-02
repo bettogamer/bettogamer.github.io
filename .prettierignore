@@ -2,4 +2,8 @@ docs/
 .claude/
 package-lock.json
 dist/
+dist-sample/
 .bstack/
+# The text of a post stays as it went out.
+src/content/posts/
+tests/sample-posts/
