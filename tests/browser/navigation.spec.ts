@@ -100,22 +100,24 @@ test('P2 C2: with the phone menu open, the keyboard never leaves the focus behin
   const header = page.getByRole('banner');
   await header.getByRole('button', { name: 'Open menu' }).click();
 
-  // Down to the last link of the footer, then back up to the last card.
+  // Down to the last link of the footer, then back up to the last link of the content.
   const lastLink = page
     .getByRole('contentinfo')
     .getByRole('link', { name: 'GitHub' });
   await lastLink.focus();
-  const card = page.getByRole('main').getByRole('link', { name: /^weave/ });
+  const projectLink = page
+    .getByRole('main')
+    .getByRole('link', { name: 'bstack on GitHub' });
   const isFocused = () =>
-    card.evaluate((element) => element === document.activeElement);
+    projectLink.evaluate((element) => element === document.activeElement);
   for (let i = 0; i < 7 && !(await isFocused()); i++) {
     await page.keyboard.press('Shift+Tab');
   }
-  await expect(card).toBeFocused();
+  await expect(projectLink).toBeFocused();
 
   const headerBox = (await header.boundingBox())!;
-  const cardBox = (await card.boundingBox())!;
-  expect(cardBox.y, 'top of the focused card').toBeGreaterThanOrEqual(
+  const linkBox = (await projectLink.boundingBox())!;
+  expect(linkBox.y, 'top of the focused link').toBeGreaterThanOrEqual(
     headerBox.y + headerBox.height,
   );
 });

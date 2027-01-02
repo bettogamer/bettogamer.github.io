@@ -1,21 +1,35 @@
 ---
 import { projectStatuses, projectTypes, type Project } from '../data/projects';
 
-type Props = Project;
+type Props = Project & {
+  /** The card is under a title that already says its status: it does not repeat it, and its name is one level below. */
+  underStatusTitle?: boolean;
+};
 
-const { name, type, status, description, technologies, links, note } =
-  Astro.props;
+const {
+  name,
+  type,
+  status,
+  description,
+  technologies,
+  links,
+  note,
+  underStatusTitle = false,
+} = Astro.props;
+const Name = underStatusTitle ? 'h3' : 'h2';
 ---
 
 <div class="flex h-full flex-col rounded-2xl border border-line bg-surface p-4 wrap-break-word sm:p-5">
   <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-    <h2 class="min-w-0 font-bold">{name}</h2>
+    <Name class="min-w-0 font-bold">{name}</Name>
     <p class="rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">
       {projectTypes[type].label}
     </p>
-    <p class="rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">
-      {projectStatuses[status].label}
-    </p>
+    {!underStatusTitle && (
+      <p class="rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">
+        {projectStatuses[status].label}
+      </p>
+    )}
   </div>
   <p class="mt-2 text-sm leading-relaxed text-muted">{description}</p>
   {/* At the bottom, so that the feet of the cards in a row are level. */}

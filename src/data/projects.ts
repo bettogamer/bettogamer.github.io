@@ -109,7 +109,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** The projects that the home page shows: the ones that can be opened. */
-export const featuredProjects = projects.filter(
-  (project): project is LinkedProject => project.links !== undefined,
+/** The projects that the home page shows, in the same order. */
+export const projectsInProgress = projects.filter(
+  (project) => project.status === 'inProgress',
 );
