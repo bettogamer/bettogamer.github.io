@@ -55,7 +55,7 @@ await page.goto('http://localhost:43210/');
   (`scrollWidth` equal to `clientWidth`); no error in the console, on the first load
   either; the list of requests.
 - Text at 200 %, at 320 and 390 px: a persistent profile of Chrome with the preference
-  `webkit.webprefs.default_font_size: 32`. It moves the breakpoints too: the menu button shows up to 1440 px. A
+  `webkit.webprefs.default_font_size: 32`, or any Chrome launched with `--blink-settings=defaultFontSize=32`. It moves the breakpoints too: the menu button shows up to 1440 px. A
   criterion about the header links from 1024 px is also walked with `html { font-size: 200% }`, which does not.
 - Colours: `getComputedStyle`, with the mouse on the element for the hover. The font really painted:
   `CSS.getPlatformFontsForNode` through `page.context().newCDPSession(page)`.
@@ -129,4 +129,7 @@ the window, without `fullPage`: one of the whole page does not show where the wi
   direct children of the grid.
 - A capture of the whole page taken while scrolled draws the sticky header out of place: go back to
   `scrollY` 0 first, also after a reload, which keeps the scroll.
+- That a live region is announced again is checked with a `MutationObserver` on `main [role=status]`: the text
+  changes even when the figure does not. What a screen reader says is not seen: say so in the report.
+- ImageMagick is not installed on the Mac: to see several captures shrunk together, tile them in a page of Chrome.
 - The accessibility tree of a part of the page is `locator.ariaSnapshot()`.

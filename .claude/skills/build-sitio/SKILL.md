@@ -89,6 +89,7 @@ By hand, without `npm create astro`, which asks questions and brings a sample pa
 - Branch `feat/p<N>-<slug>` from `main`, slug in English (`feat/p1-minimal-home`).
 - Commit messages in Spanish, one plain sentence about what changes, as in `git log`:
   `Plan del sitio personal y ADR-0001 (Astro y Tailwind)`. No attribution lines.
+  The log also starts some documentation commits with `Recetas:`, `Plan:` or `Spec de P<N>:`.
 - The author is the GitHub noreply address already set in this copy. Look at
   `git config user.email` before the first commit: it must end in `@users.noreply.github.com`.
 - A builder never pushes.
@@ -134,7 +135,8 @@ Chrome does not make a window narrower than about 500 px: a 390 px capture taken
 `--window-size` is cut and proves nothing. Load the page in a 390 px iframe of a temporary local
 page, or set the device size through the DevTools protocol. Stop the server you started when done.
 Simpler than what follows, and with a true 390 px: a script in the temporary folder that imports the
-`@playwright/test` installed here, with `channel: 'chrome'`.
+`@playwright/test` installed here, with `channel: 'chrome'`. For the text size of the browser itself, launch it
+with `--blink-settings=defaultFontSize=32`.
 To check an anchor, the focus or the fixed header, use a short window (300 to 450 px high): when the
 page fits the window nothing scrolls and a defect does not show.
 A change to the scroll padding or margins is also checked with Page Down: no text may stay under the header.
@@ -155,7 +157,9 @@ the first paint: take a capture first.
 - `tests/integration/counters.test.ts` builds a temporary copy of the site that links every folder but `src/`,
   `.git` included: what the build reads has to work there too. It counts every `<li>` in the `main` of `/writing`
   as a publication, and reads the text of the section cards without their `aria-hidden` spans: another list
-  there, or more text between the name and the number, breaks it.
+  there, or more text between the name and the number, breaks it. It also inserts a project in its copy of
+  `src/data/projects.ts` after the literal line `export const projects: Project[] = [`: reshaping that file, or
+  adding a required field to a project, means updating the test.
 - `tests/integration/footer.test.ts` pins the email of the footer and where it may break. `pages.test.ts` needs
   that email on at least one page; it comes from `contactLinks` of `links.ts`.
 - The IDs of the criteria repeat in every phase: a test name starts with its phase (`P5 C8: ...`).
@@ -176,6 +180,9 @@ the first paint: take a capture first.
 - The colours are tokens of `global.css`; no hexadecimal in a component.
 - A text size is written in rem, never in px (`text-[0.6875rem]`), so that it grows with the text of the visitor.
 - Static HTML first: no JavaScript is sent unless a criterion needs it.
+  A text that only a script shows goes in an empty element with `empty:hidden`: `projects.test.ts` rejects
+  `hidden` in `main`. The text is still inside the inline script of the published HTML: a test that looks for it
+  strips the scripts first.
 - Every link and button works with the keyboard and shows its focus.
 - A text link turns `hover:text-accent` under the mouse, as in `SiteFooter.astro`; no text is orange at rest.
 - The code is in English; what a visitor reads is in English too until P15.
@@ -216,24 +223,26 @@ The checkout needs `fetch-depth: 0`: the build reads the date of the last update
 One per feature, in `tests/browser/<feature>.spec.ts`, with `@playwright/test` and
 `channel: 'chrome'`, which uses the Chrome already installed: no browser is downloaded. It runs at
 390 and 1440 px on `npm run preview` of a fresh build, on `SITE_PORT`. One file:
-`npx playwright test tests/browser/<feature>.spec.ts`. The script is `test:browser`.
+`npx playwright test tests/browser/<feature>.spec.ts`, with the full path: the name is a pattern, and `home.spec`
+also runs `full-home.spec.ts`. The script is `test:browser`.
 `playwright.config.ts` builds, starts `preview` and stops it: start nothing by hand, and leave the
 port free. What a failed run leaves is in `.gitignore`, which Prettier reads too.
 `home.spec.ts` clicks the h1 before pressing Tab, so that it starts after the header.
-`home.spec.ts` also pins the whole content of `main` (the pill, the two section cards, the projects) and its Tab
+`home.spec.ts` also pins the whole content of `main` (the pill, the two section cards, the projects in progress) and its Tab
 order: a slice that changes `main` updates its snapshot.
 `navigation.spec.ts` pins the header path, the menu button at 320 px with the text at 200 %, the whole footer, and
-the footer at 768 px, its narrowest window with three columns, with the text at 200 %. A phase that adds or
+the footer at 768 px, its narrowest window with three columns, with the text at 200 %. Its `P2 C2` test names the
+last link of the `main` of the home page: changing the cards there breaks it, and `npm run check` does not show it. A phase that adds or
 reorders navigation links updates its footer snapshot and its Shift+Tab count, and the exact link names of
 `cv.spec.ts`, which also pins where "Projects" of the header goes.
 The file of a new feature covers only the path that `home.spec.ts` and `navigation.spec.ts` do not walk
-(`full-home.spec.ts`: a project card out to its address, and the section cards at 320 px with the text at 200 %;
+(`full-home.spec.ts`: the link of a project card out to its address, and the section cards at 320 px with the text at 200 %;
 `section-cards.spec.ts`: from the home page to `/projects` and `/writing` by their cards, with the counters, the
 navigation list and the notice of `/writing` as literals, which a phase that adds a project, a publication or a
 navigation entry updates; `cv.spec.ts`: from the header to `/cv`, one section, the header there and back, the
 download of the PDF, and the width of the page with the text at 200 %; `projects.spec.ts`: from the home page to
-`/projects`, the filter with the mouse and the keyboard, and the reload; its counts and card names are literals, so a phase that
-adds a project updates it).
+`/projects`, the two filters combined with the mouse and the keyboard, the notice when nothing matches, and the
+reload; its counts and card names are literals, so a phase that adds a project or changes its status updates it).
 `sharing.spec.ts` walks what a crawler reads: robots.txt, the map, the head of each page, its image and the icons,
 with the public addresses answered by the local preview. Its literals (`sharedPages` and the person data) are
 updated by a phase that adds a page or changes a title, a description, a profile or the job title.
@@ -273,7 +282,7 @@ linked and its own `SITE_PORT`.
 - Run by an agent on macOS or Linux, `npm run preview` goes to the background by itself and keeps the
   port: stop it with `npm run preview -- stop`. `npm run preview -- --ignore-lock` stays in the foreground.
 - Astro drops the line break between a text and the `<span>` after it, so an "↗" sticks to its word: put
-  both in `flex items-center gap-1`, as `ProjectCard.astro` does. Where the two must sit on one baseline,
+  both in `flex items-center gap-1`, as `ProjectDetailCard.astro` does. Where the two must sit on one baseline,
   write the space, `{value}{' '}`, as `SiteHeader.astro` does.
 - `astro build` writes `/cv/index.html`, so `Astro.url.pathname` may be `/cv/` there and `/cv` in `dev`, and
   GitHub Pages sends `/cv` to `/cv/`. What compares the current address is looked at in the built page.

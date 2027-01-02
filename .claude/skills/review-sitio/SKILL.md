@@ -28,7 +28,7 @@ in English.
 
 ## Already enforced
 
-`npm run check` (under a minute): types (`astro check`, strict), format (Prettier, with the Tailwind
+`npm run check` (under a minute; in a clone, as "Gotchas" says): types (`astro check`, strict), format (Prettier, with the Tailwind
 class order), build, and the tests of `tests/unit`, `tests/integration` and `tests/contract`. There is no linter.
 `npm run check:full` adds the browser test.
 
@@ -66,8 +66,8 @@ sources, the docs or the history.
 - `tests/unit`, `tests/integration`, `tests/contract`: `node --test <file>`; one case with
   `--test-name-pattern "<name>"` before the file. Integration reads `dist/`, so `npm run build` first.
 - `tests/browser`: `npx playwright test <file>`, seconds; it builds and starts its own server on
-  `SITE_PORT` (43210), which has to be free. Reviewers run at the same time: each takes a different `SITE_PORT` and
-  checks that it is free.
+  `SITE_PORT` (43210), which has to be free. Reviewers run at the same time: each takes a different `SITE_PORT`, the
+  one its launch names or, when it names none, a high one at random, and checks that it is free.
 - Two builds at once write the same `dist/`. To run or break things without touching it, clone the
   repository in the temporary folder, with its full history (a shallow clone does not build from P7 on), and run
   `npm ci` there; do not link `node_modules`: `counters.test.ts` writes in `.astro/vite-sync` of the real one. For `pages.test.ts` a copy of `dist/` and of
@@ -84,6 +84,10 @@ sources, the docs or the history.
 - On macOS each shell starts with `. ~/.nvm/nvm.sh && nvm use 24`: with the default Node, Astro and
   Playwright stop.
 - `npm run check` builds too, so it also goes in the clone, not in the repository.
+- When local `main` is ahead of `origin/main`, the base of the review hides commits that the pull request will
+  publish: read `git log -p origin/main..main` too. A plain clone has no local `main`: use `origin/main` there.
+- `toHaveText` of Playwright normalises no-break spaces: a test that uses it does not see whether the count line of
+  `/projects` changes when the figure stays the same.
 - `toMatchAriaSnapshot` tolerates extra items: it does not prove that something is the only one.
 - Ignore `dist/`, `.astro/`, `node_modules/`, `test-results/` and `package-lock.json`.
 - The public address and the workflow on GitHub do not exist until the first merge: that they are
