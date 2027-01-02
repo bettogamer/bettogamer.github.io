@@ -1,0 +1,81 @@
+---
+import { publications, publicationTypes } from '../data/publications';
+
+const filters = [
+  { value: 'all', label: 'All', count: publications.length },
+  ...Object.entries(publicationTypes).map(([type, { filterLabel }]) => ({
+    value: type,
+    label: filterLabel,
+    count: publications.filter((publication) => publication.type === type)
+      .length,
+  })),
+];
+---
+
+{/* The script below hides the elements of the page whose `data-publication-type` is not the chosen one. */}
+<div
+  role="group"
+  aria-label="Filter by type"
+  class="flex flex-col gap-2 sm:flex-row sm:items-baseline"
+>
+  <p class="shrink-0 font-mono text-xs text-muted sm:w-14">Type</p>
+  <div class="flex flex-wrap gap-2">
+    {filters.map(({ value, label, count }) => (
+      <button
+        type="button"
+        data-publication-filter={value}
+        aria-pressed={value === 'all'}
+        class="cursor-pointer rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+      >
+        {`${label} (${count})`}
+      </button>
+    ))}
+  </div>
+</div>
+<p
+  id="publication-count"
+  role="status"
+  class="mt-4 font-mono text-xs text-muted"
+>
+  {`Showing ${publications.length} of ${publications.length}`}
+</p>
+{/* Empty until the script below writes in it: without JavaScript every card is shown. */}
+<p
+  id="no-articles-notice"
+  class="mt-4 text-sm leading-relaxed text-muted empty:hidden"
+></p>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-publication-filter]',
+  );
+  const cards = document.querySelectorAll<HTMLElement>(
+    '[data-publication-type]',
+  );
+  const countLine = document.querySelector<HTMLElement>('#publication-count')!;
+  const noArticlesNotice = document.querySelector<HTMLElement>(
+    '#no-articles-notice',
+  )!;
+
+  function chooseFilter(chosen: HTMLButtonElement) {
+    for (const button of buttons) {
+      button.ariaPressed = String(button === chosen);
+    }
+    const filter = chosen.dataset.publicationFilter;
+    for (const card of cards) {
+      card.hidden = filter !== 'all' && filter !== card.dataset.publicationType;
+    }
+    const visibleCount = [...cards].filter((card) => !card.hidden).length;
+    const text = `Showing ${visibleCount} of ${cards.length}`;
+    // Two choices may have the same count, and a screen reader may stay silent when the text does not
+    // change: the space at the end, which nobody sees, makes it another text.
+    countLine.textContent =
+      countLine.textContent === text ? `${text}\u00a0` : text;
+    noArticlesNotice.textContent =
+      filter === 'article' && visibleCount === 0 ? 'No articles yet.' : '';
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => chooseFilter(button));
+  }
+</script>

@@ -4,6 +4,7 @@ import { publicationTypes, type Post } from '../data/publications';
 type Props = Post;
 
 const { type, date, network, url, text } = Astro.props;
+const { label } = publicationTypes[type];
 
 // Further blank lines stay in the paragraph after them, which keeps its white space.
 const paragraphs = text.split(/(?<=[^\n])\n\n/);
@@ -16,11 +17,12 @@ const splitAddresses = (paragraph: string) =>
 <div class="rounded-2xl border border-line bg-surface p-4 wrap-break-word sm:p-5">
   <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
     <p class="rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted">
-      {publicationTypes[type].label}
+      {label}
     </p>
     <p class="font-mono text-xs text-muted">{date}</p>
     <a
       href={url}
+      aria-label={`${label} of ${date} on ${network}`}
       class="flex items-center gap-1 rounded-sm text-sm font-medium outline-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       View on {network}

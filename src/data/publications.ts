@@ -1,8 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-/** Every type of publication, with the label of its cards. */
+/** Every type of publication, in the order of the filter, with the labels of its cards and of its button. */
 export const publicationTypes = {
-  post: { label: 'Post' },
+  post: { label: 'Post', filterLabel: 'Posts' },
+  article: { label: 'Article', filterLabel: 'Articles' },
 } as const;
 
 /** A short text that went out on a network, with the address of the original. */
