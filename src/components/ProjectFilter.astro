@@ -54,12 +54,20 @@ const rows = [
 <p id="project-count" role="status" class="mt-4 font-mono text-xs text-muted">
   {`Showing ${projects.length} of ${projects.length}`}
 </p>
+{/* Empty until the script below writes in it: without JavaScript every card is shown. */}
+<p
+  id="no-projects-notice"
+  class="mt-4 text-sm leading-relaxed text-muted empty:hidden"
+></p>
 
 <script>
   const statusButtons = rowButtons('status');
   const typeButtons = rowButtons('type');
   const cards = document.querySelectorAll<HTMLElement>('[data-project-type]');
   const countLine = document.querySelector<HTMLElement>('#project-count')!;
+  const noProjectsNotice = document.querySelector<HTMLElement>(
+    '#no-projects-notice',
+  )!;
 
   function rowButtons(property: 'status' | 'type') {
     return [
@@ -92,6 +100,8 @@ const rows = [
     // change: the space at the end, which nobody sees, makes it another text.
     countLine.textContent =
       countLine.textContent === text ? `${text}\u00a0` : text;
+    noProjectsNotice.textContent =
+      visibleCount === 0 ? 'No projects match both filters.' : '';
   }
 
   for (const row of [statusButtons, typeButtons]) {
